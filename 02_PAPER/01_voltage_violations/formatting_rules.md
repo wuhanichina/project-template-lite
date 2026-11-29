@@ -6,7 +6,7 @@
 
 | 项目 | 配置 |
 | --- | --- |
-| 主文件 | `latex/main.tex` |
+| 主文件 | `latex/main.tex`；附录 `latex/Appendix.tex`，支撑材料 `latex/Supplementary.tex` |
 | 文档类型 | `\documentclass[letterpaper,10pt,journal]{IEEEtran}` |
 | 文档类 | `latex/IEEEtran.cls`，官方模板包内的 V1.8b，2015-08-26 |
 | 文献样式 | `latex/IEEEtran.bst`，维护者发布的 V1.14，2015-08-26 |

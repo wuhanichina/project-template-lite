@@ -6,16 +6,11 @@
 
 先明确每个算例需要检验的工程判断，再决定是否作图。正式图展示关键运行条件、观测结果及其差异。检验方法优劣时给出同条件参照。
 
-默认使用 `$powerlit-power-systems-paper-writing` 检索目标期刊和问题近邻论文，了解同类
-研究通常展示哪些物理量、采用哪些代表性方法以及如何组织直接对比。文献只提供证据
-实践参考，不自动生成物理复现图、灵敏度图、边界图或指标排行榜。PowerLit 不可用时，
-在下表记录 fallback，并只使用 `03_REFERENCE/`、用户提供文献和已有结果。
+规划图表前，在 `03_REFERENCE/corpus/<paper>/写作语料.md` 的算例分析部分查看同类研究通常展示哪些物理量、采用哪些代表性方法以及如何组织直接对比。文献只提供参考，图件内容由本文要检验的工程判断决定。
 
 外部对比方法选自相关高水平期刊中的电力系统研究，期刊范围见 `03_REFERENCE/AGENTS.md`；核对论文的工程对象、模型和输入条件，在文献目录中登记来源。
 
-正式图仍通过 `ProjectName_utils.plotting.save_figure` 导出。`contractVersion`、
-`figurePlanId`、`claimId`、`evidenceRole` 和 `physicsReproduction` 属于审计字段，保存在计划和
-manifest 中，但不决定正文图画什么。`physicsReproduction` 在模型精度或可信参照对比适用时填写相应对象，其余图件填 `not_applicable`。
+正式图仍通过 `ProjectName_utils.plotting.save_figure` 导出。`figurePlanId` 和 `claimId` 把图件连接到本计划和结论，保存在 manifest 中，不决定正文图画什么。
 
 ## 项目配色、线型与标记
 
@@ -56,7 +51,7 @@ manifest 中，但不决定正文图画什么。`physicsReproduction` 在模型�
 | 图表需要显示的结果 | 【变化量、参照值或约束裕度，注明单位】 |
 | 结果的工程含义 | 【说明结果是否改变相应的运行或规划判断】 |
 | 图件顺序 | 【待补充：按读者理解顺序列出图号和每张图承接的内容】 |
-| 文献依据或 fallback | 【待补充：PowerLit 检索记录、03_REFERENCE 或用户提供文献】 |
+| 文献依据 | 【待补充：PowerLit 检索记录、03_REFERENCE 或用户提供文献】 |
 
 适用范围、灵敏度、约束作用、方法组成、运行时间和极端场景分析，仅在论文主张、参数选择或审稿问题需要时加入。
 
@@ -72,15 +67,13 @@ manifest 中，但不决定正文图画什么。`physicsReproduction` 在模型�
 | 【待补充】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/...` | scaffold |
 | 【待补充】 | C3 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/project/...` | scaffold |
 
-## 导出审计字段
+## 导出字段
 
-下表服务追溯和 `save_figure`，不用于决定正文图内容。`evidenceRole` 保留合同中的
-`scenario-setup`、`physical-reproduction`、`sota-comparison`、
-`sensitivity-ablation`，但不构成固定顺序，也不要求每个算例凑齐四种角色。
+下表服务追溯和 `save_figure`，不用于决定正文图内容。
 
-| figurePlanId | contractVersion | claimId | evidenceRole | sciQuestion | physicsReproduction | metric | dataDescription | visualEncoding | targetLayout | command | keyParams | randomSeed |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 【待补充】 | 2026.07.12 | C1 | 【按实际证据用途填写】 | 【本图回答的研究问题】 | 【可信参照；不适用时填 not_applicable】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_voltage_violations")` | 【待补充】 | 【数值或 not_applicable】 |
+| figurePlanId | claimId | sciQuestion | metric | dataDescription | visualEncoding | targetLayout | command | keyParams | randomSeed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 【待补充】 | C1 | 【本图回答的研究问题】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_voltage_violations")` | 【待补充】 | 【数值或 not_applicable】 |
 
 ## 图件可读性检查
 
@@ -110,6 +103,5 @@ manifest 中，但不决定正文图画什么。`physicsReproduction` 在模型�
 
 - 图成为论文证据后，在 `01_IDEA/evidence_map.md` 登记。
 - 保持图中物理量、方法名称、数据文件和 caption 与本计划一致。
-- 保持 manifest 中的 `contractVersion`、`figurePlanId`、`claimId`、
-  `evidenceRole` 和数据说明与本计划一致。
+- 保持 manifest 中的 `figurePlanId`、`claimId` 和数据说明与本计划一致。
 - 实际结果与预期不一致时，依据当前数据修改图表解释和结论，不按计划字段补写观察结果。

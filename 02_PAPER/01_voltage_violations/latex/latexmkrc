@@ -1,0 +1,38 @@
+# 本文件用于 Overleaf 编译时的跨文档引用，必须保存在 Overleaf 项目根目录，
+# 即与 main.tex 同级（本模板中的 latex/ 目录对应 Overleaf 项目根目录）。
+#
+# 只有在 main.tex、Appendix.tex 或 Supplementary.tex 中启用 \externaldocument 后才起作用，
+# 不使用跨文档引用时保留本文件不影响编译。
+#
+# 以下内容来自 Overleaf 官方说明
+# https://www.overleaf.com/learn/how-to/Cross_referencing_with_the_xr_package_in_Overleaf
+# 由 latexmk 维护者 John Collins 提供（2023-03-29）。核对日期 2026-11-29。
+#
+# 外部文档的编译输出放在 output-subdoc/ 目录，Git 忽略该目录。
+# 使用 pdfLaTeX 编译外部文档；改用其他引擎时修改 '-pdf' 选项。
+
+$sub_doc_output = 'output-subdoc';
+
+@sub_doc_options = ();
+push @sub_doc_options, '-pdf';
+
+push @file_not_found, '^No file\\s*(.+)\\s*$';
+
+add_cus_dep( 'tex', 'aux', 0, 'makeexternaldocument' );
+sub makeexternaldocument {
+    if ( $root_filename ne $_[0] )  {
+        my ($base_name, $path) = fileparse( $_[0] );
+        pushd $path;
+        my $return = system "latexmk",
+                            @sub_doc_options,
+                            "-aux-directory=$sub_doc_output",
+                            "-output-directory=$sub_doc_output",
+                            $base_name;
+        if ( ($sub_doc_output ne '') && ($sub_doc_output ne '.') ) {
+             rdb_add_generated( "$sub_doc_output/$base_name.aux" );
+             copy "$sub_doc_output/$base_name.aux", ".";
+        }
+        popd;
+        return $return;
+   }
+}

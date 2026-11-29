@@ -20,23 +20,17 @@ subpackage names describe the workflow support they provide, such as `+cache/`,
 `+logging/`, `+validation/`, or `+tables/`. File names should describe the
 actual IO, export, plotting, sampling, or validation step they perform.
 
-`save_figure` is intentionally strict about traceability, but it does not decide
-the case-study story. Formal exports must record the reader question,
-engineering object, visible result, compared methods, story contribution, claim
-id, scientific question, audit evidence role, named metric, data files,
-field/unit/dimension description, visual encoding, target layout, command, key
-parameters, and random seed/status. Record `physicsReproduction` only when a
-trusted-reference comparison applies; otherwise use `not_applicable`.
-`evidenceRole` remains one of `scenario-setup`, `physical-reproduction`,
-`sota-comparison`, or `sensitivity-ablation` for contract compatibility, but it
-does not impose a fixed export order or require one figure of each type. Plan
-the reader-facing engineering story in `01_IDEA/figure_plan.md` and follow
-`+ProjectName_utils/+plotting/AGENTS.md`. Keep data transformations,
+`save_figure` records traceability and does not decide the case-study story.
+Formal exports must record the reader question, engineering object, visible
+result, compared methods, story contribution, claim id, figure plan id,
+scientific question, named metric, data files, field/unit/dimension
+description, visual encoding, target layout, command, key parameters, and
+random seed/status. Optional fields from older projects (`contractVersion`,
+`evidenceRole`, `physicsReproduction`) are accepted and stored without
+validation. Plan the reader-facing engineering story in `01_IDEA/figure_plan.md`
+and follow `+ProjectName_utils/+plotting/AGENTS.md`. Keep data transformations,
 excluded points, and log-axis zero handling explicit in the manifest and check
 report.
-The exporter records `templateFigureContractVersion` automatically so the
-template-side reader-story extension remains distinguishable from the canonical
-PowerLit contract version.
 
 The default figure profile is `ieee`. `create_figure()` starts at one-column
 width and opens visibly for manual adjustment. The author may select `half-column`, `single-column`, or

@@ -2,7 +2,7 @@
 
 ## 立项文献与专业表达
 
-明确研究对象与当前工程缺口后，默认联网检索并检索可访问的本地 PowerLit，核对同类论文如何解释工程需求、紧迫性、已有方法的不足及工程后果。参考文献目录见 `03_REFERENCE/Powerlit相关论文本地地址.md`，中英文术语及来源见 `03_REFERENCE/专业术语表.md`。具体项目至少收录 40 篇经核查的高水平非中文相关文献。
+明确研究对象与当前工程缺口后，按 `03_REFERENCE/AGENTS.md` 的流程检索文献，核对同类论文如何解释工程需求、紧迫性、已有方法的不足及工程后果。参考文献目录见 `03_REFERENCE/Powerlit相关论文本地地址.md`，中英文术语及来源见 `03_REFERENCE/专业术语表.md`。具体项目至少收录 40 篇高水平非中文相关文献。
 
 ## 项目研究目的（立项基线）
 
@@ -50,24 +50,14 @@
 
 ## 已确认叙事档案
 
-本节只保存经使用者确认的取值，通用分类和路由规则由 PowerLit Skill
-解释。完整机器可读状态见 `02_PAPER/<paper>/config/paper-profile.yaml`。
+本节保存经作者确认的取值，机器可读状态见 `02_PAPER/<paper>/config/paper-profile.yaml`。
 
 | 字段 | 当前值 |
 | --- | --- |
-| contractVersion | `2026.07.12` |
-| 主创新轴 | 【research-object / discovery-mechanism / technical-object / engineering-decision-loop】 |
-| 次创新轴 | 【待补充】 |
-| 创新幅度 | 【zero-to-one / one-to-hundred / mixed】 |
-| 技术对象类型 | 【model-formulation / control-strategy / algorithm-solution / theory-guarantee / data-case-system】 |
-| narrativeArc | 【discovery-first / mechanism-first / method-first / engineering-first / validation-first / boundary-diagnosis / mixed】 |
-| lifecycleStage | 【zero-to-one-explore / zero-to-one-first-run / one-to-hundred-evidence / one-to-hundred-submission】 |
-| 选定算例契约 | 【new-research-object / new-variable-scenario / new-method / new-discovery / new-mechanism / new-framework】 |
-| 正文用途 | 【mainline / conditional / observed-phenomenon / boundary / future-work】 |
 | 对外叙事中心 | 【待补充：研究对象、发现或机理、技术对象、工程决策中的一个中心】 |
 | 重点解释关系 | 【待补充：物理因果、模型映射、计算性质、观测能力或决策关系】 |
 | 证据边界 | 【待补充：系统、场景、假设、数据窗口与未覆盖条件】 |
-| 最近确认 brief | 【待补充：日期、确认人和一句话结论】 |
+| 最近确认 | 【待补充：日期和一句话结论】 |
 
 ## 研究问题
 

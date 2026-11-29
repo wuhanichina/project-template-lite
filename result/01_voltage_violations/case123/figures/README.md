@@ -9,15 +9,9 @@ Each formal figure should include complete metadata, exported plot data, a
 manifest row, and a quality-check report.
 
 Minimum metadata: reader question, engineering object, visible result, compared
-methods, story contribution, claim id, scientific question, audit evidence
-role, named metric, data files, field/unit/dimension description, visual encoding, target
-layout, command, key parameters, and random seed/status. Use
-`physicsReproduction=not_applicable` when no trusted-reference comparison is
-part of the figure.
-
-`evidenceRole` must be one of `scenario-setup`, `physical-reproduction`,
-`sota-comparison`, or `sensitivity-ablation`. It is an audit field, not a fixed
-story order or a requirement to generate one figure of each type.
+methods, story contribution, claim id, figure plan id, scientific question, named
+metric, data files, field/unit/dimension description, visual encoding, target
+layout, command, key parameters, and random seed/status.
 
 Keep original data unchanged. Diagnostic point handling, log-axis zero handling, or
 other transforms must be recorded in `figure_manifest.jsonl` and
@@ -40,5 +34,4 @@ Plan the case story in `01_IDEA/figure_plan.md` before export: make the concrete
 problem, proposed-method action, direct comparison, and engineering effect
 visible through physical or operational quantities. `save_figure` validates
 metadata and artifacts but does not require a physical-reproduction figure
-before a direct comparison. See
-`.cursor/rules/04-case-figure-and-metric-plan.mdc`.
+before a direct comparison. See `+ProjectName_utils/+plotting/AGENTS.md`.

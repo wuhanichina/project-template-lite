@@ -1,47 +1,24 @@
-contractVersion: "2026.07.12"
-profileVersion: "1.1"
+profileVersion: "2.0"
 lastConfirmedAt: ""
 
 # 复制本示例后，按当前论文已确认的期刊和研究目的填写。
 targetVenue: "IEEE TPWRS"
 workingLanguage: "zh-CN"
+
+# 读者层次决定知识预设。
+# specialist：专门期刊的小同行；broad-discipline：能源或电力综合期刊；interdisciplinary：综合或跨学科期刊。
+readership: specialist
+knowledgePresumption: "【待补充：可直接使用的概念，以及需要用一两句话交代的概念】"
+
 researchPurpose: "【待补充：与 01_IDEA/story.md 中本论文的研究目的保持一致】"
 researchPurposeStatus: draft
-researchPurposeBaselineVersion: ""
-researchPurposeChangeReason: ""
 minimumResearchObject: "【待补充】"
 paperSpine: "【写明当前论文的核心问题，以及最重要的发现或待检验的判断】"
-
-# 以下分类是方法论文的填写示例。按本篇论文的实际贡献选择合同允许值。
-primaryInnovationAxis: technical-object
-secondaryInnovationAxes: []
-noveltyMode: one-to-hundred
-technicalObjectType: model-formulation
-narrativeArc: "" # 按本篇论文的主要贡献选择叙述顺序，允许值见 01_IDEA/story.md。
-lifecycleStage: one-to-hundred-evidence
-manuscriptUse: conditional
-
-caseContract: "" # 按本篇论文的算例需要检验的判断选择，允许值见 01_IDEA/story.md。
-requiredEvidenceRoles: [] # 按论文的实际算例故事填写，不自动要求四类角色齐全
-
 evidenceBoundary: "【待补充：系统、场景、假设、数据窗口与未覆盖条件】"
+
 canonicalTerms:
   projectSpecific: {}
 keyQuantities: []
 
-venuePolicy:
-  skillVersion: ""
-  checkedAt: ""
-
-lastConfirmedBrief:
-  engineeringPainPoint: ""
-  mainInnovation: ""
-  theoreticalValue: ""
-  engineeringValue: ""
-  framingsToDrop: [] # 填写已决定从本篇稿件中删去的相邻问题或应用主张。
-
-lastConsistencyVerdict:
-  checkedAt: ""
-  skillVersion: ""
-  verdict: not-run
-  report: 02_PAPER/01_voltage_violations/submission_consistency.md
+# 已决定从本篇稿件中删去的相邻问题或应用主张。
+framingsToDrop: []

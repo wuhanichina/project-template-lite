@@ -1,7 +1,6 @@
 # Revision Response Matrix
 
-The PowerLit writing skill diagnoses gaps and drafts responses. This matrix
-stores project locations, evidence links, and verified repair status.
+This matrix stores project locations, evidence links, and verified repair status for each review comment.
 
 | commentId | reviewer concern | realGap | manuscript location | claimId / figurePlanId | required evidence or change | response location | repairStatus |
 | --- | --- | --- | --- | --- | --- | --- | --- |

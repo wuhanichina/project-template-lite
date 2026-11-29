@@ -14,7 +14,9 @@ Version: 2026.11.26
 
 ## 版本更新记录
 
-仅保留最近 10 个日期版本；同一日期的多项修改合并为一条。
+仅保留最近 10 个日期版本；同一日期的多项修改合并为一条。当前模板版本：**2026.11.29**。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时只处理两个版本之间的差异。
+
+- 2026-11-29 · 模板版本 2026.11.29。稿件分为 AI 草稿（`paper_CN_draft.md`）和作者稿（`paper_CN_author.md`、`paper_EN_author.md`），作者稿出现后同步生成中英文支撑材料；写作规则单独放入 `02_PAPER/AGENTS.md`；`latex/` 增加 `Appendix.tex`、`Supplementary.tex` 和 Overleaf 跨文档引用用的 `latexmkrc`；论文配置新增 `readership` 和 `knowledgePresumption`；撤销 PowerLit 交接合同及图件元数据中的合同版本号和证据角色白名单，证据状态精简为四种；语料按章节组织，新增 PowerLit 位置配置（`~/.powerlit/config.yaml`）和人工下载清单；规则文字去除审计化和防守性表述。
 
 - 2026-11-26 · 首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
 - 2026-11-25 · 文献检索默认优先目标期刊和相关高水平期刊。未取得原文时逐篇返回原文下载地址和经核实的完整 DOI，并同步登记在文献目录。
@@ -53,13 +55,12 @@ Version: 2026.11.26
    - `+ProjectName_core/`
    - `+ProjectName_utils/`
    - `+ProjectName_sota/`
-3. 明确研究对象与当前工程缺口后，默认联网检索目标期刊和相关高水平期刊，并检索可访问的本地 PowerLit，核对工程动机及中英文表达；在 `03_REFERENCE/` 维护参考文献目录和专业术语表。具体项目至少收录 40 篇经核查的高水平非中文相关文献。在 `01_IDEA/story.md` 确认研究目的及范围，后续实质修订记录在 `ProjectName_changelog.md`。
-   首批相关论文全文可读后，同步整理当前稿件的[写作语料](03_REFERENCE/corpus/README.md)，随全文增加更新。写作和返修时查阅对应章节的实例。
+3. 明确研究对象与当前工程缺口后，按 `03_REFERENCE/AGENTS.md` 检索目标期刊和相关高水平期刊（有 PowerLit 时先读取 PowerLit，再联网补充），核对工程动机及中英文表达；在 `03_REFERENCE/` 维护参考文献目录和专业术语表。具体项目至少收录 40 篇高水平非中文相关文献。在 `01_IDEA/story.md` 确认研究目的及范围，后续实质修订记录在 `ProjectName_changelog.md`。
+   首批相关论文全文可读后，同步整理当前稿件的[写作语料](03_REFERENCE/corpus/README.md)，随全文增加更新。写作和返修时查阅对应章节的实例。PowerLit 的位置在每台机器上配置一次：设置环境变量 `POWERLIT_ROOT`，或在用户目录的 `~/.powerlit/config.yaml` 中写一行 `root: D:/PowerLit`。
 4. 复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为受版本控制的
-   `paper-profile.yaml`，同步 `researchPurpose`，并确认目标期刊、研究对象、创新分类、研究阶段和结论适用条件。
-   根据本篇论文的主要贡献填写叙述顺序 `narrativeArc`，根据算例需要检验的判断填写 `caseContract`。取值见 `01_IDEA/story.md`。
+   `paper-profile.yaml`，同步 `researchPurpose`，并确认目标期刊、读者层次 `readership`、研究对象和结论适用条件。
 5. 继续填写 `01_IDEA/story.md`，判定最小可辨识研究对象、研究领域、具体工程对象和研究方向，写清楚工程痛点、物理原因和科学问题。
-6. 再填 `01_IDEA/claims.md`，用正向技术句把可验证结论绑定到创新轴、幅度、算例契约、生命周期、证据编号和验证标准。
+6. 再填 `01_IDEA/claims.md`，用正向技术句把可验证结论绑定到证据编号和验证标准。
 7. 在 `01_IDEA/symbols.md` 登记符号、单位、维度和代码变量映射。
 8. 把完整复现输入放入 `data/`，包括原始数据、算例文件、参数表和必要外部输入。
 9. 在 `01_IDEA/figure_plan.md` 写明图表要回答的工程问题、比较条件和需要展示的量，依据实际结果决定正文图表。
@@ -75,9 +76,8 @@ ProjectName_case33bw
    - `ProjectName_changelog.md`
    - `01_IDEA/evidence_map.md`
    - 对应的 `result/<paper>/<case>/` 路径
-13. 提交前按作者选定的验证安排，核对 `02_PAPER/<paper>/submission_consistency.md`
-    中的论文一致性检查；执行冷启动验证时，临时移走或清空 `cache/`，确认
-    `ProjectName` 或正式 `ProjectName_case*.m` 能只依赖代码和 `data/` 重新开始。
+13. 提交前执行作者选定的验证；执行冷启动验证时，临时移走或清空 `cache/`，确认
+     `ProjectName` 或正式 `ProjectName_case*.m` 能只依赖代码和 `data/` 重新开始。
 
 如果需要作者信息配置，复制 `02_PAPER/<paper>/config/author-profile.example.yaml` 为本地的 `author-profile.yaml` 后填写个人信息。真实 `author-profile.yaml` 保留在本地，不进入 Git。
 
@@ -198,9 +198,8 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 | 复现输入 | `data/` | 保存正式计算从零开始运行所需的输入 |
 | 中间缓存 | `cache/` | 保存可由 `data/` 和代码再生成的派生结果 |
 | 结果证据 | `result/<paper>/<case>/` | 保存正式结果、表格、日志、`run_manifest.json` 和图表证据包 |
-| 论文材料 | `02_PAPER/<paper>/manuscript/`、`02_PAPER/<paper>/latex/`、`03_REFERENCE/` | 保存 Markdown 草稿、LaTeX 正式稿、稿件用图、参考文献和阅读记录 |
+| 论文材料 | `02_PAPER/<paper>/manuscript/`、`02_PAPER/<paper>/latex/`、`03_REFERENCE/` | 保存 Markdown 草稿和作者稿、支撑材料、LaTeX 正式稿、稿件用图、参考文献和阅读记录 |
 | AI 助手规范 | 根目录及相关子目录的 `AGENTS.md` | 按目录维护全局编码、论文、文献和绘图规范 |
-| 写作交接合同 | `.cursor/contracts/` | 保存 PowerLit 交接字段、版本与来源 |
 
 ---
 
@@ -214,7 +213,7 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 | 增加核心方法 | `01_IDEA/derivation.md` | `+ProjectName_core/+<对象或阶段>/` | 函数名表达物理对象、数学操作或求解阶段 |
 | 增加对比算法 | `+ProjectName_sota/README.md` | `+ProjectName_sota/+<算法族>/` | 与本文方法共用数据、指标和约束口径 |
 | 生成正式图 | `result/<paper>/<case>/figures/README.md` | `+ProjectName_utils/+plotting/`、算例出图调用 | `.fig/.png/.svg`、CSV、追溯记录和检查报告齐全 |
-| 写论文或修改稿件 | `ProjectName_note.md`、中英文 Markdown 稿件 | 先写 `02_PAPER/<paper>/manuscript/paper_CN.md`，作者确认后写 `paper_EN.md`，随后同步修改两份稿件；只有明确要求组织 LaTeX 稿件时才依据已确认的英文稿转稿 | 中英文技术内容一致，重要结论能追到结论记录、公式、结果和证据状态 |
+| 写论文或修改稿件 | `ProjectName_note.md`、`02_PAPER/AGENTS.md`、中英文 Markdown 稿件 | 先写 `02_PAPER/<paper>/manuscript/paper_CN_draft.md`；作者主导阶段在 `paper_CN_author.md` 和 `paper_EN_author.md` 中同时推进，并生成 `supplementary_CN.md`、`supplementary_EN.md`；只有明确要求组织 LaTeX 稿件时才依据英文作者稿转稿 | 中英文技术内容一致，重要结论能追到结论记录、公式、结果和证据状态 |
 | 写对外介绍 | `ProjectName_blog.md`、`ProjectName_note.md` | `ProjectName_blog.md`，必要时同步 `story.md`、`claims.md` 或 `ProjectName_changelog.md` | blog 围绕一个工程问题连续推进，减少定位卡、路线标签和写作过程说明；项目判断仍可追到范围、证据来源和证据状态 |
 | 投稿前复核 | `01_IDEA/evidence_map.md` | `ProjectName_note.md`、`ProjectName_changelog.md`、结果目录、稿件材料 | 证据、模型、指标、工程场景和结论表述一致 |
 | 交接项目 | `ProjectName_note.md` | README、研究笔记、研究版本、想法文件、结果索引 | 合作者能从根入口复现或定位待补项 |
@@ -266,9 +265,9 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 ### 从研究档案到对外介绍
 
-1. 从 `paper-profile.yaml` 和 `story.md` 确认最小可辨识研究对象、主创新轴、技术对象、叙事路线、创新幅度、生命周期和证据边界。
-2. 在 `ProjectName_blog.md` 用“起、承、转、合、升”讲清一个工程故事：从真实问题进入，经由对象解释、困境与关键转折，落到本文处理、结果闭合和有范围的工程含义。开篇先区分研究对象、应用场景和证据场景，不能让主要算例反向限定通用方法；创新轴和 `narrativeArc` 只在写作准备中控制重心，不作为正文标签。
-3. 项目特有判断必须能追到 `claims.md`、`derivation.md`、`evidence_map.md`、登记结果或已核查文献。作者经验和工程直觉只能形成 `仅为当前假设`、`尚未验证` 或 `文献待核查` 的问题，不能单独支撑强结论。
+1. 从 `paper-profile.yaml` 和 `story.md` 确认最小可辨识研究对象、叙事中心、重点解释关系和证据边界。
+2. 在 `ProjectName_blog.md` 用“起、承、转、合、升”讲清一个工程故事：从真实问题进入，经由对象解释、困境与关键转折，落到本文处理、结果闭合和有范围的工程含义。开篇先区分研究对象、应用场景和证据场景，不能让主要算例反向限定通用方法；叙事中心只在写作准备中控制重心，不作为正文标签。
+3. 项目特有判断必须能追到 `claims.md`、`derivation.md`、`evidence_map.md`、登记结果或已核查文献。作者经验和工程直觉只能形成 `尚未验证` 的问题，不能单独支撑强结论。
 4. blog 只提供对外叙事顺序，不提供论文证据或可直接粘贴的正文。Introduction 和 Contributions 必须从研究笔记、结论、推导、登记结果与参考文献重新提炼和改写。
 5. 当 `story.md`、`claims.md`、`evidence_map.md` 或正式结果改变了对外叙事时，同步检查 `ProjectName_blog.md` 是否需要改写。
 
@@ -295,17 +294,18 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 │       └── case123/
 ├── tests/                    # 调参、局部验证和临时检查
 ├── 01_IDEA/                  # 故事线、待验证结论、推导、符号、证据索引、研究轨迹
-├── 02_PAPER/                 # 各篇论文的稿件目录
-│   └── 01_voltage_violations/ # Markdown 草稿、LaTeX 正式稿、配置与返修材料
+├── 02_PAPER/                 # 论文写作规则和各篇论文的稿件目录
+│   ├── AGENTS.md
+│   └── 01_voltage_violations/ # Markdown 稿件、支撑材料、LaTeX 正式稿、配置与返修材料
 ├── 03_REFERENCE/             # 文献目录、原文和专业术语表
 │   └── corpus/               # 各篇稿件的写作语料
-├── AGENTS.md                 # 全局表达、论文写作、MATLAB、求解器和验证规则
-└── .cursor/contracts/        # PowerLit 写作交接合同
+└── AGENTS.md                 # 全局表达、MATLAB、求解器和验证规则
+
 ```
 
 GitHub 不保存空目录，所以模板用少量 README 文件保留关键目录。目录 README 只说明放置规则；结果证据以 `result/`、`01_IDEA/evidence_map.md` 和正式图证据包为准。
 
-`02_PAPER/` 顶层只放论文子目录。每篇论文在 `02_PAPER/<paper>/` 保存稿件，在 `result/<paper>/` 保存结果。两处目录同名，使用至少两位数字序号和有工程含义的小写英文，以 `_` 分隔，例如 `01_voltage_violations`。论文数量不限，已有序号保持稳定。
+`02_PAPER/` 顶层放 `AGENTS.md` 和各篇论文子目录。每篇论文在 `02_PAPER/<paper>/` 保存稿件，在 `result/<paper>/` 保存结果。两处目录同名，使用至少两位数字序号和有工程含义的小写英文，以 `_` 分隔，例如 `01_voltage_violations`。论文数量不限，已有序号保持稳定。
 
 新增论文时建立一对同名目录。从示例论文复制所需的稿件结构和配置示例，按新论文更新配置及返修文件引用的路径，并在 `01_IDEA/story.md` 按论文登记研究目的。相同工况、输入、约束和指标定义下，可在证据索引中引用其他论文目录中的原有结果。
 
@@ -313,18 +313,21 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 | 路径 | 用途 |
 | --- | --- |
-| `manuscript/paper_CN.md` | 中文 Markdown 稿件，首先撰写并由作者确认 |
-| `manuscript/paper_EN.md` | 英文 Markdown 稿件，中文稿确认后撰写 |
+| `manuscript/paper_CN_draft.md` | AI 撰写的中文草稿，作者稿出现后停止更新 |
+| `manuscript/paper_CN_author.md`、`manuscript/paper_EN_author.md` | 作者稿。中英文逐段同时写作，各自使用原生表达，含义一致；作者稿出现后是唯一的事实来源 |
+| `manuscript/supplementary_CN.md`、`manuscript/supplementary_EN.md` | 支撑材料。作者稿出现后同步生成，中英文各自使用原生表达，只保留一个版本，作者直接修改 |
 | `latex/main.tex` | LaTeX 主文件，默认使用 IEEEtran 双栏期刊模板 |
+| `latex/Appendix.tex`、`latex/Supplementary.tex` | 附录和支撑材料，各自可独立编译 |
+| `latex/latexmkrc` | Overleaf 编译跨文档引用时使用，来自 Overleaf 官方说明 |
 | `latex/references.bib` | 当前论文引用的 BibTeX 文献 |
 | `latex/figures/` | 正式稿使用的图片 |
 | `formatting_rules.md` | 默认模板来源与公式、段落、图表、文献排版规则 |
 | `config/case_list.json` | 当前论文的算例入口及运行顺序 |
 | `config/`、`revision/` | 论文配置和返修材料 |
 
-“写论文”和“修改稿件”均按 Markdown 阶段处理。先写 `02_PAPER/<paper>/manuscript/paper_CN.md`，作者明确确认中文稿后，再写 `02_PAPER/<paper>/manuscript/paper_EN.md`；确认前英文稿仅保留章节结构。英文正文开始撰写后，每次修改同步中英文稿的技术内容、公式、符号、图表编号、数值、引用键、成立条件和结论。只有用户明确要求组织 LaTeX 稿件时，才依据已确认的英文稿转稿或修改 LaTeX 正文；已有 LaTeX 文件、Overleaf 配置或 Markdown 草稿完成均不自动触发转稿。转稿后继续同步维护中英文 Markdown 稿件，LaTeX 正文的实质修改同步回两份稿件，模型、公式和结论的重要变化同步到研究笔记和 `01_IDEA/`。具体约定见 [02_PAPER/01_voltage_violations/README.md](02_PAPER/01_voltage_violations/README.md)。
+“写论文”和“修改稿件”先撰写 `02_PAPER/<paper>/manuscript/paper_CN_draft.md`，AI 不单独生成英文草稿。作者主导写作后，中英文作者稿逐段同时推进，技术内容、公式、符号、图表编号、数值、引用键、成立条件和结论保持一致，两种语言各用原生表达。作者稿出现后同步生成中英文支撑材料。只有用户明确要求组织 LaTeX 稿件时，才依据 `paper_EN_author.md` 转稿或修改 LaTeX 正文；已有 LaTeX 文件、Overleaf 配置或 Markdown 稿件完成均不自动触发转稿。转稿后继续维护 Markdown 作者稿，LaTeX 正文的实质修改同步回中英文作者稿，模型、公式和结论的重要变化同步到研究笔记和 `01_IDEA/`。具体约定见 [02_PAPER/AGENTS.md](02_PAPER/AGENTS.md) 和 [02_PAPER/01_voltage_violations/README.md](02_PAPER/01_voltage_violations/README.md)。
 
-`latex/` 包含独立编译所需的正文、文献、图片和期刊模板文件，使用相对路径引用。稿件图片从 `result/<paper>/<case>/figures/` 的正式导出文件中选取，在证据索引中记录来源和稿件路径。建立 Overleaf Git 同步时，明确本地 `latex/` 与 Overleaf 项目根目录的对应关系及同步范围。
+`latex/` 包含独立编译所需的正文、附录、支撑材料、文献、图片、`latexmkrc` 和期刊模板文件，使用相对路径引用。稿件图片从 `result/<paper>/<case>/figures/` 的正式导出文件中选取，在证据索引中记录来源和稿件路径。建立 Overleaf Git 同步时，明确本地 `latex/` 与 Overleaf 项目根目录的对应关系及同步范围。
 
 ---
 
@@ -332,7 +335,7 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 `ProjectName_note.md` 面向电力系统资深工程师和高级研究员，直接说明当前运行或规划任务、现实需求与紧迫性、现有方法的不足及工程后果、本文方法的动机、作用机理和已有结果的工程含义。
 
-`ProjectName_blog.md` 是证据约束的故事型对外叙事参考。它用“起、承、转、合、升”从一个真实工程问题进入，逐步解释对象、参照、困境、关键关系、思路转换、项目处理和更大的工程含义。创新轴、技术对象和 `narrativeArc` 留在写作准备与研究档案中，不以定位卡、路线标签或审计表打断正文。它不是证据索引，也不是论文正文模板；每项项目判断仍要能追到适用范围、证据来源和证据状态。
+`ProjectName_blog.md` 是证据约束的故事型对外叙事参考。它用“起、承、转、合、升”从一个真实工程问题进入，逐步解释对象、参照、困境、关键关系、思路转换、项目处理和更大的工程含义。正文不以定位卡、路线标签或审计表打断叙述。它不是证据索引，也不是论文正文模板；每项项目判断仍要能追到适用范围、证据来源和证据状态。
 
 `ProjectName_changelog.md` 记录研究内容版本。它使用 `YYYY-MM-DD` 作为版本号，最新记录放在最前，每条先用一句话说明该版本修改了什么。它不记录模板本身的发布历史，模板历史仍放在 README 的“版本更新记录”。
 
@@ -385,9 +388,9 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 | 对外叙事参考 | `ProjectName_blog.md` | 在证据边界内组织外部说明，不替代结论、推导、结果、文献或论文正文 |
 | 论文材料 | `02_PAPER/`、`03_REFERENCE/` | 沉淀论文草稿、作者配置示例、参考文献和阅读材料 |
 | 全局规范 | `AGENTS.md` | 全局表达、目录职责、MATLAB 编码、求解器、结果同步和验证 |
-| 论文与文献规范 | `AGENTS.md`、`03_REFERENCE/AGENTS.md` | 工程动机、稿件排版、文献检索、中英文术语和返修 |
+| 论文与文献规范 | `02_PAPER/AGENTS.md`、`03_REFERENCE/AGENTS.md` | 工程动机、稿件协作、排版、文献检索、中英文术语和返修 |
 | 图表规范 | `+ProjectName_utils/+plotting/AGENTS.md` | 算例图表计划、指标、白底绘图、视觉编码和导出文件 |
-| 写作交接合同 | `.cursor/contracts/` | PowerLit 交接字段、版本与来源 |
+
 | 代码质量门 | `+ProjectName_utils/+plotting/save_figure.m` | 在正式出图时检查图表元信息、导出包和检查报告 |
 | 运行记录 | `result/<paper>/<case>/run_manifest.json` | 记录算例入口、环境、配置、输入、缓存、输出和图表证据路径 |
 
@@ -399,15 +402,16 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 | 文件 | 适用内容 |
 | --- | --- |
-| `AGENTS.md` | 全局表达、研究笔记、论文写作与返修、MATLAB 编码、目录职责、运行和验证 |
-| `03_REFERENCE/AGENTS.md` | 默认联网和 PowerLit 检索、40 篇非中文文献、原文获取、专业术语与写作语料 |
+| `AGENTS.md` | 全局表达、研究范围、MATLAB 编码、目录职责、运行和验证 |
+| `02_PAPER/AGENTS.md` | 研究笔记、稿件文件与协作、LaTeX 排版、读者与论述、对外介绍、返修 |
+| `03_REFERENCE/AGENTS.md` | PowerLit 与联网检索、40 篇非中文文献、论文原文、专业术语与写作语料 |
 | `+ProjectName_utils/+plotting/AGENTS.md` | 图表计划、指标、白底、版面、视觉编码和正式导出 |
 
 根目录规范列出各类任务需要读取的子目录规范。撰写根目录研究笔记、维护 `01_IDEA/` 材料或修改根目录算例入口时，也按任务读取相应文件。
 
-Markdown 草稿进入 `02_PAPER/<paper>/manuscript/`，LaTeX 正式稿及稿件用图进入 `02_PAPER/<paper>/latex/`。排版前读取 `02_PAPER/<paper>/formatting_rules.md`。文献用途和术语来源分别维护在 `03_REFERENCE/Powerlit相关论文本地地址.md` 与 `03_REFERENCE/专业术语表.md`；默认禁用词和改写方式集中维护在 `03_REFERENCE/项目禁用词表.md`。
+Markdown 稿件和支撑材料进入 `02_PAPER/<paper>/manuscript/`，LaTeX 正式稿及稿件用图进入 `02_PAPER/<paper>/latex/`。排版前读取 `02_PAPER/<paper>/formatting_rules.md`。文献用途和术语来源分别维护在 `03_REFERENCE/Powerlit相关论文本地地址.md` 与 `03_REFERENCE/专业术语表.md`；默认禁用词和改写方式集中维护在 `03_REFERENCE/项目禁用词表.md`。
 
-PowerLit 交接合同保存在 `.cursor/contracts/`。更新规范时，同步相关 `AGENTS.md`、README 和实际引用；合同字段变化时单独维护其版本与来源。
+更新规范时，同步相关 `AGENTS.md`、README 和实际引用。
 
 ---
 
@@ -470,17 +474,17 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 - 图中可以直接看到的问题、方法作用、方法差异或工程效果。
 - 代表性对比方法及其相同输入、约束、信息和运行条件。
 - 这张图在完整算例故事中承担的作用。
-- 科学问题和审计用 `evidenceRole`；没有可信参照复现任务时，`physicsReproduction` 填 `not_applicable`。
+- 本图回答的科学问题。
 - 数据文件、字段含义、单位、维度和预处理状态。
 - 全局视觉编码。
 - 目标排版尺寸，默认使用 `single-column`，即 IEEE 双栏论文中的一栏宽度。
 - 运行命令、关键参数和随机种子，或明确写 `not_applicable`。
 
-`ProjectName_utils.plotting.save_figure` 会检查图表元信息。缺少 `readerQuestion`、`engineeringObject`、`visibleResult`、`comparedMethods`、`storyContribution`、`claimId`、`sciQuestion`、`physicsReproduction`、`evidenceRole`、`metric`、`dataFiles`、`dataDescription`、`visualEncoding`、`targetLayout`、`command`、`keyParams` 或 `randomSeed` 时，不允许导出正式图。`evidenceRole` 仍使用合同中的四个取值，但只承担审计分类，不形成固定图序，也不要求每个算例凑齐四类图。`templateFigureContractVersion` 由导出器自动记录，用于标识模板侧的读者故事扩展，不改变 PowerLit 基础合同版本。
+`ProjectName_utils.plotting.save_figure` 会检查图表元信息。缺少 `readerQuestion`、`engineeringObject`、`visibleResult`、`comparedMethods`、`storyContribution`、`claimId`、`figurePlanId`、`sciQuestion`、`metric`、`dataFiles`、`dataDescription`、`visualEncoding`、`targetLayout`、`command`、`keyParams` 或 `randomSeed` 时，不允许导出正式图。旧项目遗留的 `contractVersion`、`evidenceRole`、`physicsReproduction` 字段由导出器接收并原样保存，不再检查。
 
-使用本模板时，默认调用 `$powerlit-power-systems-paper-writing` 检索目标期刊和问题近邻论文，学习同类工程问题通常展示哪些物理量、如何选择代表性方法以及怎样组织直接对比。模板先写完整算例故事，再生成图清单。文献中的物理复现、灵敏度、约束作用、方法组成、运行时间或边界图只有在当前论文主张需要时才进入计划，不能按固定证据角色自动补齐。
+规划正式图前，先在 `03_REFERENCE/corpus/<paper>/写作语料.md` 的算例分析部分查看目标期刊和问题近邻论文，了解同类工程问题通常展示哪些物理量、如何选择代表性方法以及怎样组织直接对比。模板先写完整算例故事，再生成图清单。文献中的物理复现、灵敏度、约束作用、方法组成、运行时间或边界图只有在当前论文主张需要时才进入计划。
 
-生成正式绘图代码前，先看相近论文如何展示同类结果。优先查 `03_REFERENCE/` 中已收集文献和 PowerLit 检索结果；本地材料不足时，再联网检索最近或最接近的论文。调研时记录论文来源、图型、指标组织、对比方法分组、方法组成对比是否单独成图、坐标轴与图例写法，以及不同算例或运行时间的比较方式。模板参考展示方式和组织逻辑，保留本文自己的数据、结论、图注和视觉表达。
+生成正式绘图代码前，先看相近论文如何展示同类结果。优先查 `03_REFERENCE/` 中已收集文献和写作语料；材料不足时，再检索最近或最接近的论文。调研时记录论文来源、图型、指标组织、对比方法分组、方法组成对比是否单独成图、坐标轴与图例写法，以及不同算例或运行时间的比较方式。模板参考展示方式和组织逻辑，保留本文自己的数据、结论、图注和视觉表达。
 
 绘制参数变化分析图或灵敏度分析图前，先查同类期刊论文比较的参数、参数范围、步长、归一化方式、默认值和横轴组织方式。参数选择应回应具体工程问题；本文采用不同设置时，在研究笔记、manifest 或图注草稿中说明技术原因。
 
@@ -531,13 +535,13 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 `ProjectName_note.md`、`01_IDEA/story.md`、`01_IDEA/claims.md` 和创新点锚定正文使用领域通用术语、工程对象、物理量、模型关系和可查证算例名称。生造词、内部实验配置代号、临时参数组名、分支名或脚本缩写只放在证据编号、入口文件、结果路径、run manifest、Git 记录或配置字段中，不作为研究对象、工程痛点、模型名称、方法名称或贡献主语。
 
-文献检索默认覆盖目标期刊及与当前工程问题相关的高水平期刊，并检索可访问的本地 PowerLit。阅读同类问题的工程表述、输入假设、方法能力、机理原因和工程后果，再组织研究笔记中的论述。论文引言先写入 `02_PAPER/<paper>/manuscript/paper_CN.md`，作者确认后撰写 `paper_EN.md`，随后同步修改两份稿件；只有用户明确要求组织 LaTeX 稿件时，才依据已确认的英文稿转稿或修改 LaTeX 正文。
+文献检索覆盖目标期刊及与当前工程问题相关的高水平期刊，流程见 `03_REFERENCE/AGENTS.md`。阅读同类问题的工程表述、输入假设、方法能力、机理原因和工程后果，再组织研究笔记中的论述。稿件写作的文件安排和协作方式见 `02_PAPER/AGENTS.md`。
 
-每个具体项目至少收录 40 篇经核查的高水平非中文参考文献，按 DOI 和题名合并重复记录。`03_REFERENCE/Powerlit相关论文本地地址.md` 逐篇列出全部作者、题名、期刊、年份、卷号、期号、页码或文章编号、DOI、本文用途，以及已经检查存在的 PowerLit PDF 和 JSON 地址。通用模板尚未指定课题，目录数量从零记录。
+每个具体项目至少收录 40 篇高水平非中文参考文献，按 DOI 和题名合并重复记录。`03_REFERENCE/Powerlit相关论文本地地址.md` 逐篇列出全部作者、题名、期刊、年份、卷号、期号、页码或文章编号、DOI、用途、全文位置和获取状态。通用模板尚未指定课题，目录数量从零记录。
 
-项目需要对标的论文必须获取完整原文 PDF，直接保存到 `03_REFERENCE/papers/`，不再下设子文件夹。文件名采用 `论文发表年份-作者-方法简称.pdf`，作者使用第一作者姓氏的原文拼写；已有 PowerLit 原文时复制到此目录。文献目录同时记录项目内相对路径、方法简称、获取来源、版本、日期和具体对标用途，方法实现与结果比较核对原文中的假设、参数和算例条件。
+对标论文和写作语料来源论文保存完整原文 PDF，直接放在 `03_REFERENCE/papers/`，不再下设子文件夹。文件名采用 `论文发表年份-作者-方法简称.pdf`，作者使用第一作者姓氏的原文拼写；PowerLit 已有原文时复制到此目录。文献目录同时记录全文位置、用途、获取来源和日期，方法实现与结果比较核对原文中的假设、参数和算例条件。
 
-已查到期刊论文但暂未取得原文时，在检索答复中逐篇给出可点击的原文下载地址和经核实的完整 DOI，优先给出 PDF 下载链接。没有可核实的直链时，给出出版商或机构资料库的论文页。执行细则见 [文献检索规定](03_REFERENCE/AGENTS.md#对标论文原文)。
+已查到期刊论文但暂未取得原文时，在检索答复中逐篇给出论文题名、原文下载地址（没有直链时给出出版商或机构资料库论文页）和完整 DOI，同时登记到文献目录的“待人工下载”表，由作者下载后放入 `03_REFERENCE/papers/`。执行细则见 [PowerLit 与联网检索](03_REFERENCE/AGENTS.md#powerlit-与联网检索)。
 
 项目方法对比采用相关高水平期刊中的电力系统研究。期刊范围包括 IEEE TPWRS、TSG、TPWRD、TSTE、TEC、TIA、TII，以及 Applied Energy、Energy、Renewable Energy、Nature、Nature Energy、Nature Communications 等。核查期刊来源、论文的电力系统研究内容，以及工程对象、模型、输入条件和评价指标与本文的关系，在文献目录中记录依据。具体要求见 `03_REFERENCE/AGENTS.md`。
 
@@ -547,27 +551,13 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 专业术语查证后才能用于正文，优先采用对象和模型相近的期刊文献中的名称。已核实表达、来源和待核实候选分别维护在 [专业术语表](03_REFERENCE/专业术语表.md) 中。建模表述区分定义、假设、近似、能力和实际结果，据此选择 `can`、`is` 等结构；“物理”仅在具有具体技术含义时使用。
 
-优先采用同类电力系统期刊的常用表达。跨学科术语确有必要时，查证后说明它在本文中对应的对象和用途。正文用电路关系、设备响应和运行约束解释工程直觉，只保留论证所需的公式和关键数值。详细写作要求见 [论文写作规则](AGENTS.md)。
+优先采用同类电力系统期刊的常用表达。跨学科术语确有必要时，查证后说明它在本文中对应的对象和用途。正文用电路关系、设备响应和运行约束解释工程直觉，只保留论证所需的公式和关键数值。详细写作要求见 [论文写作规则](02_PAPER/AGENTS.md)。
 
 研究笔记结合具体文献、推导或算例说明判断，写清适用工况和关键条件，解释结果对运行或规划决策的作用。详细证据状态登记在 `01_IDEA/claims.md` 和 `01_IDEA/evidence_map.md`。
 
 AI 生成的研究笔记、论文草稿、审稿回复、图注、README 和代码注释遵守根目录 `AGENTS.md`；涉及稿件、文献或图表时读取对应子目录的 `AGENTS.md`。文本直接陈述研究对象、工程问题、模型关系、理论意义、工程价值及支持证据，方法名称和专业用语应能被同行理解。
 
-以下标签供 `01_IDEA/claims.md` 和证据索引登记结论状态。
-
-- `已由理论推导支持`
-- `已由数值实验支持`
-- `已由代码实现支持`
-- `已有 Git 版本记录`
-- `仅为当前假设`
-- `尚未验证`
-- `结果不稳定`
-- `当前证据不足`
-- `已被实验排除`
-- `暂时放弃`
-- `文献待核查`
-- `代码尚未实现`
-- `结果待复核`
+证据状态共四种，供 `01_IDEA/claims.md` 和证据索引登记结论状态：`已由理论推导支持`、`已由数值实验支持`、`尚未验证`、`已排除`。
 
 研究档案可标注缺项。稿件中只说明影响当前判断的未知条件及其后果。
 
@@ -623,10 +613,10 @@ ProjectName_case123
 | 运行 manifest | 每个正式算例写出 `result/<paper>/<case>/run_manifest.json`，并记录入口命令、Git、环境、配置、输入、缓存和输出 |
 | 证据索引 | 正式结果已登记到 `01_IDEA/evidence_map.md` |
 | 研究笔记 | `ProjectName_note.md` 说明当前工程需求、紧迫性、现有不足及后果、方法机理和结果的工程含义 |
-| 文献与术语 | 至少 40 篇高水平非中文相关文献具有完整书目信息、用途及核实的本地地址，中英文术语表记录来源和定义 |
+| 文献与术语 | 至少 40 篇高水平非中文相关文献具有完整书目信息、用途和全文位置，中英文术语表记录来源和定义 |
 | 写作语料 | 已取得首批相关全文的稿件有对应的语料文件，摘录和写法归纳可定位到原文 |
 | 方法对比来源 | 对比方法来自相关高水平期刊中的电力系统研究，已核实期刊来源、论文内容及其工程对象、模型、输入条件和评价指标与本文的关系 |
-| 对标论文原文 | PDF 直接保存在 `03_REFERENCE/papers/`。文件名、项目内路径、来源、版本及对标用途与文献目录一致。待获取论文在答复和文献目录中逐篇列明原文下载地址及完整 DOI |
+| 论文原文 | 对标和语料来源论文的 PDF 直接保存在 `03_REFERENCE/papers/`，文件名、用途和获取状态与文献目录一致；待人工下载的论文列在文献目录的“待人工下载”表 |
 | 文档用词 | 已读取项目禁用词表并逐句检查，专业术语已核实，建模表述保留定义、假设、近似和结论的适用条件 |
 | 对外介绍 | `ProjectName_blog.md` 已替换项目名并围绕一个真实工程问题形成“起、承、转、合、升”的连续故事；研究对象、应用场景和证据场景已经分开，删除主要算例名称后仍能辨认通用问题、方法和主判断；正文没有定位卡、路线标签和过多写作过程说明，项目判断可追到范围、证据来源和证据状态 |
 | 研究版本 | `ProjectName_changelog.md` 已按日期倒序记录实质研究内容修改，且最新条目用一句话说明本版变化 |
@@ -663,7 +653,7 @@ ProjectName_case123
 建议跟踪：
 
 - 模板入口和 MATLAB 包目录。
-- 根目录及子目录的 `AGENTS.md`，以及 `.cursor/contracts/` 中的写作交接合同。
+- 根目录及子目录的 `AGENTS.md`。
 - `01_IDEA/`、`02_PAPER/<paper>/config/author-profile.example.yaml`、`03_REFERENCE/` 中的轻量文本材料。
 - `03_REFERENCE/papers/` 中选定对标论文的 PDF 及对应文献记录。
 - `02_PAPER/<paper>/manuscript/`、`02_PAPER/<paper>/latex/` 中的稿件源文件、BibTeX、必要模板文件和稿件用图；LaTeX 编译中间文件由 `.gitignore` 排除。
@@ -688,4 +678,4 @@ ProjectName_case123
 
 本模板刻意保持根目录轻量。常规工作优先进入已有目录、已有 MATLAB 包目录和每个算例的 `figures/`。项目规模确实需要新的组织方式时，由项目作者明确决定，再补充相应说明。
 
-正式研究材料和执行规范分别维护。`README.md`、`ProjectName_note.md`、`ProjectName_changelog.md` 和 `01_IDEA/*` 呈现研究内容、结果依据和交接材料；根目录及子目录的 `AGENTS.md` 保存执行规范，`.cursor/contracts/` 保存写作交接合同。
+正式研究材料和执行规范分别维护。`README.md`、`ProjectName_note.md`、`ProjectName_changelog.md` 和 `01_IDEA/*` 呈现研究内容、结果依据和交接材料；根目录及子目录的 `AGENTS.md` 保存执行规范。
