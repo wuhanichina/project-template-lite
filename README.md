@@ -1,6 +1,6 @@
 # project-template-lite
 
-Version: 2026.11.26
+Version: 2026.12.04
 
 > 📌 面向电力系统方向的科研论文，帮助研究者把代码、数据、结果、图表和论文材料整理成一套可复现、可追溯、可交接的研究档案。
 
@@ -14,20 +14,18 @@ Version: 2026.11.26
 
 ## 版本更新记录
 
-仅保留最近 10 个日期版本；同一日期的多项修改合并为一条。当前模板版本：**2026.11.29**。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时只处理两个版本之间的差异。
+页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
-- 2026-11-29 · 模板版本 2026.11.29。稿件分为 AI 草稿（`paper_CN_draft.md`）和作者稿（`paper_CN_author.md`、`paper_EN_author.md`），作者稿出现后同步生成中英文支撑材料；写作规则单独放入 `02_PAPER/AGENTS.md`；`latex/` 增加 `Appendix.tex`、`Supplementary.tex` 和 Overleaf 跨文档引用用的 `latexmkrc`；论文配置新增 `readership` 和 `knowledgePresumption`；撤销 PowerLit 交接合同及图件元数据中的合同版本号和证据角色白名单，证据状态精简为四种；语料按章节组织，新增 PowerLit 位置配置（`~/.powerlit/config.yaml`）和人工下载清单；规则文字去除审计化和防守性表述。
-
-- 2026-11-26 · 首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
-- 2026-11-25 · 文献检索默认优先目标期刊和相关高水平期刊。未取得原文时逐篇返回原文下载地址和经核实的完整 DOI，并同步登记在文献目录。
+- 2026-12-04：补齐近期版本记录，校正示例算例的编号和结果路径、证据状态、文献计数及绘图参数说明。
+- 2026-12-03：明确摘要和结论需交代核心科学发现及其对系统运行或规划的意义，规定论文使用公开的专业名称并将内部代号留在研究档案，要求及时修正稿件中的错字、编号和排版问题。
+- 2026-12-02：细化写作前的语料查阅与术语检索、摘要和引言的内容取舍、算例分析的重点及图组与子图编号顺序。
+- 2026-12-01：补充信息顺序、术语复现、指代和段落衔接要求，明确中英文分别采用各自的科技论文表达习惯。
+- 2026-11-29：区分中文草稿、中英文作者稿及支撑材料。将写作规则集中到 `02_PAPER/AGENTS.md`，增加独立附录、支撑材料及 Overleaf 跨文档引用配置。论文配置增加 `readership` 和 `knowledgePresumption`。移除 PowerLit 交接配置文件，取消对图件元信息中合同版本号和证据角色的检查，将证据状态精简为四种。按章节组织语料，增加 PowerLit 位置配置和待人工下载表，并修订规则用语。
+- 2026-11-26：首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
+- 2026-11-25：文献检索默认优先目标期刊和相关高水平期刊。未取得原文时逐篇返回原文下载地址和经核实的完整 DOI，并同步登记在文献目录。
 - 2026-11-24：汇总各研究项目新增的禁用表达。主词表补充比较条件、计算步骤与计时范围、基准运行点和越限判定等写法，具体模型和工况的改写见[分领域用词示例](03_REFERENCE/分领域用词示例.md)。
 - 2026-11-22：按作者确认的单篇论文及目标期刊确定研究范围，明确补充研究与成稿条件，并更新研究笔记、研究问题、贡献表述、符号和算例图表示例。汇总各研究项目记录的禁用词、直译用语和内部简称，补充电网运行、输配电规划、源荷时序、调度、暂态稳定和碳排放流中的改写方式。数学及跨学科用语按定义和适用条件核对。
-- 2026-11-21：支持一库多文。稿件与结果按同名论文目录组织，通用写作规则集中到根目录。MATLAB 入口按每篇论文的算例清单运行并保存结果和汇总。
-- 2026-11-09：明确论文用词、公式和算例写作要求。专业术语须先查证，按需使用跨学科术语，正文保留论证所需的公式和关键数值。图表提供定量结果，正文说明观察到的规律，结合前文模型解释成因，并依据结果提炼运行或规划准则。
-- 2026-11-05：扩充项目禁用词表，要求明确误差对应的电气量、参照值与计算公式，目标量、相关方程和变量的实际用途，多个对象之间的编号关系，以及设备的具体参数、来源和限值。
-- 2026-11-04：扩充项目禁用词表，要求具体说明材料的撰写与发布安排，以及比较分析中改变的条件、相同输入和结果依据。
-- 2026-11-03：扩充项目禁用词表，要求明确说明确定对象、固定参数、保持版本或限制文件访问的具体动作和条件。
-- 2026-11-02：扩充项目禁用词表，要求直接说明电网或调度模型是否计及网络约束、功率平衡范围及节点或区域的合并方式。
+- 2026-11-21：稿件与结果按同名论文目录组织，当时的通用写作规则集中到根目录。MATLAB 入口按每篇论文的算例清单运行并保存结果和汇总。
 
 ---
 
@@ -207,12 +205,12 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 | 任务 | 先看哪里 | 应修改哪里 | 完成信号 |
 | --- | --- | --- | --- |
-| 开一个新项目 | `README.md`、`01_IDEA/README.md` | `ProjectName*` 文件和三个 `+ProjectName_*` 包目录 | 项目简称替换完成，根入口可运行 |
+| 开一个新项目 | `README.md`、`01_IDEA/README.md` | `ProjectName*` 文件和三个 `+ProjectName_*` 包目录 | 项目简称、文件名、包名和调用引用一致 |
 | 作者确认新增研究问题后 | `01_IDEA/story.md` 中对应论文的目的与范围 | `story.md`、论文配置、`claims.md`、研究笔记与研究内容版本 | 写清确认的新问题、变更原因及所需依据 |
 | 增加正式算例 | 现有 `ProjectName_case*.m` | 新算例入口、所属论文的 `config/case_list.json`、`result/<paper>/<case>/`、`evidence_map.md` | 算例可从 `data/` 从零开始运行并写出 `run_manifest.json` |
 | 增加核心方法 | `01_IDEA/derivation.md` | `+ProjectName_core/+<对象或阶段>/` | 函数名表达物理对象、数学操作或求解阶段 |
 | 增加对比算法 | `+ProjectName_sota/README.md` | `+ProjectName_sota/+<算法族>/` | 与本文方法共用数据、指标和约束口径 |
-| 生成正式图 | `result/<paper>/<case>/figures/README.md` | `+ProjectName_utils/+plotting/`、算例出图调用 | `.fig/.png/.svg`、CSV、追溯记录和检查报告齐全 |
+| 生成正式图 | `+ProjectName_utils/+plotting/AGENTS.md` | `+ProjectName_utils/+plotting/`、算例出图调用 | FIG、PNG、SVG、所选投稿格式、绘图数据、追溯记录和检查报告齐全 |
 | 写论文或修改稿件 | `ProjectName_note.md`、`02_PAPER/AGENTS.md`、中英文 Markdown 稿件 | 先写 `02_PAPER/<paper>/manuscript/paper_CN_draft.md`；作者主导阶段在 `paper_CN_author.md` 和 `paper_EN_author.md` 中同时推进，并生成 `supplementary_CN.md`、`supplementary_EN.md`；只有明确要求组织 LaTeX 稿件时才依据英文作者稿转稿 | 中英文技术内容一致，重要结论能追到结论记录、公式、结果和证据状态 |
 | 写对外介绍 | `ProjectName_blog.md`、`ProjectName_note.md` | `ProjectName_blog.md`，必要时同步 `story.md`、`claims.md` 或 `ProjectName_changelog.md` | blog 围绕一个工程问题连续推进，减少定位卡、路线标签和写作过程说明；项目判断仍可追到范围、证据来源和证据状态 |
 | 投稿前复核 | `01_IDEA/evidence_map.md` | `ProjectName_note.md`、`ProjectName_changelog.md`、结果目录、稿件材料 | 证据、模型、指标、工程场景和结论表述一致 |
@@ -348,13 +346,13 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 - `evidence_map.md`：待验证结论到入口脚本、运行 manifest、结果文件和证据状态的索引。
 - `research_trace.yaml`：关键决策、分叉探索、失败路径、路线转向和未解决问题。
 
-`ProjectName_case33bw.m` 和 `ProjectName_case123.m` 是算例级正式入口。每个入口负责编排本算例的完整流程：配置、输入检查、终端步骤跟踪、数据加载、本文方法、对比算法、指标汇总、结果写入和正式图导出。入口文件只组织流程，具体计算、IO、指标、绘图和对比算法放入对应 MATLAB 包目录。
+`ProjectName_case33bw.m` 和 `ProjectName_case123.m` 分别给出 33 节点和 123 节点配电网算例的入口结构，涵盖配置、输入检查、进度跟踪、本文方法、对比方法、指标汇总和图表导出。`data/` 当前只有目录说明。实际项目需要放入网络和运行数据，并在对应 MATLAB 包中补齐模型计算、对比方法、指标和绘图实现。
 
 在 `02_PAPER/<paper>/config/case_list.json` 中按运行顺序填写算例函数名，格式为 JSON 字符串数组，函数名无需附加 `.m`。增加论文或调整算例时，编辑该论文的清单。 [示例算例清单](02_PAPER/01_voltage_violations/config/case_list.json)
 
 在 MATLAB 项目根目录调用 `ProjectName("01_voltage_violations")`。入口先核对所选论文的清单，再依次运行其中登记的算例，将汇总写入 `result/<paper>/project_summary.txt`。`ProjectName` 不带参数时使用模板示例论文。需要单独运行一个算例时，可调用 `ProjectName_case33bw(pwd, "01_voltage_violations")`。
 
-`ProjectName.m` 是项目级汇总入口。它串联模板登记的算例入口，并预留跨算例汇总表和全局图表出口，例如规模扩展对比、总体性能对比和跨算例结果摘要。
+`ProjectName.m` 还为跨算例图表预留 `result/<paper>/project/figures/`。当前示例入口生成流程状态和输出路径，运行状态为 `scaffold`。摘要和运行记录的布局见[示例结果目录](result/01_voltage_violations/README.md)。
 
 `+ProjectName_core/` 放定义本文贡献的核心代码，例如物理模型、数学模型、核心算法、求解器封装和论文主指标。
 
@@ -421,7 +419,7 @@ Markdown 稿件和支撑材料进入 `02_PAPER/<paper>/manuscript/`，LaTeX 正�
 
 MATLAB 绘图统一使用白色背景，坐标轴和文字使用黑色。新图通过 `ProjectName_utils.plotting.create_figure` 创建，已有图可调用 `ProjectName_utils.plotting.apply_white_background(fig)`；正式图和诊断图导出前均重新设置白底，PNG、SVG、PDF、TIFF 和 FIG 保持一致。MATLAB R2025a 及后续版本显式将图窗 `Theme` 设置为 `"light"`，背景和文字使用明确的对象颜色设置。
 
-正式论文图以 MATLAB 脚本作为统一出口，形成源图、预览图、矢量图、绘图数据、追溯记录和检查报告组成的证据包。截图、复制粘贴、Python/Matplotlib、Excel 或 Origin 可以用于临时讨论；正式论文图从 MATLAB 证据包中取得。投稿阶段如果需要 `.pdf`、`.eps` 或 `.tiff`，由同一 MATLAB 图窗和同一导出脚本额外生成。
+正式论文图由 MATLAB 导出源图、预览图、矢量图、绘图数据、追溯记录和检查报告。截图、复制粘贴、Python/Matplotlib、Excel 或 Origin 可以用于临时讨论。默认同时导出 `.pdf`，期刊需要 `.eps` 或 `.tiff` 时可通过同一导出函数指定。
 
 出图规则的优先级固定为：
 
@@ -443,7 +441,7 @@ result/<paper>/<case>/figures/
 ProjectName_utils.plotting.save_figure(...)
 ```
 
-默认图表 profile 为 `ProjectName_utils.plotting.figure_profile("ieee")`。`create_figure()` 默认创建可见的单栏宽度 `8.89 cm` 初始图窗，也可以显式选择 `half-column`、`single-column` 或 `double-column`。选定初始布局后，由作者手动调整长宽比、坐标区、图例和留白。批处理可以显式设置 `Visible="off"`；`save_figure` 导出后恢复源图窗状态，但保存的 `.fig` 双击打开时保持可见。`save_figure` 默认保留当前图窗尺寸，并在 manifest 中记录实际宽高；只有显式设置 `ApplyProfileSize=true` 时才按 metadata 的 `targetLayout` 重置尺寸。双栏论文中的单栏图和跨栏图正常使用 10 pt，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字在最终排版尺寸下最小为 8 pt，确需缩小字号时显式设置 `FontSizePt` 并记录；插图缩放后同步核对实际字号。目标期刊给出更具体要求时，以目标期刊为准。
+默认图表配置为 `ProjectName_utils.plotting.figure_profile("ieee")`。`create_figure()` 默认以 `8.89 cm` 单栏宽度打开可见图窗，也可显式选择 `half-column`、`single-column` 或 `double-column`。选定初始布局后，由作者手动调整长宽比、坐标区、图例和留白。批处理可以设置 `Visible="off"`，保存的 `.fig` 打开时图窗可见。`save_figure` 导出后默认关闭源图窗，指定 `CloseFigure=false` 可保留源图窗及其原有的可见状态。导出默认保留当前尺寸，并在 manifest 中记录实际宽高。设置 `ApplyProfileSize=true` 时按 `targetLayout` 重置尺寸。双栏论文中的单栏图和跨栏图正常使用 10 pt，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字在最终排版尺寸下最小为 8 pt。确需缩小字号时显式设置 `FontSizePt` 并记录，插图缩放后同步核对实际字号。目标期刊给出更具体要求时，以目标期刊为准。
 
 同一项目内折线图的 x、y 轴网格线统一同时开启或关闭，默认关闭，次网格线关闭。在 `01_IDEA/figure_plan.md` 记录选择，并同步 `figure_profile.m` 中的 `lineGrid`，创建与导出时使用同一设置。英文、数字及单位使用 Times New Roman，中文使用微软雅黑（`Microsoft YaHei`）；纯中文对象显式指定字体，中英文混排用 TeX 字体分组分别包裹。所需字体须已安装，导出时保留中文字体设置。
 
@@ -537,7 +535,7 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 文献检索覆盖目标期刊及与当前工程问题相关的高水平期刊，流程见 `03_REFERENCE/AGENTS.md`。阅读同类问题的工程表述、输入假设、方法能力、机理原因和工程后果，再组织研究笔记中的论述。稿件写作的文件安排和协作方式见 `02_PAPER/AGENTS.md`。
 
-每个具体项目至少收录 40 篇高水平非中文参考文献，按 DOI 和题名合并重复记录。`03_REFERENCE/Powerlit相关论文本地地址.md` 逐篇列出全部作者、题名、期刊、年份、卷号、期号、页码或文章编号、DOI、用途、全文位置和获取状态。通用模板尚未指定课题，目录数量从零记录。
+每个具体项目至少收录 40 篇高水平非中文参考文献，按 DOI 和题名合并重复记录。`03_REFERENCE/Powerlit相关论文本地地址.md` 逐篇列出全部作者、题名、期刊、年份、卷号、期号、页码或文章编号、DOI、用途、全文位置和获取状态。文献目录分别统计已收录和已取得全文的篇数，通用模板的两项计数均为 0。
 
 对标论文和写作语料来源论文保存完整原文 PDF，直接放在 `03_REFERENCE/papers/`，不再下设子文件夹。文件名采用 `论文发表年份-作者-方法简称.pdf`，作者使用第一作者姓氏的原文拼写；PowerLit 已有原文时复制到此目录。文献目录同时记录全文位置、用途、获取来源和日期，方法实现与结果比较核对原文中的假设、参数和算例条件。
 
@@ -613,7 +611,7 @@ ProjectName_case123
 | 运行 manifest | 每个正式算例写出 `result/<paper>/<case>/run_manifest.json`，并记录入口命令、Git、环境、配置、输入、缓存和输出 |
 | 证据索引 | 正式结果已登记到 `01_IDEA/evidence_map.md` |
 | 研究笔记 | `ProjectName_note.md` 说明当前工程需求、紧迫性、现有不足及后果、方法机理和结果的工程含义 |
-| 文献与术语 | 至少 40 篇高水平非中文相关文献具有完整书目信息、用途和全文位置，中英文术语表记录来源和定义 |
+| 文献与术语 | 至少 40 篇高水平非中文相关文献具有完整书目信息、用途和获取状态。已取得原文的论文记录全文位置，中英文术语表记录来源和定义 |
 | 写作语料 | 已取得首批相关全文的稿件有对应的语料文件，摘录和写法归纳可定位到原文 |
 | 方法对比来源 | 对比方法来自相关高水平期刊中的电力系统研究，已核实期刊来源、论文内容及其工程对象、模型、输入条件和评价指标与本文的关系 |
 | 论文原文 | 对标和语料来源论文的 PDF 直接保存在 `03_REFERENCE/papers/`，文件名、用途和获取状态与文献目录一致；待人工下载的论文列在文献目录的“待人工下载”表 |

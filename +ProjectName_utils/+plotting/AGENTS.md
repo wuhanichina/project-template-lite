@@ -30,14 +30,14 @@
 - 全部 MATLAB 图窗、坐标区和导出文件均采用白色背景，图例采用无边框、透明背景，坐标轴及文字使用清晰的黑色；正式图和诊断图均遵守此要求。
 - 新图使用 `ProjectName_utils.plotting.create_figure(targetLayout)`；已有图使用 `ProjectName_utils.plotting.apply_white_background(fig)`。最低支持 MATLAB R2025a，图窗 `Theme` 显式设置为 `"light"`，背景和文字采用明确的对象颜色设置。
 - `exportgraphics` 显式指定 `BackgroundColor="white"`；FIG 和 `print` 导出保持相同背景。白底设置失败时应明确报错。
-- 使用显式图窗和坐标区句柄。新图默认可见，供作者调整；批处理可显式设置 `Visible="off"`。所有 `.fig` 文件中保存的图窗 `Visible` 属性必须为 `'on'`，每次调用 `savefig` 前显式设置。`save_figure` 保存后恢复源图窗的可见状态，文件中的属性保持 `'on'`。
+- 使用显式图窗和坐标区句柄。新图默认可见，供作者调整。批处理可显式设置 `Visible="off"`。所有 `.fig` 文件中保存的图窗 `Visible` 属性必须为 `'on'`，每次调用 `savefig` 前显式设置。`save_figure` 导出后默认关闭源图窗。指定 `CloseFigure=false` 时保留源图窗，并恢复其原有的可见状态。
 - 导出默认保留作者调整后的尺寸、长宽比、坐标区、图例和留白，并记录实际尺寸。只有显式设置 `ApplyProfileSize=true` 时才重置图形尺寸。
 
 ## 字体、尺寸与全局视觉编码
 
 - 默认配置为 `ProjectName_utils.plotting.figure_profile("ieee")`。目标期刊的明确要求优先于默认配置。
 - 默认 `single-column` 宽度为 `8.89 cm`。双栏论文中的图，无论占用单栏还是跨越双栏，正常情况下全部文字均使用 `10 pt`，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字最小为 `8 pt`；确需缩小字号时显式设置 `FontSizePt` 并写入 manifest。按稿件最终显示尺寸核对字号，插图缩放后也须满足最小字号。作者可按实际排版选择 `half-column` 或 `double-column`，再调整长宽比及留白。
-- 图中英文、数字及单位统一使用 Times New Roman，中文统一使用微软雅黑（MATLAB 字体名称为 `Microsoft YaHei`）。纯中文文字显式设置 `FontName="Microsoft YaHei"`；中英文混排使用 `Interpreter="tex"`，用 `{\fontname{Microsoft YaHei}中文}` 和 `{\fontname{Times New Roman}English}` 分别包裹文字，明确各段字体。刻度标签混排时设置 `TickLabelInterpreter="tex"`，图例混排时向 `place_legend` 传入 `Interpreter="tex"`。检查所需字体已安装，禁止静默替换字体。坐标轴线宽、曲线线宽、标记尺寸和分辨率采用当前 profile 中的定义。
+- 图中英文、数字及单位统一使用 Times New Roman，中文统一使用微软雅黑（MATLAB 字体名称为 `Microsoft YaHei`）。纯中文文字显式设置 `FontName="Microsoft YaHei"`；中英文混排使用 `Interpreter="tex"`，用 `{\fontname{Microsoft YaHei}中文}` 和 `{\fontname{Times New Roman}English}` 分别包裹文字，明确各段字体。刻度标签混排时设置 `TickLabelInterpreter="tex"`，图例混排时向 `place_legend` 传入 `Interpreter="tex"`。检查所需字体已安装，禁止静默替换字体。默认 IEEE 配置在导出时将坐标轴线宽、曲线线宽、标记尺寸分别设为至少 `0.75 pt`、`1.2 pt`、`5 pt`，保留原图中更大的设置。`plot_method_line` 创建曲线时默认使用 `1.8 pt` 线宽。导出分辨率采用所选配置的设定值。
 - 同一项目内所有折线图统一设置 x、y 轴网格线，两者同时开启或同时关闭，默认关闭，次网格线默认关闭。项目统一选择记录在 `01_IDEA/figure_plan.md`，并同步 `figure_profile` 中的 `lineGrid`；创建和导出时沿用该设置。
 - 图形质量的优先顺序为：数据真实性、结果来源、黑白可辨识、字号可读性、目标版面尺寸、美观。
 - 配色、线型和标记的选择推荐参考 [EasyPlot](https://github.com/Rimagination/easyplot) 的色带目录与图形可读性建议。根据变量类型、方法数量和图形密度选择方案，使用准确的色带 ID 或明确的 HEX/RGB 值；保持本项目的 MATLAB 绘图和正式导出方式。
@@ -76,7 +76,7 @@
 
 ## 导出文件与结果登记
 
-- 正式算例图保存在 `result/<paper>/<case>/figures/`，通过 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、适用的绘图数据 CSV、`figure_manifest.jsonl` 和 `figure_check_report.md`。期刊需要 PDF、EPS 或 TIFF 时，从同一图窗和导出函数生成。
+- 正式算例图通过 `ProjectName_utils.plotting.save_figure` 保存到 `result/<paper>/<case>/figures/`，导出 FIG、PNG、SVG、适用的绘图数据 CSV、`figure_manifest.jsonl` 和 `figure_check_report.md`。默认 IEEE 配置同时导出 PDF。期刊需要 EPS 或 TIFF 时，通过同一导出函数指定相应格式。
 - 正式论文图由 MATLAB 统一导出。截图、复制粘贴及其他绘图软件仅用于临时讨论。
 - 图表成为论文依据前，在 `01_IDEA/evidence_map.md` 登记图表与 `claimId`、证据编号及结果文件的关系。
 - 算例在数值结果及正式图导出结束后写入 `result/<paper>/<case>/run_manifest.json`，确保包含图表与相关证据路径。

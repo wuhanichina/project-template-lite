@@ -1,6 +1,8 @@
 # data
 
-Put raw input data, case files, and small template examples here.
+Put raw input data, network case files, and parameter tables here. This template
+contains directory instructions. The `case33bw` and `case123` examples define a
+workflow to populate with project data and calculation code.
 
 This directory is the complete reproducibility input set. A submitted project should
 be able to start its full formal computation from the code plus files in

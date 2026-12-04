@@ -52,7 +52,7 @@ Introduction 和 Contributions 从研究档案、结论、推导、登记结果�
 
 正文、图注、审稿回复和作者侧说明遵守根目录 [AGENTS.md](../../AGENTS.md) 和 [02_PAPER/AGENTS.md](../AGENTS.md) 的表达、写作与返修规则。
 
-正式论文图来自 `result/<paper>/<case>/figures/`，并由 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、可选格式、绘图数据、manifest 和检查报告。图表成为论文证据前，应在 `01_IDEA/evidence_map.md` 登记。
+正式论文图来自 `result/<paper>/<case>/figures/`，并由 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、绘图数据、manifest 和检查报告。默认 IEEE 配置同时导出 PDF。图表成为论文证据前，在 `01_IDEA/evidence_map.md` 登记。
 
 ## 作者配置
 

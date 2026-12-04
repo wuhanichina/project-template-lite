@@ -18,8 +18,8 @@
 
 | 项目 | 选定内容 |
 | --- | --- |
-| 方案状态与选定日期 | 本文方法默认中国红已确定，2026-11-01；其他方法的项目配色待选定 |
-| 参考来源及版本或查阅日期 | 用户指定中国红，项目选定颜色值 `#C3272B`，2026-11-01；其他配色参考 [EasyPlot 色带记录](https://github.com/Rimagination/easyplot/blob/main/assets/palettes.json) |
+| 方案状态与选定日期 | 本文方法沿用模板默认中国红。各项目在此记录选定方案及日期 |
+| 参考来源及版本或查阅日期 | 模板于 2026-11-01 采用作者指定的中国红 `#C3272B`。其他配色可参考 [EasyPlot 色带记录](https://github.com/Rimagination/easyplot/blob/main/assets/palettes.json) |
 | 色带名称及准确 ID | 本文方法采用项目自定义中国红 `#C3272B`；其他方法按项目需求选定 |
 | 适用图型与图件 | 【折线图、柱状图、网络图、热图及相关图号】 |
 | 方法或类别的固定顺序 | 【填写与图例一致的顺序】 |
@@ -31,7 +31,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 本文方法 | `proposed` | 本文方法 / Proposed method | `#C3272B`，`[195 39 43]/255` | `-` | `s` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.20`，填充图案 `/` |
 | 本文原始方法 | `proposed_original` | 本文原始方法 | `#C3272B`，`[195 39 43]/255` | `-` | `s` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.20`，填充图案 `/` |
-| 去掉网络约束的变体 | `proposed_without_network_constraints` | 去掉网络物理约束 | `#C3272B`，`[195 39 43]/255` | `--` | `v` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.55`，填充图案 `.` |
+| 去掉网络约束的变体 | `proposed_without_network_constraints` | 去掉网络约束 | `#C3272B`，`[195 39 43]/255` | `--` | `v` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.55`，填充图案 `.` |
 | 去掉源荷不确定性建模的变体 | `proposed_without_uncertainty_model` | 去掉源荷不确定性建模 | `#C3272B`，`[195 39 43]/255` | `-.` | `x` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.75`，填充图案 `+` |
 | 【待选定】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【适用时填写】 |
 
@@ -63,8 +63,8 @@
 
 | figurePlanId / 图号 | claimId | 读者问题 `readerQuestion` | 工程对象 `engineeringObject` | 图中直接可见的结果 `visibleResult` | 对比方法 `comparedMethods` | 在算例故事中的作用 `storyContribution` | 物理量与单位 | 图型 | 数据文件 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 【待补充】 | C1 | 【读者看图后能直接回答的问题】 | 【节点、线路、设备、状态、动作或决策】 | 【问题、变化、差异或工程效果】 | 【本文方法与代表性方法；不适用时填 not_applicable】 | 【本图如何承接前后图并推进完整故事】 | 【名称、定义、单位和方向】 | 【折线、网络图、热图、散点、柱状或表格】 | `result/01_voltage_violations/case33bw/...` | scaffold |
-| 【待补充】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/...` | scaffold |
+| `FP-C1` / 【图号待定】 | C1 | 【读者看图后能直接回答的问题】 | 【节点、线路、设备、状态、动作或决策】 | 【问题、变化、差异或工程效果】 | 【本文方法与代表性方法；不适用时填 not_applicable】 | 【本图如何承接前后图并推进完整故事】 | 【名称、定义、单位和方向】 | 【折线、网络图、热图、散点、柱状或表格】 | `result/01_voltage_violations/case33bw/...` | scaffold |
+| `FP-C2` / 【图号待定】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/...` | scaffold |
 | 【待补充】 | C3 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/project/...` | scaffold |
 
 ## 导出字段
@@ -73,7 +73,8 @@
 
 | figurePlanId | claimId | sciQuestion | metric | dataDescription | visualEncoding | targetLayout | command | keyParams | randomSeed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 【待补充】 | C1 | 【本图回答的研究问题】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_voltage_violations")` | 【待补充】 | 【数值或 not_applicable】 |
+| `FP-C1` | C1 | 【本图回答的研究问题】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_voltage_violations")` | 【待补充】 | 33 |
+| `FP-C2` | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | single-column | `ProjectName_case123(pwd, "01_voltage_violations")` | 【待补充】 | 123 |
 
 ## 图件可读性检查
 

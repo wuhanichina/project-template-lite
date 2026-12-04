@@ -38,8 +38,9 @@ width and opens visibly for manual adjustment. The author may select `half-colum
 manually. `save_figure` preserves the current figure dimensions by default and
 records the actual width and height in the manifest; set
 `ApplyProfileSize=true` only when an explicit reset to the selected layout is
-wanted. Batch jobs may create figures with `Visible="off"`; `save_figure`
-restores that source state after export. Every saved `.fig` must store its
+wanted. Batch jobs may create figures with `Visible="off"`. `save_figure`
+closes the source figure by default. Set `CloseFigure=false` to retain it with
+its original visibility. Every saved `.fig` must store its
 figure `Visible` property as `'on'`, explicitly set before `savefig`.
 All figure text, including legends, normally uses 10 pt in two-column
 manuscripts. The minimum is 8 pt at the final publication size. English text,
@@ -58,8 +59,9 @@ space above or below the axes when necessary.
 
 Template maintenance uses static checks. Create or run image tests, plotting
 demos, and sample exports only when explicitly requested by the author.
-The profile also records preview resolution, accepted submission formats,
-and the requirement to distinguish methods by color, line style, and markers.
+The IEEE profile also exports PDF by default and records preview resolution,
+accepted submission formats, and the requirement to distinguish methods by
+color, line style, and markers.
 
 Prefer adding shared helpers to this package instead of creating a separate
 `scripts/`, `tools/`, or parallel utility folder. Create a new folder only when
