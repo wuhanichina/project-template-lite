@@ -5,8 +5,10 @@ lastConfirmedAt: ""
 targetVenue: "IEEE TPWRS"
 workingLanguage: "zh-CN"
 
-# 读者层次决定知识预设。
-# specialist：专门期刊的小同行；broad-discipline：能源或电力综合期刊；interdisciplinary：综合或跨学科期刊。
+# 读者层次以 specialist 专业底盘逐层扩大受众（具体写作动作见 02_PAPER/AGENTS.md 对照表）：
+# - specialist：IEEE TPWRS/TSG/TPWRD/TSTE 等电力专门期刊（直入电网缺口，常规术语直接用）
+# - broad-discipline：Applied Energy/Energy/Renewable Energy 等能源综合期刊（1-2句接能源问题，细分术语半句解释，方法节保留核心电气方程与约束）
+# - interdisciplinary：Nature/Nature Energy/Nature Communications 等综合期刊（正文突出大尺度规律并克制公式堆砌，方程与同条件校验写实到 Methods 与 SI）
 readership: specialist
 knowledgePresumption: "【待补充：可直接使用的概念，以及需要用一两句话交代的概念】"
 
