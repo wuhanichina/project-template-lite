@@ -10,7 +10,7 @@
 | 文献检索、参考文献和专业术语维护 | `03_REFERENCE/AGENTS.md` |
 | 算例图表计划、MATLAB 绘图和导出 | `+ProjectName_utils/+plotting/AGENTS.md` |
 
-项目指令统一维护在根目录及子目录的 `AGENTS.md`。规则修改与模板修改一同提交，README 中的说明与引用保持一致。模板版本记录在 `README.md`，各项目在自己的 `README.md` 中记录同步到的模板版本。
+项目指令统一维护在根目录及子目录的 `AGENTS.md`。每次修改模板文件或规范，必须同步更新模板 `README.md` 页首 `Version` 日期与“版本更新记录”（保留最近 10 个日期版本，同日修改合并），保持 `README.md` 说明与引用一致并一同提交；各项目在自己的 `README.md` 中记录同步到的模板版本。
 
 ## 单篇论文的研究范围与同行评审
 
