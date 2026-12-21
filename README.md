@@ -1,6 +1,8 @@
 # project-template-lite
 
-Version: 2026.12.17
+Version: 2026.12.21
+
+[![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
 > 📌 面向电力系统方向的科研论文，帮助研究者把代码、数据、结果、图表和论文材料整理成一套可复现、可追溯、可交接的研究档案。
 
@@ -16,6 +18,7 @@ Version: 2026.12.17
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
+- 2026-12-21　增加 GitHub 模板创建入口，说明本地复制、已有项目同步和 MIT 许可范围。
 - 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
 - 2026-12-16　新增可选的[冷数据归档工具](tools/README.md)。支持按论文和算例编制清单、去重分卷、上传 Google Drive、按原路径恢复及独立校验。保留本地文件，正式计算沿用原有输入目录。
 - 2026-12-08：在 `03_REFERENCE/项目禁用词表.md` 末尾单设频次上限表，对常识渲染、切口偏窄与术语堆砌三类高频表达设定位置与频次上限；以对照表细化 `readership` 三档在开篇、术语交代、公式位置与结果落点上的具体写法（以 `specialist` 专业底盘逐层扩展至 *Applied Energy* 等能源综合刊与 *Nature* 系列）；同步更新 `AGENTS.md` 与 `README.md` 的引用说明、禁用词自检修正和表格排版。
@@ -25,7 +28,6 @@ Version: 2026.12.17
 - 2026-12-01：补充信息顺序、术语复现、指代和段落衔接要求，明确中英文分别采用各自的科技论文表达习惯。
 - 2026-11-29：区分中文草稿、中英文作者稿及支撑材料。将写作规则集中到 `02_PAPER/AGENTS.md`，增加独立附录、支撑材料及 Overleaf 跨文档引用配置。论文配置增加 `readership` 和 `knowledgePresumption`。移除 PowerLit 交接配置文件，取消对图件元信息中合同版本号和证据角色的检查，将证据状态精简为四种。按章节组织语料，增加 PowerLit 位置配置和待人工下载表，并修订规则用语。
 - 2026-11-26：首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
-- 2026-11-25：文献检索默认优先目标期刊和相关高水平期刊。未取得原文时逐篇返回原文下载地址和经核实的完整 DOI，并同步登记在文献目录。
 
 ---
 
@@ -42,7 +44,9 @@ Version: 2026.12.17
 
 ## 三分钟上手
 
-1. 从 GitHub 使用这个模板创建新仓库，或复制本目录作为项目起点。
+1. **选择起点**。推荐点击 [Use this template](https://github.com/wuhanichina/project-template-lite/generate) 创建仓库，再克隆到本地。
+   - **本地复制**：保留隐藏配置文件，排除 `.git/`，独立初始化 Git。
+   - **已有项目**：对照模板版本按需同步，保留原仓库和项目约定。
 2. 把 `ProjectName` 替换为项目简称：
    - `ProjectName.m`
    - `ProjectName_case33bw.m`
@@ -679,6 +683,8 @@ ProjectName_case123
 ---
 
 ## 使用约定
+
+模板原创内容采用 [MIT License](LICENSE)。第三方文件 [IEEEtran.cls](02_PAPER/01_voltage_violations/latex/IEEEtran.cls) 和 [IEEEtran.bst](02_PAPER/01_voltage_violations/latex/IEEEtran.bst) 沿用各自文件中的许可条款。
 
 本模板刻意保持根目录轻量。常规工作优先进入已有目录、已有 MATLAB 包目录和每个算例的 `figures/`。项目规模确实需要新的组织方式时，由项目作者明确决定，再补充相应说明。
 
