@@ -12,57 +12,57 @@ Version: 2026.12.21
 
 ## Get started
 
-[Create a repository from this template](https://github.com/wuhanichina/project-template-lite/generate), clone it, and open the project root in **MATLAB R2025a or later**. For an existing study, bring over the parts you need and keep your Git history.
+[Create a repository from this template](https://github.com/wuhanichina/project-template-lite/generate), clone it, and open the project folder. You can set up the files before you have a model or data. Running the case workflows requires **MATLAB R2025a or later**.
 
-The two example workflows, `case33bw` and `case123`, show how to organize a study. You’ll need to supply your own network data, models, and methods to produce research results.
+Most project notes are in Chinese. If you use an AI assistant, start with:
 
-### 1. Name your project
+> Read the relevant AGENTS.md files and explain the setup in English. I’m studying voltage regulation on distribution feeders. Help me choose a project name and define one testable claim. Show me which files you’d change before editing them. Leave MATLAB runs to me.
 
-Choose a short MATLAB identifier such as `FeederStudy`. Start with a letter and use only letters, digits, and underscores.
+### 1. Rename the project
 
-- Replace `ProjectName` throughout the project, including package references in MATLAB code and the entries in [case_list.json](02_PAPER/01_voltage_violations/config/case_list.json).
-- Rename files and folders that contain the prefix, including the three MATLAB package folders. Keep the leading `+`.
-- Review the changes with `git status`. After staging the renamed files, check for leftover references with `git grep -n ProjectName`.
+Start with a clean checkout. Choose a short MATLAB identifier such as `FeederStudy`. Start with a letter and use only letters, digits, and underscores.
 
-The [bulk rename examples](README.md#批量替换-projectname-前缀) cover Windows, macOS, and Linux. Start with a clean checkout and set the replacement name first.
+1. Replace `ProjectName` in text files, including MATLAB package references and [case_list.json](02_PAPER/01_voltage_violations/config/case_list.json).
+2. Rename the six top-level files and three package folders that use the prefix. Keep the leading `+` on package folders.
+3. Review the changes with `git status` and stage the replacements, including the old paths.
 
-### 2. Define one question you can test
+For a batch rename, open the [existing scripts](README.md#批量替换-projectname-前缀) **before editing**. Choose PowerShell for Windows or the Bash block for your system (macOS or Linux). Set `$New` or `NEW` to your chosen name and run that block from the repository root.
 
-For example, *how does inverter reactive power control affect the frequency of overvoltage on a distribution feeder?*
+### 2. Set up the first paper
 
-In [story.md](01_IDEA/story.md), describe the feeder, operating conditions, and baseline. In [claims.md](01_IDEA/claims.md), specify the voltage limit and which buses and time steps to include. You might compare the fraction of time steps when any bus exceeds the limit. Use the same load and generation profiles for both runs.
+Keep the example paper ID, `01_voltage_violations`, for now. It’s the default folder name under both `02_PAPER/` and `result/`.
 
-Copy [paper-profile.example.yaml](02_PAPER/01_voltage_violations/config/paper-profile.example.yaml) to `paper-profile.yaml` in the same folder. Set the target journal and audience, then commit the profile. Keep personal details in a local `author-profile.yaml`.
+Copy [paper-profile.example.yaml](02_PAPER/01_voltage_violations/config/paper-profile.example.yaml) to `paper-profile.yaml` in the same directory. Set `targetVenue` to your journal and describe the question in `researchPurpose`. For `readership`, choose `specialist`, `broad-discipline`, or `interdisciplinary`. Commit the paper profile. Keep your personal `author-profile.yaml` local.
 
-### 3. Set up and run a case
+The default editorial workflow uses Chinese for drafting and supports bilingual manuscripts. Asking an assistant to reply in English leaves those defaults in place.
 
-| Location | What belongs here |
-| --- | --- |
-| `data/` | Network files, time series, and parameters needed to reproduce the study |
-| `+FeederStudy_core/` | Your method and evaluation metrics |
-| `+FeederStudy_sota/` | Baseline and comparison methods |
-| `+FeederStudy_utils/` | Data loading, workflow helpers, and plotting |
-| `cache/` | Intermediate files you can regenerate |
-| `result/<paper>/<case>/` | Results, figures, and run records |
+### 3. Check your setup
 
-Once you’ve implemented the case, run it from the project root. With the example name above, choose one of these commands:
+Run these checks from the repository root after staging your changes:
+
+```sh
+git ls-files '*Project[N]ame*'
+git grep --cached -n 'Project[N]ame' -- '*.m' '*.json'
+```
+
+Both commands should print nothing. The brackets keep the search pattern intact during a batch rename. Open the case list and check that each entry matches a MATLAB file in the project root, without the `.m` extension.
+
+**Setup is complete** when the names match and your paper profile is in place. The example cases contain placeholders. You’ll supply the network data, algorithms, and comparison methods.
+
+## Run your first study
+
+For example, how often does any bus exceed the upper voltage limit with and without inverter reactive power control? Define the limit and time interval in [claims.md](01_IDEA/claims.md). Use identical load and generation profiles for both runs.
+
+Keep inputs in `data/` and regenerable files in `cache/`. Put your method in `+FeederStudy_core/`, baselines in `+FeederStudy_sota/`, and shared helpers in `+FeederStudy_utils/`.
+
+Once you’ve implemented the case, choose the appropriate command in MATLAB from the project root. These examples assume you chose `FeederStudy`.
 
 ```matlab
 FeederStudy_case33bw   % Run one case
-FeederStudy            % Run all cases registered for the paper
+FeederStudy            % Run all registered cases
 ```
 
-Check `summary.txt` and `run_manifest.json` in the case’s results folder. To test reproducibility, set the cache aside and rerun the case from the same inputs. Compare the reported metrics.
-
-## From results to manuscript
-
-Give each claim an entry in the [evidence map](01_IDEA/evidence_map.md). Link it to the run, output table, and figure data. Record symbols and units in [symbols.md](01_IDEA/symbols.md). Keep manuscripts in `02_PAPER/` and references in `03_REFERENCE/`. Use the same paper ID under `02_PAPER/` and `result/`.
-
-## Working with AI
-
-Most project notes are in Chinese. Try this prompt with your coding assistant:
-
-> Read the relevant AGENTS.md files and respond in English. Trace one claim to its inputs and outputs. Flag missing evidence and ask before running MATLAB.
+Check `summary.txt` and `run_manifest.json` under `result/01_voltage_violations/<case>/`. Link each finding to its run, tables, and figure data in the [evidence map](01_IDEA/evidence_map.md). To check reproducibility, set the cache aside and repeat the run with the same inputs.
 
 ## Related template
 
