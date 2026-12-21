@@ -18,7 +18,7 @@ Version: 2026.12.21
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
-- 2026-12-21　增加 GitHub 模板创建入口，说明本地复制、已有项目同步和 MIT 许可范围。
+- 2026-12-21　增加 GitHub 模板创建入口和软件工程模板链接，说明本地复制、已有项目同步和 MIT 许可范围。
 - 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
 - 2026-12-16　新增可选的[冷数据归档工具](tools/README.md)。支持按论文和算例编制清单、去重分卷、上传 Google Drive、按原路径恢复及独立校验。保留本地文件，正式计算沿用原有输入目录。
 - 2026-12-08：在 `03_REFERENCE/项目禁用词表.md` 末尾单设频次上限表，对常识渲染、切口偏窄与术语堆砌三类高频表达设定位置与频次上限；以对照表细化 `readership` 三档在开篇、术语交代、公式位置与结果落点上的具体写法（以 `specialist` 专业底盘逐层扩展至 *Applied Energy* 等能源综合刊与 *Nature* 系列）；同步更新 `AGENTS.md` 与 `README.md` 的引用说明、禁用词自检修正和表格排版。
@@ -689,3 +689,11 @@ ProjectName_case123
 本模板刻意保持根目录轻量。常规工作优先进入已有目录、已有 MATLAB 包目录和每个算例的 `figures/`。项目规模确实需要新的组织方式时，由项目作者明确决定，再补充相应说明。
 
 正式研究材料和执行规范分别维护。`README.md`、`ProjectName_note.md`、`ProjectName_changelog.md` 和 `01_IDEA/*` 呈现研究内容、结果依据和交接材料；根目录及子目录的 `AGENTS.md` 保存执行规范。
+
+## 相关模板 · Related template
+
+[Software-template-lite](https://github.com/wuhanichina/Software-template-lite)
+
+想把研究代码做成软件？用这套模板和 AI 一起梳理需求、开发功能，再独立验收。
+
+Turning research code into a tool others can use? Plan and build with AI, then have a separate reviewer test the result.
