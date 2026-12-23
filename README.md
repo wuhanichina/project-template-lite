@@ -6,7 +6,7 @@
 
 *A lightweight MATLAB template for reproducible power systems research.*
 
-Version: 2026.12.21
+Version: 2026.12.23
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -26,6 +26,7 @@ Version: 2026.12.21
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
+- 2026-12-23　新增 [GitHub 推送与核验指南](github-import/README.md)和离线准备脚本。区分常规推送、连接器提交及私有空仓的一次性历史导入，补充标签核验与失败恢复。
 - 2026-12-21　新增英文快速入门和语言切换，明确双语同步规则，补充项目改名检查与论文配置说明。补充 GitHub 模板创建入口和软件工程模板链接，说明本地复制、已有项目同步和 MIT 许可范围。
 - 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
 - 2026-12-16　新增可选的[冷数据归档工具](tools/README.md)。支持按论文和算例编制清单、去重分卷、上传 Google Drive、按原路径恢复及独立校验。保留本地文件，正式计算沿用原有输入目录。
@@ -35,7 +36,6 @@ Version: 2026.12.21
 - 2026-12-02：细化写作前的语料查阅与术语检索、摘要和引言的内容取舍、算例分析的重点及图组与子图编号顺序；明确避用电力系统歧义词与生造词，禁止节外生枝、喧宾夺主及渲染常识和琐碎建模细节。
 - 2026-12-01：补充信息顺序、术语复现、指代和段落衔接要求，明确中英文分别采用各自的科技论文表达习惯。
 - 2026-11-29：区分中文草稿、中英文作者稿及支撑材料。将写作规则集中到 `02_PAPER/AGENTS.md`，增加独立附录、支撑材料及 Overleaf 跨文档引用配置。论文配置增加 `readership` 和 `knowledgePresumption`。移除 PowerLit 交接配置文件，取消对图件元信息中合同版本号和证据角色的检查，将证据状态精简为四种。按章节组织语料，增加 PowerLit 位置配置和待人工下载表，并修订规则用语。
-- 2026-11-26：首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
 
 ---
 
@@ -55,6 +55,7 @@ Version: 2026.12.21
 1. **选择起点**。推荐点击 [Use this template](https://github.com/wuhanichina/project-template-lite/generate) 创建仓库，再克隆到本地。
    - **本地复制**：保留隐藏配置文件，排除 `.git/`，独立初始化 Git。
    - **已有项目**：对照模板版本按需同步，保留原仓库和项目约定。
+   - **已有本地 Git 历史**：按[推送与核验指南](github-import/README.md)保留原提交和标签。首次导入请创建空仓，跳过 GitHub 模板初始化。
 2. 把 `ProjectName` 替换为项目简称：
    - `ProjectName.m`
    - `ProjectName_case33bw.m`
@@ -665,6 +666,8 @@ ProjectName_case123
 [归档与恢复说明](tools/README.md)提供[命令行工具](tools/archive.py)的使用示例。编制清单和本地打包均可离线执行。上传按作者指定的范围和目标目录进行。恢复时可按原始路径选择算例或文件，独立校验按需执行。归档保留本地数据。正式计算前将所需输入备齐到 `data/`，计算入口无需连接云盘。
 
 ## Git 管理建议
+
+首次推送与历史迁移见[GitHub 推送与核验](github-import/README.md)。核对旧提交中涉及的真实电网数据、作者信息和文献分发权限。未纳入 Git 的算例输入、冷数据及结果证据按原有归档规则交接。
 
 建议跟踪：
 

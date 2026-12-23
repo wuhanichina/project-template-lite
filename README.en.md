@@ -4,7 +4,7 @@
 
 A lightweight MATLAB template for reproducible power systems research.
 
-Version: 2026.12.21
+Version: 2026.12.23
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -17,6 +17,8 @@ Version: 2026.12.21
 Most project notes are in Chinese. If you use an AI assistant, start with:
 
 > Read the relevant AGENTS.md files and explain the setup in English. I’m studying voltage regulation on distribution feeders. Help me choose a project name and define one testable claim. Show me which files you’d change before editing them. Leave MATLAB runs to me.
+
+**Already have local commits?** Create an empty repository to preserve your history and tags. Use a normal Git push first. If only the GitHub connector can write to a new private repository, see the [import guide (Chinese)](github-import/README.md). Run `python github-import/prepare.py OWNER/REPO ../git-import-output v0.1.0 v0.2.0` with your own tag names to prepare files locally. This command does not upload anything. Verify the remote branch and tag object IDs after import.
 
 ### 1. Rename the project
 
