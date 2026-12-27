@@ -77,13 +77,13 @@ For submission or revision, use [`plan --submission`](tools/README.md#投稿与�
 
 ## Optional peer discussion and literature checks
 
-Use the latest high-end model in each family with reasoning effort set to Medium or higher. This applies to the primary assistant, host, invited peers and reviewers. Check each client or adapter before sending. If either setting is unavailable or unclear, pause that call and explain why. Do not silently downgrade.
+For every participant, select the latest high-end model in its family and confirm a reasoning level of Medium or higher before sending.
 
-Use [AI Roundtable and PowerLit MCP](tools/discuss.md) separately or together. Configure them once in your MCP client. The example starts Roundtable in mock mode. For real consultations, use the [local adapter instructions](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) and a client that supports approval forms. The consultation tool selects peers. Use the existing Roundtable meeting room when you need to select individual models and reasoning levels.
+Configure [AI Roundtable and PowerLit MCP](tools/discuss.md) once in your client. Use either service on its own or combine them. The example uses mock mode. For live discussions, follow the [adapter setup](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) with a client that supports approval forms. Use the meeting room to select models and reasoning levels individually.
 
 > Check how the closest paper defines a voltage violation using PowerLit. Then ask Claude and Gemini to assess claim C1 independently. Explain any disagreement and suggest the smallest useful test. Leave the manuscript unchanged.
 
-Review the participants and excerpts before sending. Cite the original passage, derivation or case result. A reviewer’s suggestion can guide a new test. Neither service is required to run MATLAB.
+Review the participants and excerpts before sending. Use feedback to plan tests and cite the original paper, derivation or case result.
 
 ## Related template
 

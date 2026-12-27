@@ -55,9 +55,9 @@ python tools/archive.py pack 01_IDEA/archives/cold-v1.json ../cold-v1
 python tools/archive.py upload 01_IDEA/archives/cold-v1.json --remote gdrive
 ```
 
-断网后重跑同一条命令。工具先比对清单，再核对同名 ZIP 的字节数和 SHA-256。两项相符才跳过，缺卷重新上传。传输结束后再次核对所有分卷的云端元数据。目录有重名或其他材料、摘要缺失或不符时停止并保留原件。请核对来源，必要时另建批次。每批同时只用一个上传进程。
+断网后重跑原命令。工具核对清单、分卷大小和 SHA-256，跳过一致的卷并补传缺卷。遇到重名、额外文件或摘要异常时停止，保留原件。每个批次由一个进程上传，结束时核对全部分卷。
 
-工具在 `cache/archive/` 按清单内容缓存压缩包大小和摘要。缓存缺失时从原文件重新打包比较，压缩环境不同可能导致 ZIP 摘要不同。清单中的文件摘要用于校验解压内容。上传不自动下载、清理原件或改写 Git 历史。
+分卷大小和摘要缓存在 `cache/archive/`。缺少缓存时，工具从原件重新打包比较。压缩环境可能改变 ZIP 摘要，解压后的文件可按清单中的摘要校验。
 
 ## 3. 按需恢复
 
@@ -68,7 +68,7 @@ python tools/archive.py list 01_IDEA/archives/cold-v1.json --only result/01_volt
 python tools/archive.py restore 01_IDEA/archives/cold-v1.json ../cold-v1 ../restored-v1 --only result/01_voltage_violations/case33bw
 ```
 
-`--only` 接受原始文件或目录的项目相对路径。省略此项时处理整批。恢复工具按清单重建每个原始路径，共用同一份内容的文件也各自恢复。恢复中断时已写出的文件留在新目录中。需要独立校验时，可另外运行以下命令。
+`--only` 指定原始文件或目录的相对路径，省略时恢复整批。共用内容按各自路径恢复。中断时新目录保留已写出的文件。需要校验时运行以下命令。
 
 ```sh
 python tools/archive.py verify 01_IDEA/archives/cold-v1.json ../cold-v1
