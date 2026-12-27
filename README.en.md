@@ -34,7 +34,9 @@ For a batch rename, open the [existing scripts](README.md#批量替换项目名�
 
 Keep the example paper ID, `01_voltage_violations`, for now. It’s the default folder name under `01_IDEA/`, `02_PAPER/`, and `result/`.
 
-Use [vision.md](01_IDEA/vision.md) for the long-term research question and the role of each paper. Once the author approves a paper, start with [story.md](01_IDEA/01_voltage_violations/story.md) for its scope and [claims.md](01_IDEA/01_voltage_violations/claims.md) for testable statements and their evidence. Add separate derivations, notation or figure plans only when useful. Reference shared methods and data once. Keep the folder ID stable if the reading order changes.
+Write [vision.md](01_IDEA/vision.md) for someone encountering the project for the first time. Open with a concrete problem. Explain why it matters, what a breakthrough would let us understand or decide, and how the first paper moves us closer.
+
+Once the author approves a paper, start with [story.md](01_IDEA/01_voltage_violations/story.md) for its scope and [claims.md](01_IDEA/01_voltage_violations/claims.md) for testable statements and their evidence. Add separate derivations, notation or figure plans only when useful. Reference shared methods and data once. Keep the folder ID stable if the reading order changes.
 
 Copy [paper-profile.example.yaml](02_PAPER/01_voltage_violations/config/paper-profile.example.yaml) to `paper-profile.yaml` in the same directory. Set `targetVenue` to your journal and choose your working language. For `readership`, choose `specialist`, `broad-discipline`, or `interdisciplinary`. Commit the paper profile. Keep your personal `author-profile.yaml` local.
 
