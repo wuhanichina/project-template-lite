@@ -1,4 +1,4 @@
-# result/01_voltage_violations/case123/<runId>/figures
+# result/01_main_study/case123/<runId>/figures
 
 Case-specific folder for formal case123 figures.
 

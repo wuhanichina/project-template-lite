@@ -52,9 +52,7 @@
 
 | figurePlanId / 图号 | claimId | 读者问题 `readerQuestion` | 工程对象 `engineeringObject` | 图中直接可见的结果 `visibleResult` | 对比方法 `comparedMethods` | 在算例故事中的作用 `storyContribution` | 物理量与单位 | 图型 | 数据文件 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `FP-C1` / 【图号待定】 | C1 | 【读者看图后能直接回答的问题】 | 【节点、线路、设备、状态、动作或决策】 | 【问题、变化、差异或工程效果】 | 【本文方法与代表性方法；不适用时填 not_applicable】 | 【本图如何承接前后图并推进完整故事】 | 【名称、定义、单位和方向】 | 【折线、网络图、热图、散点、柱状或表格】 | `result/01_voltage_violations/case33bw/<runId>/...` | scaffold |
-| `FP-C2` / 【图号待定】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/<runId>/...` | scaffold |
-| 【待补充】 | C3 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/project/<runId>/...` | scaffold |
+| `FP-C1` / 图 1 | C1 | 两种解释从什么条件开始给出不同判断？ | 【关键电气量或决策】 | 【据实填写预测差异与观测结果】 | 相同工况下的两种预测与独立参照 | 找出改变判断的条件 | 【量与单位】 | 按数据选择 | `result/01_main_study/case33bw/<runId>/...` | 待计算 |
 
 ## 导出字段
 
@@ -62,8 +60,7 @@
 
 | figurePlanId | claimId | sciQuestion | metric | dataDescription | visualEncoding | targetLayout | command | keyParams | randomSeed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `FP-C1` | C1 | 【本图回答的研究问题】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_voltage_violations")` | 【待补充】 | 33 |
-| `FP-C2` | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | single-column | `ProjectName_case123(pwd, "01_voltage_violations")` | 【待补充】 | 123 |
+| `FP-C1` | C1 | 【本图回答的研究问题】 | 【指标名称、定义、单位和方向】 | 【字段、单位、维度和预处理】 | 【颜色、线型、标记、分组和坐标】 | single-column | `ProjectName_case33bw(pwd, "01_main_study")` | 【待补充】 | 33 |
 
 ## 图件可读性检查
 

@@ -1,6 +1,6 @@
-# 01_voltage_violations
+# 01_main_study
 
-本目录是配电网电压越限研究的示例稿件目录，对应 [算例结果目录](../../result/01_voltage_violations/README.md)。
+本目录保存首篇论文的稿件与配置，对应 [算例结果目录](../../result/01_main_study/README.md)。
 
 ## 写作目录与流程
 
@@ -66,4 +66,4 @@ Introduction 和 Contributions 从研究档案、结论、推导、登记结果�
 
 ## 论文档案
 
-复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为 `02_PAPER/<paper>/config/paper-profile.yaml` 并纳入项目版本控制。研究目的见[本篇主线](../../01_IDEA/01_voltage_violations/story.md)，适用条件和证据见[本篇结论](../../01_IDEA/01_voltage_violations/claims.md)。
+复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为 `02_PAPER/<paper>/config/paper-profile.yaml` 并纳入项目版本控制。研究目的见[本篇主线](../../01_IDEA/01_main_study/story.md)，适用条件和证据见[本篇结论](../../01_IDEA/01_main_study/claims.md)。

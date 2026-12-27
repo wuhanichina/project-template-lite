@@ -21,7 +21,7 @@ Google Drive 根目录建议采用 `Research_Archive/`。将共享数据放在 `
 先用 `python tools/archive.py inventory` 只读统计 `data/`、`result/` 和 `cache/` 中的文件数与字节数，分别列出 Git 跟踪量、未跟踪多链接文件和未跟踪单链接文件。目录汇总按路径累计文件长度。估计可释放的磁盘空间时，另查入选文件的实际分配空间并排除仍有其他链接的文件。
 
 ```sh
-python tools/archive.py plan 01_IDEA/archives/cold-v1.json result/01_voltage_violations/case33bw --source "case33bw, historical runs" --folder-id FOLDER_ID
+python tools/archive.py plan 01_IDEA/archives/cold-v1.json result/01_main_study/case33bw --source "case33bw, historical runs" --folder-id FOLDER_ID
 python tools/archive.py list 01_IDEA/archives/cold-v1.json
 ```
 
@@ -34,7 +34,7 @@ python tools/archive.py list 01_IDEA/archives/cold-v1.json
 从本篇 `claims.md` 引用的 E 编号出发，按项目证据索引定位实际运行批次。将下例的 `RUN_ID` 换为所引目录名。可在一条命令中列出多个运行目录、跨算例汇总目录和获准归档的输入文件。
 
 ```sh
-python tools/archive.py plan 01_IDEA/archives/submission-v1.json result/01_voltage_violations/case33bw/RUN_ID --submission --source "case33bw, submission v1, E07" --folder-id FOLDER_ID
+python tools/archive.py plan 01_IDEA/archives/submission-v1.json result/01_main_study/case33bw/RUN_ID --submission --source "case33bw, submission v1, E07" --folder-id FOLDER_ID
 ```
 
 `--submission` 收录指定范围内的普通文件，包括 Git 已跟踪文件、运行清单、小表格和绘图数据，不能与 `--min-mib` 同用。它只处理明确列出的路径。请先检查目录内的受限材料。后续命令改用 `submission-v1.json`。
@@ -64,8 +64,8 @@ python tools/archive.py upload 01_IDEA/archives/cold-v1.json --remote gdrive
 用 `list` 列出所需分卷，从对应目录下载这些 ZIP 文件至 `../cold-v1`。若使用云端清单，可用下载的 `manifest.json` 替换示例中的清单路径。恢复工具只读本地分卷，输出目录须尚未创建。
 
 ```sh
-python tools/archive.py list 01_IDEA/archives/cold-v1.json --only result/01_voltage_violations/case33bw
-python tools/archive.py restore 01_IDEA/archives/cold-v1.json ../cold-v1 ../restored-v1 --only result/01_voltage_violations/case33bw
+python tools/archive.py list 01_IDEA/archives/cold-v1.json --only result/01_main_study/case33bw
+python tools/archive.py restore 01_IDEA/archives/cold-v1.json ../cold-v1 ../restored-v1 --only result/01_main_study/case33bw
 ```
 
 `--only` 指定原始文件或目录的相对路径，省略时恢复整批。共用内容按各自路径恢复。中断时新目录保留已写出的文件。需要校验时运行以下命令。

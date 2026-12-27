@@ -7,11 +7,11 @@ arguments
 end
 
 if paperId == ""
-    paperId = "01_voltage_violations";
+    paperId = "01_main_study";
 end
 assert(~ismissing(paperId) && ~isempty(regexp(char(paperId), ...
     '^[0-9]{2,}_[a-z][a-z0-9]*(?:_[a-z0-9]+)*$', 'once')), ...
-    'ProjectName:InvalidPaperDirectory', 'Use a paper directory name such as 01_voltage_violations.');
+    'ProjectName:InvalidPaperDirectory', 'Use a paper directory name such as 01_main_study.');
 
 paperDir = fullfile(projectRoot, "02_PAPER", paperId);
 assert(isfolder(paperDir), 'ProjectName:MissingPaperDirectory', ...

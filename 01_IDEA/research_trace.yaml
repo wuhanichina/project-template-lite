@@ -34,27 +34,27 @@ guide:
 tree:
   - id: N01
     type: question
-    papers: ["01_voltage_violations"]  # 尚未归属论文时填 []。
+    papers: ["01_main_study"]  # 尚未归属论文时填 []。
     title: "待填：核心科学问题"
     provenance: user
     status: open
-    description: "在什么工程场景下，现有方法存在关键不足，而本文方法可以给出更可靠、更可解释或更高效的结果？"
+    description: "现有认识在哪个条件下会给出不同的预测？什么结果会改变我们的判断？"
     affects:
       claims:
-        - "01_voltage_violations/C1"
+        - "01_main_study/C1"
       files:
-        - "01_IDEA/01_voltage_violations/story.md"
-        - "01_IDEA/01_voltage_violations/claims.md"
+        - "01_IDEA/01_main_study/story.md"
+        - "01_IDEA/01_main_study/claims.md"
     children:
       - id: N02
         type: decision
         title: "待填：选择最小可验证问题"
         provenance: user
         status: open
-        choice: "先聚焦到一个能由 case33bw / case123 支撑的研究问题。"
+        choice: "选择最能区分两种解释的工况，明确比较条件和判据。"
         alternatives:
-          - "直接写成完整大框架"
-          - "先按目标工程对象和证据路线做工程实现"
+          - "先从理论上找出两种解释成立的条件。"
+          - "先用独立观测核对两种解释的预测。"
         evidence: []
         lesson: "待填：该选择如何帮助论文结论获得证据支撑。"
       - id: N03
@@ -63,7 +63,7 @@ tree:
         provenance: ai-suggested
         status: open
         verifies:
-          - "01_voltage_violations/C1"
+          - "01_main_study/C1"
         evidence: []
         result: "待填：运行后登记关键结果和原始输出路径。"
       - id: N04
@@ -72,7 +72,7 @@ tree:
         provenance: ai-suggested
         status: open
         verifies:
-          - "01_voltage_violations/C2"
+          - "01_main_study/C1"
         evidence: []
         result: "待填：运行后登记扩展性、规模和关键指标。"
       - id: N08

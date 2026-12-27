@@ -1,4 +1,4 @@
-# result/01_voltage_violations/case33bw/<runId>/figures
+# result/01_main_study/case33bw/<runId>/figures
 
 Case-specific folder for formal case33bw figures.
 

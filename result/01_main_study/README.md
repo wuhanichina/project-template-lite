@@ -1,11 +1,11 @@
-# 01_voltage_violations results
+# 01_main_study results
 
-This directory is paired with `02_PAPER/01_voltage_violations/`. The template
+This directory is paired with `02_PAPER/01_main_study/`. The template
 includes the directory READMEs. The paths below show where the MATLAB entries
 write their summaries and run records and where the project can export figures.
 
 ```text
-result/01_voltage_violations/
+result/01_main_study/
 ├── case33bw/<runId>/
 │   ├── summary.txt
 │   ├── run_manifest.json
