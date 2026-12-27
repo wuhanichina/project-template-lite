@@ -70,6 +70,8 @@ Keep earlier runs when correcting a result. Give the replacement a new evidence 
 
 ## Optional peer discussion and literature checks
 
+Use the latest high-end model in each family with reasoning effort set to Medium or higher. This applies to the primary assistant, host, invited peers and reviewers. Check each client or adapter before sending. If either setting is unavailable or unclear, pause that call and explain why. Do not silently downgrade.
+
 Use [AI Roundtable and PowerLit MCP](tools/discuss.md) separately or together. Configure them once in your MCP client. The example starts Roundtable in mock mode. For real consultations, use the [local adapter instructions](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) and a client that supports approval forms.
 
 > Check how the closest paper defines a voltage violation using PowerLit. Then ask Claude and Gemini to assess claim C1 independently. Explain any disagreement and suggest the smallest useful test. Leave the manuscript unchanged.
