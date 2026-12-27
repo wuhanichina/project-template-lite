@@ -26,7 +26,7 @@ Version: 2026.12.27
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
-- 2026-12-27　项目用一份总体构想维护长期方向，每篇独立记录研究问题和结论。算例按运行批次保存，项目证据索引供各篇引用。精简论文配置，按需维护推导、符号、图表计划和研究笔记。新增可选的 [AI Roundtable 多 AI 讨论与 PowerLit MCP 原文查证](tools/discuss.md)，明确各系列的型号和推理强度要求。
+- 2026-12-27　项目用一份总体构想维护长期方向，每篇独立记录研究问题和结论。算例按运行批次保存，项目证据索引供各篇引用。精简论文配置，按需维护推导、符号、图表计划和研究笔记。新增可选的 [AI Roundtable 多 AI 讨论与 PowerLit MCP 原文查证](tools/discuss.md)，明确各系列的型号和推理强度要求。区分日常归档和投稿归档，续传时核对分卷大小和摘要。统一改名检查和正式数值图的数据要求。
 - 2026-12-23　新增 [GitHub 推送与核验指南](github-import/README.md)和离线准备脚本。区分常规推送、连接器提交及私有空仓的一次性历史导入，补充标签核验与失败恢复。
 - 2026-12-21　新增英文快速入门和语言切换，明确双语同步规则，补充项目改名检查与论文配置说明。补充 GitHub 模板创建入口和软件工程模板链接，说明本地复制、已有项目同步和 MIT 许可范围。
 - 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
@@ -56,7 +56,7 @@ Version: 2026.12.27
    - **本地复制**：保留隐藏配置文件，排除 `.git/`，独立初始化 Git。
    - **已有项目**：对照模板版本按需同步，保留原仓库和项目约定。
    - **已有本地 Git 历史**：按[推送与核验指南](github-import/README.md)保留原提交和标签。首次导入请创建空仓，跳过 GitHub 模板初始化。
-2. 把 `ProjectName` 替换为项目简称：
+2. 把 `ProjectName` 替换为项目简称。研究笔记与博客是可选示例，按需保留或移除。
    - `ProjectName.m`
    - `ProjectName_case33bw.m`
    - `ProjectName_case123.m`
@@ -88,9 +88,9 @@ ProjectName_case33bw
 
 如果需要作者信息配置，复制 `02_PAPER/<paper>/config/author-profile.example.yaml` 为本地的 `author-profile.yaml` 后填写个人信息。真实 `author-profile.yaml` 保留在本地，不进入 Git。
 
-### 批量替换 ProjectName 前缀
+### 批量替换项目名前缀
 
-`ProjectName` 前缀出现在文件名、包目录名和每个函数体内的包限定调用（如 `ProjectName_utils.io.ensure_dir`）中，手工替换容易漏改并导致包调用报错。建议用下面的脚本一次性替换文件内容和文件/目录名。先在干净的 Git 工作区执行，替换后用最后一步的检查命令确认没有残留。项目简称需是合法 MATLAB 名称：字母开头，只含字母、数字和下划线。
+`ProjectName` 前缀出现在文件名、包目录名和每个函数体内的包限定调用（如 `ProjectName_utils.io.ensure_dir`）中，手工替换容易漏改并导致包调用报错。建议用下面的脚本一次性替换文件内容和文件/目录名。请在干净的新模板工作区执行，替换后按下方统一步骤检查。项目简称需是合法 MATLAB 名称：字母开头，只含字母、数字和下划线。
 
 Windows PowerShell（在项目根目录运行）：
 
@@ -129,14 +129,6 @@ $RenameTargets | ForEach-Object {
   $NewName = [System.IO.Path]::GetFileName($OldPath).Replace("ProjectName", $New)
   Rename-Item -LiteralPath $OldPath -NewName $NewName
 }
-
-# 3. 检查是否还有残留
-$TextFiles = @(Get-ChildItem -LiteralPath . -Recurse -File -Force |
-  Where-Object {
-    $_.FullName -notmatch '[\\/]\.git[\\/]' -and
-    $TextExtensions -contains $_.Extension.ToLowerInvariant()
-  } | Select-Object -ExpandProperty FullName)
-Select-String -Path $TextFiles -Pattern 'ProjectName' -List
 ```
 
 macOS（在项目根目录用 Bash 运行）：
@@ -156,9 +148,6 @@ find . -depth -name '*ProjectName*' -not -path './.git/*' -print0 | \
 while IFS= read -r -d '' p; do
   mv "$p" "$(dirname "$p")/$(basename "$p" | sed 's/ProjectName/'"$NEW"'/g')"
 done
-
-# 3. 检查是否还有残留
-grep -rn --exclude-dir=.git 'ProjectName' .
 ```
 
 Linux（在项目根目录用 Bash 运行）：
@@ -178,9 +167,16 @@ find . -depth -name '*ProjectName*' -not -path './.git/*' -print0 | \
 while IFS= read -r -d '' p; do
   mv "$p" "$(dirname "$p")/$(basename "$p" | sed 's/ProjectName/'"$NEW"'/g')"
 done
+```
 
-# 3. 检查是否还有残留
-grep -rn --exclude-dir=.git 'ProjectName' .
+### 核对改名结果
+
+先检查 `git status --short`，暂存本次改名涉及的新旧路径和文本修改。以下命令适用于三个平台。第一条列出文件名残留，后两条分别检查暂存内容和工作区文本。方括号使检索表达式在替换后仍匹配原前缀。三条命令均应无匹配。另行核对尚未暂存的新文件。
+
+```sh
+git ls-files '*Project[N]ame*'
+git grep --cached -n -I 'Project[N]ame'
+git grep -n -I --untracked 'Project[N]ame'
 ```
 
 算例名（如 `case33bw`、`case123`）按项目实际网络单独重命名。更新对应的 `<简称>_case*.m` 文件名、`local_case_config` 中的 `name` 和 `network`，并同步相关论文的 `config/case_list.json`、`result/<paper>/<case>/<runId>/` 和 `01_IDEA/` 中的引用。
@@ -260,7 +256,7 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 1. 算例入口生成正式结果表、日志和图表输入数据。
 2. 正式图通过 `ProjectName_utils.plotting.save_figure(...)` 导出。
-3. 每张正式图写入源图、预览图、矢量图、绘图数据、追溯记录和检查报告。
+3. 每张正式数值结果图写入源图、预览图、矢量图、绘图数据、追溯记录和检查报告。
 4. 在项目索引登记采用的结果。在本篇 `claims.md` 中说明它支持或反驳哪一项判断。
 
 ### 从图表证据到论文文字
@@ -419,7 +415,7 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 > 请用 PowerLit 核对本文与最接近工作采用的电压越限事件定义，再请 Claude 和 Gemini 独立检查 C1 的成立条件。说明分歧及需要补充的最小算例，暂不改稿。
 
-只查原文可以单独使用 PowerLit。只讨论模型、推导或算例也可以单独使用圆桌。真实咨询由当前客户端展示发送预览，经作者确认后发送。两项服务均在个人客户端配置，日常写作与 MATLAB 计算无需启动它们。
+只查原文可以单独使用 PowerLit。只讨论模型、推导或算例也可以单独使用圆桌。真实咨询经作者核对参与成员、型号、推理档位和发送内容后发起。需要逐人选型时可用已有会议室。两项服务均在个人客户端配置，日常写作与 MATLAB 计算无需启动它们。
 
 项目指令由根目录和子目录的 `AGENTS.md` 统一维护：
 
@@ -444,7 +440,7 @@ Markdown 稿件和支撑材料进入 `02_PAPER/<paper>/manuscript/`，LaTeX 正�
 
 MATLAB 绘图统一使用白色背景，坐标轴和文字使用黑色。新图通过 `ProjectName_utils.plotting.create_figure` 创建，已有图可调用 `ProjectName_utils.plotting.apply_white_background(fig)`；正式图和诊断图导出前均重新设置白底，PNG、SVG、PDF、TIFF 和 FIG 保持一致。MATLAB R2025a 及后续版本显式将图窗 `Theme` 设置为 `"light"`，背景和文字使用明确的对象颜色设置。
 
-正式论文图由 MATLAB 导出源图、预览图、矢量图、绘图数据、追溯记录和检查报告。截图、复制粘贴、Python/Matplotlib、Excel 或 Origin 可以用于临时讨论。默认同时导出 `.pdf`，期刊需要 `.eps` 或 `.tiff` 时可通过同一导出函数指定。
+正式数值结果图由 MATLAB 导出源图、预览图、矢量图、绘图数据、追溯记录和检查报告。截图、复制粘贴、Python/Matplotlib、Excel 或 Origin 可以用于临时讨论。默认同时导出 `.pdf`，期刊需要 `.eps` 或 `.tiff` 时可通过同一导出函数指定。
 
 出图规则的优先级固定为：
 
@@ -503,9 +499,11 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 - 目标排版尺寸，默认使用 `single-column`，即 IEEE 双栏论文中的一栏宽度。
 - 运行命令、关键参数和随机种子，或明确写 `not_applicable`。
 
+正式数值结果图向 `save_figure` 传入非空 `PlotData`。诊断图可省略。无数值数据的机理示意图和流程图单独制作并保留源文件。简单图的 `claimId` 和 `figurePlanId` 可直接写在[本篇主线](01_IDEA/01_voltage_violations/story.md)中，研究者核对结果后才登记 E 编号。
+
 `ProjectName_utils.plotting.save_figure` 会检查图表元信息。缺少 `readerQuestion`、`engineeringObject`、`visibleResult`、`comparedMethods`、`storyContribution`、`claimId`、`figurePlanId`、`sciQuestion`、`metric`、`dataFiles`、`dataDescription`、`visualEncoding`、`targetLayout`、`command`、`keyParams` 或 `randomSeed` 时，不允许导出正式图。旧项目遗留的 `contractVersion`、`evidenceRole`、`physicsReproduction` 字段由导出器接收并原样保存，不再检查。
 
-规划主要算例图时，先明确读者需要判断的工程问题，再按[绘图规范](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)查阅同类高水平论文的原图、图注和结果分析。比较同行如何选择电气量、安排子图和展示工况差异，在[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中记录参考论文、图号、采用的表达方式及理由。图件难以读懂时，先检查展示变量和比较方式，再调整视觉样式。
+规划主要算例图时，先明确读者需要判断的工程问题，再按[绘图规范](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)查阅同类高水平论文的原图、图注和结果分析。比较同行如何选择电气量、安排子图和展示工况差异，在本篇主线或[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中记录参考论文、图号、采用的表达方式及理由。图件难以读懂时，先检查展示变量和比较方式，再调整视觉样式。
 
 先写完整算例故事，再生成图清单。按本文主张选取物理复现、灵敏度、约束作用、方法组成、运行时间或边界分析图。查阅原图时留意对比方法的分组、方法组成是否单独成图、坐标轴与图例写法，以及跨算例或运行时间的比较条件。
 
@@ -673,7 +671,7 @@ ProjectName_case123
 
 ## 冷数据归档
 
-历史结果和获准归档的输入可存入 Google Drive 的 `Research_Archive/`。在 `01_IDEA/archives/` 保存归档清单，保留原相对路径。文件迁移不改变证据编号。小型项目可继续使用本地存储。
+历史结果和获准归档的输入可存入 Google Drive 的 `Research_Archive/`。在 `01_IDEA/archives/` 保存归档清单，保留原相对路径。文件迁移不改变证据编号。小型项目可继续使用本地存储。日常归档默认选择至少 1 MiB 的未跟踪文件。[投稿与返修](tools/README.md#投稿与返修)在 `plan` 命令中加上 `--submission`，收录指定范围内的全部普通文件，续传按大小和 SHA-256 核对分卷。
 
 [归档与恢复说明](tools/README.md)提供[命令行工具](tools/archive.py)的使用示例。编制清单和本地打包均可离线执行。上传按作者指定的范围和目标目录进行。恢复时可按原始路径选择算例或文件，独立校验按需执行。归档保留本地数据。正式计算前将所需输入备齐到 `data/`，计算入口无需连接云盘。
 

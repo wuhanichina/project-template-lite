@@ -75,8 +75,9 @@ def inventory():
 
 
 def plan(args):
-    check(args.min_mib >= 0 and args.volume_mib > 0, "请检查文件下限与分卷容量。")
-    tracked = set(git("ls-files", "-z").split("\0"))
+    minimum = 0 if args.submission else args.min_mib * MIB
+    check(minimum >= 0 and args.volume_mib > 0, "请检查文件下限与分卷容量。")
+    tracked = set() if args.submission else set(git("ls-files", "-z").split("\0"))
     candidates = set()
     for name in args.paths:
         path = source(Path(name).as_posix())
@@ -84,19 +85,24 @@ def plan(args):
         if path.is_file():
             candidates.add(path)
         else:
+            check(path.is_dir(), f"请选择普通文件或目录 {path}")
+            found = False
             for base, dirs, files in os.walk(path, onerror=fail_walk):
                 dirs[:] = [d for d in dirs if d.lower() != ".git"]
                 for directory in dirs:
                     source((Path(base) / directory).relative_to(ROOT).as_posix())
                 candidates.update(Path(base) / file for file in files)
+                found |= bool(files)
+            check(found or not args.submission, f"投稿目录没有可收录的文件 {path}")
 
     entries, seen = [], {}
     total = unique = used = number = 0
     for path in sorted(candidates):
         name = path.relative_to(ROOT).as_posix()
         info = source(name).stat()
-        if (name in tracked or any(part.lower() == ".git" for part in path.parts)
-                or not path.is_file() or info.st_size < args.min_mib * MIB):
+        check(path.is_file() and all(part.lower() != ".git" for part in Path(name).parts),
+              f"请排除特殊文件或 Git 内部文件 {name}")
+        if name in tracked or info.st_size < minimum:
             continue
         with path.open("rb") as stream:
             digest = sha256(stream)
@@ -116,6 +122,8 @@ def plan(args):
     check(entries, "没有符合大小和 Git 跟踪条件的文件。")
     manifest = dict(format=1, project=ROOT.name, commit=git("rev-parse", "HEAD").strip(),
                     source=args.source, folder_id=args.folder_id, files=entries)
+    if args.submission:
+        manifest["purpose"] = "submission"
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     with args.manifest.open("x", encoding="utf-8") as stream:
         json.dump(manifest, stream, ensure_ascii=False, indent=2)
@@ -162,6 +170,22 @@ def write_part(path, rows):
             check(digest.hexdigest() == row["sha256"], f"内容已改变，请重新编制清单 {name}")
 
 
+def remote_files(remote, options, groups):
+    listing = json.loads(subprocess.check_output([
+        "rclone", "lsjson", remote, "--max-depth", "1", "--hash", "--hash-type", "SHA-256", *options]))
+    files = {obj["Name"]: obj for obj in listing}
+    check(len(files) == len(listing) and files.keys() <= set(groups) | {"manifest.json"}
+          and not any(obj["IsDir"] for obj in listing),
+          "请使用本批次独立的 Google Drive 目录，检查同名文件。")
+    return files
+
+
+def check_volume(name, obj, expected):
+    digest = (obj.get("Hashes") or {}).get("sha256", "")
+    check(obj.get("Size") == expected["bytes"] and digest and digest.lower() == expected["sha256"],
+          f"{name} 的大小或 SHA-256 不符，或云端未返回摘要。请核对该卷，原文件保留。")
+
+
 def pack(args, manifest, groups):
     check(manifest["format"] == 1, "请用 plan 生成打包清单。")
     # 将相同内容的所有路径指向同一卷中的原件。
@@ -186,27 +210,52 @@ def pack(args, manifest, groups):
           "请检查 Google Drive 目录 ID 和 rclone 远端名。")
     options = ["--drive-root-folder-id", folder]
     remote = args.remote + ":"
-    listing = json.loads(subprocess.check_output(["rclone", "lsjson", remote, "--max-depth", "1", *options]))
-    names = {obj["Name"] for obj in listing}
-    check(len(names) == len(listing) and names <= set(groups) | {"manifest.json"},
-          "请使用本批次独立的 Google Drive 目录，检查同名文件。")
-    if names:
-        check("manifest.json" in names, "目标目录已有其他材料，请检查归档目录。")
+
+    def check_manifest(files):
+        check("manifest.json" in files, "请检查目标目录中缺失的 manifest.json。")
         previous = subprocess.check_output(["rclone", "cat", remote + "manifest.json", *options])
         check(json.loads(previous) == manifest, "目录对应其他清单，请另建归档目录。")
+
+    online = remote_files(remote, options, groups)
+    if online:
+        check_manifest(online)
     else:
         subprocess.run(["rclone", "copyto", str(args.manifest), remote + "manifest.json",
                         "--immutable", *options], check=True)
+
+    # 缓存绑定清单内容。缺少记录时重新打包相应分卷，避免下载原卷。
+    key = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+    cache = ROOT / "cache" / "archive" / key
+    cache.mkdir(parents=True, exist_ok=True)
+    volumes = {}
     for name, rows in groups.items():
-        if name in names:
-            print(f"云端已有 {name}，跳过该卷。", flush=True)
+        record = cache / (name + ".json")
+        if name in online and record.is_file():
+            volumes[name] = json.loads(record.read_text(encoding="utf-8"))
+            check_volume(name, online[name], volumes[name])
+            print(f"已核对云端分卷 {name}，跳过该卷。", flush=True)
             continue
         with tempfile.TemporaryDirectory() as tmp:
             part = Path(tmp) / name
             write_part(part, rows)
+            with part.open("rb") as stream:
+                volumes[name] = dict(bytes=part.stat().st_size, sha256=sha256(stream))
+            if name in online:
+                check_volume(name, online[name], volumes[name])
+            pending = record.with_suffix(".tmp")
+            pending.write_text(json.dumps(volumes[name]), encoding="utf-8")
+            pending.replace(record)
+            if name in online:
+                print(f"已重建并核对 {name}，跳过该卷。", flush=True)
+                continue
             subprocess.run(["rclone", "copyto", str(part), remote + name,
                             "--immutable", *options], check=True)
         print(f"已上传 {name}", flush=True)
+    online = remote_files(remote, options, groups)
+    check_manifest(online)
+    for name, expected in volumes.items():
+        check_volume(name, online.get(name, {}), expected)
+    print(f"已核对云端 {len(volumes)} 卷的大小和 SHA-256。")
 
 
 def read_parts(args, groups):
@@ -250,7 +299,10 @@ def main():
         sub.add_argument("manifest", type=Path)
         if name == "plan":
             sub.add_argument("paths", nargs="+")
-            sub.add_argument("--min-mib", type=int, default=1)
+            mode = sub.add_mutually_exclusive_group()
+            mode.add_argument("--min-mib", type=int, default=1)
+            mode.add_argument("--submission", action="store_true",
+                              help="收录指定输入和结果中的所有普通文件，包括小文件和 Git 已跟踪文件。")
             sub.add_argument("--volume-mib", type=int, default=1024)
             sub.add_argument("--source", required=True)
             sub.add_argument("--folder-id", default="")

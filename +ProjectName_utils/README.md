@@ -27,7 +27,8 @@ scientific question, named metric, data files, field/unit/dimension
 description, visual encoding, target layout, command, key parameters, and
 random seed/status. Optional fields from older projects (`contractVersion`,
 `evidenceRole`, `physicsReproduction`) are accepted and stored without
-validation. Plan the reader-facing engineering story in the paper’s `story.md` or optional `figure_plan.md`
+validation. Pass nonempty `PlotData` for formal numerical figures. Only diagnostics may omit it.
+Plan the reader-facing engineering story in the paper’s `story.md` or optional `figure_plan.md`
 and follow `+ProjectName_utils/+plotting/AGENTS.md`. Keep data transformations,
 excluded points, and log-axis zero handling explicit in the manifest and check
 report.

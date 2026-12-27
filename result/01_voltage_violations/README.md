@@ -32,7 +32,7 @@ files, formal figure manifest paths, and evidence-registration reminder.
 
 Formal paper figures must be written to `result/<paper>/<case>/<runId>/figures/` through
 `ProjectName_utils.plotting.save_figure`. That helper exports the MATLAB source
-figure, PNG preview, SVG vector image, plot data CSV when provided, a JSONL
+figure, PNG preview, SVG vector image, plot data CSV (required for numerical results), a JSONL
 manifest, and a check report. The default IEEE profile also exports PDF.
 
 Before a figure is treated as formal evidence, its metadata must include the

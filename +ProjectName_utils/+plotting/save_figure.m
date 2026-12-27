@@ -1,5 +1,5 @@
 function outputs = save_figure(figHandle, outDirOrBase, figName, options)
-%SAVE_FIGURE Export a paper-facing MATLAB figure bundle.
+%SAVE_FIGURE Export numerical results with their plot data, or a diagnostic figure.
 %
 % Formal figures should live under result/<paper>/<case>/<runId>/figures and must be exported
 % from MATLAB, not from screenshots or external plotting tools.
@@ -49,6 +49,12 @@ arguments
     options.LockTimeoutSeconds (1,1) double {mustBePositive} = 30
     options.StaleLockSeconds (1,1) double {mustBePositive} = 3600
     options.TestCommitFailureAfter (1,1) double = Inf
+end
+
+if ~options.IsDiagnostic && (isempty(options.PlotData) || ...
+        (isstruct(options.PlotData) && isempty(fieldnames(options.PlotData))))
+    error("ProjectName_utils:plotting:MissingPlotData", ...
+        "Provide nonempty PlotData for the numerical results shown in this figure.");
 end
 
 if isempty(figHandle)
@@ -1174,7 +1180,8 @@ checks.pngGenerated = file_exists(outputs.pngFile);
 checks.svgGenerated = file_exists(outputs.svgFile);
 checks.pngNonblank = png_nonblank(outputs.pngFile);
 checks.svgReadable = svg_readable(outputs.svgFile);
-checks.plotDataExported = strlength(outputs.plotDataFile) == 0 || file_exists(outputs.plotDataFile);
+checks.plotDataExported = file_exists(outputs.plotDataFile) || ...
+    (manifest.isDiagnostic && strlength(outputs.plotDataFile) == 0);
 checks.manifestComplete = manifest_complete(manifest);
 checks.figureProfileRecorded = isfield(manifest, "figureProfile") && ~is_blank(manifest.figureProfile);
 checks.claimBound = manifest.isDiagnostic || ...
@@ -1284,7 +1291,7 @@ fprintf(fid, "| .png generated | %s |\n", status_text(checks.pngGenerated));
 fprintf(fid, "| .svg generated | %s |\n", status_text(checks.svgGenerated));
 fprintf(fid, "| PNG nonblank | %s |\n", status_text(checks.pngNonblank));
 fprintf(fid, "| SVG readable | %s |\n", status_text(checks.svgReadable));
-fprintf(fid, "| Plot data CSV exported when provided | %s |\n", status_text(checks.plotDataExported));
+fprintf(fid, "| Plot data CSV present (optional for diagnostics) | %s |\n", status_text(checks.plotDataExported));
 fprintf(fid, "| Manifest fields complete | %s |\n", status_text(checks.manifestComplete));
 fprintf(fid, "| Figure profile recorded in manifest | %s |\n", status_text(checks.figureProfileRecorded));
 fprintf(fid, "| Formal figure bound to a real claim id, or marked diagnostic | %s |\n", status_text(checks.claimBound));

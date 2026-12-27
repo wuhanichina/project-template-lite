@@ -10,7 +10,7 @@
 
 外部对比方法选自相关高水平期刊中的电力系统研究，期刊范围见 `03_REFERENCE/AGENTS.md`；核对论文的工程对象、模型和输入条件，在文献目录中登记来源。
 
-正式图仍通过 `ProjectName_utils.plotting.save_figure` 导出。`figurePlanId` 和 `claimId` 把图件连接到本计划和结论，保存在 manifest 中，不决定正文图画什么。
+正式数值结果图传入非空 `PlotData`，通过 `ProjectName_utils.plotting.save_figure` 导出。`figurePlanId` 和 `claimId` 把图件连接到本计划和结论，保存在 manifest 中，不决定正文图画什么。
 
 项目绘图设置见[项目配色、线型与标记](../../+ProjectName_utils/README.md#项目配色线型与标记)。本篇只记录图件特有的表达要求。
 

@@ -25,10 +25,10 @@ Most project notes are in Chinese. If you use an AI assistant, start with:
 Start with a clean checkout. Choose a short MATLAB identifier such as `FeederStudy`. Start with a letter and use only letters, digits, and underscores.
 
 1. Replace `ProjectName` in text files, including MATLAB package references and [case_list.json](02_PAPER/01_voltage_violations/config/case_list.json).
-2. Rename the six top-level files and three package folders that use the prefix. Keep the leading `+` on package folders.
+2. Rename the top-level files and three package folders that use the prefix. The research note and blog examples are optional. Keep the leading `+` on package folders.
 3. Review the changes with `git status` and stage the replacements, including the old paths.
 
-For a batch rename, open the [existing scripts](README.md#批量替换-projectname-前缀) **before editing**. Choose PowerShell for Windows or the Bash block for your system (macOS or Linux). Set `$New` or `NEW` to your chosen name and run that block from the repository root.
+For a batch rename, open the [existing scripts](README.md#批量替换项目名前缀) **before editing**. Choose PowerShell for Windows or the Bash block for your system (macOS or Linux). Set `$New` or `NEW` to your chosen name and run that block from the repository root.
 
 ### 2. Set up the first paper
 
@@ -46,10 +46,11 @@ Run these checks from the repository root after staging your changes:
 
 ```sh
 git ls-files '*Project[N]ame*'
-git grep --cached -n 'Project[N]ame' -- '*.m' '*.json'
+git grep --cached -n -I 'Project[N]ame'
+git grep -n -I --untracked 'Project[N]ame'
 ```
 
-Both commands should print nothing. The brackets keep the search pattern intact during a batch rename. Open the case list and check that each entry matches a MATLAB file in the project root, without the `.m` extension.
+All three checks should return no matches. Review new file names with `git status --short` as well. The brackets keep the search pattern intact during a batch rename. Open the case list and check that each entry matches a MATLAB file in the project root, without the `.m` extension.
 
 **Setup is complete** when the names match and your paper profile is in place. The example cases contain placeholders. You’ll supply the network data, algorithms, and comparison methods.
 
@@ -70,11 +71,15 @@ Check `summary.txt` and `run_manifest.json` under `result/01_voltage_violations/
 
 Keep earlier runs when correcting a result. Give the replacement a new evidence ID. Moving unchanged files to an [archive](tools/README.md) only changes their storage location. At submission or revision, save the cited versions, run manifests and Git commit with the manuscript. To check reproducibility, set the cache aside and repeat the run with the same inputs.
 
+For a simple figure, record `figurePlanId` and `claimId` in the paper’s story. Pass nonempty `PlotData` when exporting numerical results. Assign evidence IDs after reviewing the run.
+
+For submission or revision, use [`plan --submission`](tools/README.md#投稿与返修) on the cited run directories and approved inputs. This includes small files and Git-tracked files in the selected paths. Check coverage against the paper’s references. Resuming an upload requires a matching file size and SHA-256 for each existing volume.
+
 ## Optional peer discussion and literature checks
 
 Use the latest high-end model in each family with reasoning effort set to Medium or higher. This applies to the primary assistant, host, invited peers and reviewers. Check each client or adapter before sending. If either setting is unavailable or unclear, pause that call and explain why. Do not silently downgrade.
 
-Use [AI Roundtable and PowerLit MCP](tools/discuss.md) separately or together. Configure them once in your MCP client. The example starts Roundtable in mock mode. For real consultations, use the [local adapter instructions](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) and a client that supports approval forms.
+Use [AI Roundtable and PowerLit MCP](tools/discuss.md) separately or together. Configure them once in your MCP client. The example starts Roundtable in mock mode. For real consultations, use the [local adapter instructions](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) and a client that supports approval forms. The consultation tool selects peers. Use the existing Roundtable meeting room when you need to select individual models and reasoning levels.
 
 > Check how the closest paper defines a voltage violation using PowerLit. Then ask Claude and Gemini to assess claim C1 independently. Explain any disagreement and suggest the smallest useful test. Leave the manuscript unchanged.
 
