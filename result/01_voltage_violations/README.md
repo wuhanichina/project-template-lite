@@ -6,18 +6,20 @@ write their summaries and run records and where the project can export figures.
 
 ```text
 result/01_voltage_violations/
-├── case33bw/
+├── case33bw/<runId>/
 │   ├── summary.txt
 │   ├── run_manifest.json
 │   └── figures/
-├── case123/
+├── case123/<runId>/
 │   ├── summary.txt
 │   ├── run_manifest.json
 │   └── figures/
-├── project_summary.txt
-└── project/
+└── project/<runId>/
+    ├── project_summary.txt
     └── figures/
 ```
+
+Each case and the cross-case summary use separate run IDs. The summary lists the case IDs and manifest paths. The tracked figures/README.md files explain the export format.
 
 The example entries write summaries and run records with status `scaffold`.
 Numerical results and figures require the project's input data and calculation
@@ -28,7 +30,7 @@ manifest records the entry command, Git state, MATLAB/platform information,
 solver visibility, case configuration, input files, cache snapshot, output
 files, formal figure manifest paths, and evidence-registration reminder.
 
-Formal paper figures must be written to `result/<paper>/<case>/figures/` through
+Formal paper figures must be written to `result/<paper>/<case>/<runId>/figures/` through
 `ProjectName_utils.plotting.save_figure`. That helper exports the MATLAB source
 figure, PNG preview, SVG vector image, plot data CSV when provided, a JSONL
 manifest, and a check report. The default IEEE profile also exports PDF.

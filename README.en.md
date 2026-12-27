@@ -4,7 +4,7 @@
 
 A lightweight MATLAB template for reproducible power systems research.
 
-Version: 2026.12.21
+Version: 2026.12.27
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -30,9 +30,11 @@ For a batch rename, open the [existing scripts](README.md#批量替换-projectna
 
 ### 2. Set up the first paper
 
-Keep the example paper ID, `01_voltage_violations`, for now. It’s the default folder name under both `02_PAPER/` and `result/`.
+Keep the example paper ID, `01_voltage_violations`, for now. It’s the default folder name under `01_IDEA/`, `02_PAPER/`, and `result/`.
 
-Copy [paper-profile.example.yaml](02_PAPER/01_voltage_violations/config/paper-profile.example.yaml) to `paper-profile.yaml` in the same directory. Set `targetVenue` to your journal and describe the question in `researchPurpose`. For `readership`, choose `specialist`, `broad-discipline`, or `interdisciplinary`. Commit the paper profile. Keep your personal `author-profile.yaml` local.
+Use [vision.md](01_IDEA/vision.md) for the long-term research question and the role of each paper. Once the author approves a paper, start with [story.md](01_IDEA/01_voltage_violations/story.md) for its scope and [claims.md](01_IDEA/01_voltage_violations/claims.md) for testable statements and their evidence. Add separate derivations, notation or figure plans only when useful. Reference shared methods and data once. Keep the folder ID stable if the reading order changes.
+
+Copy [paper-profile.example.yaml](02_PAPER/01_voltage_violations/config/paper-profile.example.yaml) to `paper-profile.yaml` in the same directory. Set `targetVenue` to your journal and choose your working language. For `readership`, choose `specialist`, `broad-discipline`, or `interdisciplinary`. Commit the paper profile. Keep your personal `author-profile.yaml` local.
 
 The default editorial workflow uses Chinese for drafting and supports bilingual manuscripts. Asking an assistant to reply in English leaves those defaults in place.
 
@@ -51,7 +53,7 @@ Both commands should print nothing. The brackets keep the search pattern intact 
 
 ## Run your first study
 
-For example, how often does any bus exceed the upper voltage limit with and without inverter reactive power control? Define the limit and time interval in [claims.md](01_IDEA/claims.md). Use identical load and generation profiles for both runs.
+For example, how often does any bus exceed the upper voltage limit with and without inverter reactive power control? Define the limit and time interval in [claims.md](01_IDEA/01_voltage_violations/claims.md). Use identical load and generation profiles for both runs.
 
 Keep inputs in `data/` and regenerable files in `cache/`. Put your method in `+FeederStudy_core/`, baselines in `+FeederStudy_sota/`, and shared helpers in `+FeederStudy_utils/`.
 
@@ -62,7 +64,9 @@ FeederStudy_case33bw   % Run one case
 FeederStudy            % Run all registered cases
 ```
 
-Check `summary.txt` and `run_manifest.json` under `result/01_voltage_violations/<case>/`. Link each finding to its run, tables, and figure data in the [evidence map](01_IDEA/evidence_map.md). To check reproducibility, set the cache aside and repeat the run with the same inputs.
+Check `summary.txt` and `run_manifest.json` under `result/01_voltage_violations/<case>/<runId>/`. Each run gets a new directory. Use the returned `resultDir` and `runManifestFile` instead of constructing paths. Case summaries now identify runs by `paperId` and `runId`. The paper’s claims and the evidence map hold the former `claim` and `evidenceId` associations. The project entry writes a separate summary under `result/01_voltage_violations/project/<runId>/` listing the case runs. Register selected results once in the [project evidence map](01_IDEA/evidence_map.md). Cite each evidence ID in the relevant paper’s claims and explain what it supports or contradicts.
+
+Keep earlier runs when correcting a result. Give the replacement a new evidence ID. Moving unchanged files to an [archive](tools/README.md) only changes their storage location. At submission or revision, save the cited versions, run manifests and Git commit with the manuscript. To check reproducibility, set the cache aside and repeat the run with the same inputs.
 
 ## Related template
 

@@ -7,11 +7,13 @@ end
 
 failedAt = string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss"));
 projectRoot = get_optional_string(caseConfig, "projectRoot", "");
+paperId = get_optional_string(caseConfig, "paperId", "");
 resultDir = get_optional_string(caseConfig, "resultDir", "");
+runId = get_optional_string(caseConfig, "runId", "");
 if resultDir == ""
-    paperId = get_optional_string(caseConfig, "paperId", "");
-    paperResultDir = ProjectName_utils.workflow.resolve_paper_result_dir(projectRoot, paperId);
-    resultDir = fullfile(paperResultDir, get_optional_string(caseConfig, "name", "unknown_case"));
+    [paperDir, paperId] = ProjectName_utils.workflow.resolve_paper_result_dir(projectRoot, paperId);
+    [resultDir, runId] = ProjectName_utils.workflow.create_run_dir( ...
+        fullfile(paperDir, get_optional_string(caseConfig, "name", "unknown_case")));
 end
 figureDir = get_optional_string(caseConfig, "figureDir", fullfile(resultDir, "figures"));
 manifestFile = string(fullfile(resultDir, "run_manifest.json"));
@@ -25,14 +27,14 @@ outputFiles = get_context_struct(runContext, "outputFiles");
 figureOutputs = get_context_struct(runContext, "figureOutputs");
 
 manifest = struct();
-manifest.schemaVersion = "research_template_lite_case_run_manifest_v1";
+manifest.schemaVersion = "research_template_lite_case_run_manifest_v4_failed";
 manifest.generatedAt = failedAt;
 manifest.caseName = get_optional_string(caseConfig, "name", "");
 manifest.network = get_optional_string(caseConfig, "network", "");
 manifest.description = get_optional_string(caseConfig, "description", "");
 manifest.status = "failed";
-manifest.claim = get_optional_string(caseConfig, "claim", "");
-manifest.evidenceId = get_optional_string(caseConfig, "evidenceId", "");
+manifest.paperId = paperId;
+manifest.runId = runId;
 manifest.entryFunction = get_optional_string(caseConfig, "entryFunction", manifest.caseName);
 manifest.command = get_optional_string(caseConfig, "command", manifest.entryFunction + "()");
 manifest.projectRoot = projectRoot;

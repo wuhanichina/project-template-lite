@@ -1,7 +1,7 @@
 function outputs = save_figure(figHandle, outDirOrBase, figName, options)
 %SAVE_FIGURE Export a paper-facing MATLAB figure bundle.
 %
-% Formal figures should live under result/<paper>/<case>/figures and must be exported
+% Formal figures should live under result/<paper>/<case>/<runId>/figures and must be exported
 % from MATLAB, not from screenshots or external plotting tools.
 %
 % Example:

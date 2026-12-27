@@ -1,28 +1,13 @@
-# Revision Response Matrix
+# Responses to reviewers
 
-This matrix stores project locations, evidence links, and verified repair status for each review comment.
+Use the comment IDs from `comment_log.yaml`. Keep the original comments, classification, evidence requests and progress there. Use this file for the replies and the changes in the revised manuscript.
 
-| commentId | reviewer concern | realGap | manuscript location | claimId / figurePlanId | required evidence or change | response location | repairStatus |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| R1-C1 | 【待录入】 | 【mechanism / assumption / model / comparison / evidence / boundary / wording】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | open |
+## Editor note
 
-## Editor Note
+【概述主要修改及其依据，说明未采纳建议的原因。】
 
-【待生成：修订技术主线、关键修改、无法采纳事项及技术理由。】
+## R1-C1
 
-## Point-by-Point Responses
-
-### R1-C1
-
-- Comment: 【待录入】
-- Diagnosed gap: 【待补充】
-- Response: 【待补充】
-- Manuscript change: 【待补充】
-- Location: 【待补充】
-- Verification: 【待补充】
-
-## List of Changes
-
-| changeId | commentId | manuscript location | old function | new function | linked evidence | verified |
-| --- | --- | --- | --- | --- | --- | --- |
-| CH-001 | R1-C1 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | no |
+- Response: 【答复审稿人的具体问题，说明所用推导或结果。】
+- Manuscript change: 【说明修改内容及其对结论的影响。】
+- Location: 【标明修订稿的章节、页码和行号。】

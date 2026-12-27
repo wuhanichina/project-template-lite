@@ -10,8 +10,8 @@ write_json_atomic(outputFiles.manifestFile, runManifest);
 runSummary = ProjectName_utils.workflow.empty_run_summary();
 runSummary.caseName = string(caseConfig.name);
 runSummary.status = string(runManifest.status);
-runSummary.claim = string(caseConfig.claim);
-runSummary.evidenceId = string(caseConfig.evidenceId);
+runSummary.paperId = string(caseConfig.paperId);
+runSummary.runId = string(caseConfig.runId);
 runSummary.startedAt = string(runState.startedAt);
 runSummary.completedAt = completedAt;
 runSummary.resultDir = string(caseConfig.resultDir);
@@ -42,15 +42,14 @@ entryFunction = get_optional_string(caseConfig, "entryFunction", string(caseConf
 manifestFile = string(outputFiles.manifestFile);
 
 manifest = struct();
-manifest.schemaVersion = "research_template_lite_case_run_manifest_v3";
+manifest.schemaVersion = "research_template_lite_case_run_manifest_v4";
 manifest.generatedAt = completedAt;
 manifest.caseName = string(caseConfig.name);
 manifest.network = get_optional_string(caseConfig, "network", "");
 manifest.description = get_optional_string(caseConfig, "description", "");
 manifest.status = resolve_run_status(caseConfig, caseData, proposedResults, baselineResults, metrics, figureOutputs);
-manifest.claim = string(caseConfig.claim);
-manifest.evidenceId = string(caseConfig.evidenceId);
-manifest.figurePlanId = get_optional_string(caseConfig, "figurePlanId", "");
+manifest.paperId = string(caseConfig.paperId);
+manifest.runId = string(caseConfig.runId);
 manifest.entryFunction = entryFunction;
 manifest.command = get_optional_string(caseConfig, "command", entryFunction + "()");
 manifest.projectRoot = projectRoot;
@@ -118,7 +117,7 @@ manifest.stageWarnings = struct( ...
 manifest.evidenceRegistration = struct( ...
     "evidenceMap", "01_IDEA/evidence_map.md", ...
     "requiredBeforePaperUse", true, ...
-    "message", "Register this run, its result files, and its formal figures in 01_IDEA/evidence_map.md before using them as paper evidence.");
+    "message", "Register accepted results in 01_IDEA/evidence_map.md. Cite them from the relevant paper claims.");
 end
 
 function status = resolve_run_status(caseConfig, caseData, proposedResults, baselineResults, metrics, figureOutputs)

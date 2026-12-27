@@ -16,7 +16,7 @@ function runSummary = ProjectName_case33bw(projectRoot, paperId)
 % 6. Evaluate case metrics.
 % 7. Write tables and summary.
 % 8. Export formal case figures.
-% 9. Finalize the run, write run manifest, and report evidence registration status.
+% 9. Write the run manifest and report its location.
 
 if nargin < 1
     projectRoot = string(fileparts(mfilename("fullpath")));
@@ -101,7 +101,7 @@ try
         figureOutputs, failedStage.index, failedStage.name);
 
     failedStage = struct("index", 9, "name", ...
-        "Finalize run, write manifest, and report evidence registration status");
+        "Write the run manifest and report its location");
     tracker.update(failedStage.index, failedStage.name);
     runSummary = ProjectName_utils.workflow.finalize_case_run( ...
         caseConfig, runState, caseData, proposedResults, baselineResults, ...
@@ -109,8 +109,7 @@ try
     ProjectName_utils.workflow.assert_stage_ready( ...
         runSummary, failedStage.index, failedStage.name);
 
-    fprintf("Evidence reminder: register %s in 01_IDEA/evidence_map.md when results become formal.\n", ...
-        caseConfig.evidenceId);
+    fprintf("Run %s for %s: %s\n", caseConfig.runId, paperId, runSummary.runManifestFile);
     tracker.complete();
     clear trackerCleanup
 catch runError
@@ -139,11 +138,9 @@ caseConfig.command = string(sprintf('%s(pwd, "%s")', caseConfig.entryFunction, p
 caseConfig.seed = 33;
 caseConfig.dataDir = fullfile(projectRoot, "data");
 caseConfig.cacheDir = fullfile(projectRoot, "cache", caseConfig.name);
-caseConfig.resultDir = fullfile(paperResultDir, caseConfig.name);
+[caseConfig.resultDir, caseConfig.runId] = ProjectName_utils.workflow.create_run_dir( ...
+    fullfile(paperResultDir, caseConfig.name));
 caseConfig.figureDir = fullfile(caseConfig.resultDir, "figures");
-caseConfig.claim = "C1";
-caseConfig.evidenceId = "E01";
-caseConfig.figurePlanId = "FP-C1";
 caseConfig.optimizerPriority = ["cvx_mosek", "gurobi", "mosek_direct"];
 caseConfig.showTaskWaitbar = usejava("desktop");
 caseConfig.workflowStatus = "scaffold";

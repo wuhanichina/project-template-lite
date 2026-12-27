@@ -1,4 +1,4 @@
-# result/01_voltage_violations/case123/figures
+# result/01_voltage_violations/case123/<runId>/figures
 
 Case-specific folder for formal case123 figures.
 
@@ -30,7 +30,7 @@ placement through `ProjectName_utils.plotting.place_legend(ax)`. Move it
 manually only when it covers important curves, bars, peaks, or uncertainty
 bands.
 
-Plan the case story in `01_IDEA/figure_plan.md` before export: make the concrete
+Plan the case story in the paper’s `story.md` or optional `figure_plan.md` before export: make the concrete
 problem, proposed-method action, direct comparison, and engineering effect
 visible through physical or operational quantities. `save_figure` validates
 metadata and artifacts but does not require a physical-reproduction figure

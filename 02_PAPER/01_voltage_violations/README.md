@@ -29,7 +29,7 @@
 
 Git 跟踪 Markdown、LaTeX、BibTeX、模板文件和稿件用图，忽略 LaTeX 编译中间文件。与 Overleaf 同步的文件范围为 `latex/` 内的稿件材料；`latex/` 对应 Overleaf 项目根目录。同步前获取对方最新修改并处理冲突，确认后再提交和推送。
 
-正式用图从 `result/<paper>/<case>/figures/` 导出后复制到 `latex/figures/`，保留可核查的文件名，并在 `01_IDEA/evidence_map.md` 的对应图表记录中注明来源路径与稿件图片路径。更新图表时同时更新稿件副本。计算数据、FIG、manifest 和检查报告继续保存在结果目录。
+正式用图从 `result/<paper>/<case>/<runId>/figures/` 导出后复制到 `latex/figures/`，保留可核查的文件名，并随稿件版本保留图件来源与稿件图片路径。更新图表时同时更新稿件副本。计算数据、FIG、manifest 和检查报告继续保存在结果目录。
 
 `03_REFERENCE/` 保存文献原文、阅读记录和收集的引用信息；`latex/references.bib` 维护当前论文使用的条目。中英文 Markdown 稿件中的引用键与该文件一致，LaTeX 转稿时沿用英文作者稿的引用键。
 
@@ -37,22 +37,22 @@ Git 跟踪 Markdown、LaTeX、BibTeX、模板文件和稿件用图，忽略 LaTe
 
 | 层级 | 文件或目录 | 用途 |
 | --- | --- | --- |
-| 研究论述 | `ProjectName_note.md` | 当前工程缺口的需求、紧迫性、现有方法的后果、方法机理和结果 |
+| 研究论述（按需） | `ProjectName_note.md` | 当前工程缺口的需求、紧迫性、现有方法的后果、方法机理和结果 |
 | 研究版本 | `ProjectName_changelog.md` | 研究内容的实质修改及版本依据 |
-| 结论与推导 | `01_IDEA/claims.md`、`derivation.md`、`symbols.md` | 结论编号、公式、假设、单位和代码映射 |
+| 结论与推导 | `01_IDEA/<paper>/claims.md`、`derivation.md`、`symbols.md` | 结论编号、公式、假设、单位和代码映射 |
 | 证据与边界 | `01_IDEA/evidence_map.md`、`research_trace.yaml`、`result/` | 登记结果、run manifest、失败路线和适用边界 |
 | 文献材料 | `03_REFERENCE/Powerlit相关论文本地地址.md` | 至少 40 篇高水平非中文相关文献、完整书目信息、用途、全文位置及获取状态 |
 | 专业术语 | `03_REFERENCE/专业术语表.md` | 中英文表达、定义、适用条件和来源 |
 | 写作语料 | `03_REFERENCE/corpus/<paper>/写作语料.md` | 同类论文的专业表达、论证顺序和各章节写法 |
-| 对外叙事参考 | `ProjectName_blog.md` | 叙事顺序参考，不作为证据或论文现成措辞 |
-| 论文档案 | `02_PAPER/<paper>/config/paper-profile.yaml` | 保存已确认的研究目的、目标期刊、读者层次和证据边界 |
+| 对外叙事参考（按需） | `ProjectName_blog.md` | 叙事顺序参考，不作为证据或论文现成措辞 |
+| 论文档案 | `02_PAPER/<paper>/config/paper-profile.yaml` | 保存目标期刊、语言、读者层次和预备知识 |
 | 返修工件 | `02_PAPER/<paper>/revision/` | 保存审稿意见、真实缺口、修改动作、证据需求与回复状态 |
 
 Introduction 和 Contributions 从研究档案、结论、推导、登记结果和文献重新组织。`ProjectName_blog.md` 中的项目判断即使表达完整，也要再次核对适用范围、证据来源和证据状态，不轻量改写后直接进入稿件。作者经验、工程直觉和未登记观察作为 `尚未验证` 的研究问题。
 
 正文、图注、审稿回复和作者侧说明遵守根目录 [AGENTS.md](../../AGENTS.md) 和 [02_PAPER/AGENTS.md](../AGENTS.md) 的表达、写作与返修规则。
 
-正式论文图来自 `result/<paper>/<case>/figures/`，并由 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、绘图数据、manifest 和检查报告。默认 IEEE 配置同时导出 PDF。图表成为论文证据前，在 `01_IDEA/evidence_map.md` 登记。
+正式论文图来自 `result/<paper>/<case>/<runId>/figures/`，并由 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、绘图数据、manifest 和检查报告。默认 IEEE 配置同时导出 PDF。图表成为论文证据前，在 `01_IDEA/evidence_map.md` 登记。
 
 ## 作者配置
 
@@ -66,4 +66,4 @@ Introduction 和 Contributions 从研究档案、结论、推导、登记结果�
 
 ## 论文档案
 
-复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为 `02_PAPER/<paper>/config/paper-profile.yaml` 并纳入项目版本控制。该文件记录论文研究目的、目标期刊、读者层次（`readership`）、知识预设和证据边界。
+复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为 `02_PAPER/<paper>/config/paper-profile.yaml` 并纳入项目版本控制。研究目的见[本篇主线](../../01_IDEA/01_voltage_violations/story.md)，适用条件和证据见[本篇结论](../../01_IDEA/01_voltage_violations/claims.md)。

@@ -12,30 +12,7 @@
 
 正式图仍通过 `ProjectName_utils.plotting.save_figure` 导出。`figurePlanId` 和 `claimId` 把图件连接到本计划和结论，保存在 manifest 中，不决定正文图画什么。
 
-## 项目配色、线型与标记
-
-推荐参考 [EasyPlot](https://github.com/Rimagination/easyplot) 及其[色带目录与来源说明](https://github.com/Rimagination/easyplot/blob/main/references/palette-library.md)选择配色和区分方式。每个项目选定方案后在此记录，并同步到 `ProjectName_utils.plotting.methodStyle` 和实际绘图调用。相关图件使用固定的组别顺序及对象映射。
-
-| 项目 | 选定内容 |
-| --- | --- |
-| 方案状态与选定日期 | 本文方法沿用模板默认中国红。各项目在此记录选定方案及日期 |
-| 参考来源及版本或查阅日期 | 模板于 2026-11-01 采用作者指定的中国红 `#C3272B`。其他配色可参考 [EasyPlot 色带记录](https://github.com/Rimagination/easyplot/blob/main/assets/palettes.json) |
-| 色带名称及准确 ID | 本文方法采用项目自定义中国红 `#C3272B`；其他方法按项目需求选定 |
-| 适用图型与图件 | 【折线图、柱状图、网络图、热图及相关图号】 |
-| 方法或类别的固定顺序 | 【填写与图例一致的顺序】 |
-| 连续色带的范围、归一化与中心值 | 【适用时填写数值范围、线性或对数尺度及中心值】 |
-| 折线图 x、y 轴网格线 | 默认同时关闭，`figure_profile.lineGrid="off"`；项目如选择开启，统一改为 `"on"` 并更新全部折线图；次网格线关闭 |
-| 图中文字字体 | 英文、数字和单位使用 Times New Roman，中文使用 Microsoft YaHei；混排文字使用 TeX 字体分组包裹 |
-
-| 方法或类别 | `methodStyle` 键 | 图例名称 | HEX 与 MATLAB RGB | 线型 `LineStyle` | 标记 `Marker` | 标记间隔或 `MarkerIndices` | 灰度或填充图案 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 本文方法 | `proposed` | 本文方法 / Proposed method | `#C3272B`，`[195 39 43]/255` | `-` | `s` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.20`，填充图案 `/` |
-| 本文原始方法 | `proposed_original` | 本文原始方法 | `#C3272B`，`[195 39 43]/255` | `-` | `s` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.20`，填充图案 `/` |
-| 去掉网络约束的变体 | `proposed_without_network_constraints` | 去掉网络约束 | `#C3272B`，`[195 39 43]/255` | `--` | `v` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.55`，填充图案 `.` |
-| 去掉源荷不确定性建模的变体 | `proposed_without_uncertainty_model` | 去掉源荷不确定性建模 | `#C3272B`，`[195 39 43]/255` | `-.` | `x` | 最多 30 个等间隔位置，由 `plot_method_line` 设置 | 灰度 `0.75`，填充图案 `+` |
-| 【待选定】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【待填写】 | 【适用时填写】 |
-
-首次正式出图前完成记录，按最终版面尺寸检查曲线、图例及标记是否清楚。同一对象在不同算例和图件中保持一致；调整方案时同步更新文档、代码和受影响的图件。
+项目绘图设置见[项目配色、线型与标记](../../+ProjectName_utils/README.md#项目配色线型与标记)。本篇只记录图件特有的表达要求。
 
 ## 算例故事
 
@@ -57,7 +34,7 @@
 
 ## 原文图件参考与绘图设计依据
 
-按[绘图规范](../+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)阅读原图、图注和相关分析。对照不同论文的表达方式，说明本文已有数据能支持哪项工程判断，以及读者从图中怎样看出这一点。
+按[绘图规范](../../+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)阅读原图、图注和相关分析。对照不同论文的表达方式，说明本文已有数据能支持哪项工程判断，以及读者从图中怎样看出这一点。
 
 | 本文图号或拟回答的问题 | 参考论文及原文图号 | 原图如何组织物理量、工况和方法对照 | 本文采用或调整的设计及理由 |
 | --- | --- | --- | --- |
@@ -75,9 +52,9 @@
 
 | figurePlanId / 图号 | claimId | 读者问题 `readerQuestion` | 工程对象 `engineeringObject` | 图中直接可见的结果 `visibleResult` | 对比方法 `comparedMethods` | 在算例故事中的作用 `storyContribution` | 物理量与单位 | 图型 | 数据文件 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `FP-C1` / 【图号待定】 | C1 | 【读者看图后能直接回答的问题】 | 【节点、线路、设备、状态、动作或决策】 | 【问题、变化、差异或工程效果】 | 【本文方法与代表性方法；不适用时填 not_applicable】 | 【本图如何承接前后图并推进完整故事】 | 【名称、定义、单位和方向】 | 【折线、网络图、热图、散点、柱状或表格】 | `result/01_voltage_violations/case33bw/...` | scaffold |
-| `FP-C2` / 【图号待定】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/...` | scaffold |
-| 【待补充】 | C3 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/project/...` | scaffold |
+| `FP-C1` / 【图号待定】 | C1 | 【读者看图后能直接回答的问题】 | 【节点、线路、设备、状态、动作或决策】 | 【问题、变化、差异或工程效果】 | 【本文方法与代表性方法；不适用时填 not_applicable】 | 【本图如何承接前后图并推进完整故事】 | 【名称、定义、单位和方向】 | 【折线、网络图、热图、散点、柱状或表格】 | `result/01_voltage_violations/case33bw/<runId>/...` | scaffold |
+| `FP-C2` / 【图号待定】 | C2 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/case123/<runId>/...` | scaffold |
+| 【待补充】 | C3 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | 【待补充】 | `result/01_voltage_violations/project/<runId>/...` | scaffold |
 
 ## 导出字段
 
@@ -114,7 +91,7 @@
 
 ## 同步要求
 
-- 图成为论文证据后，在 `01_IDEA/evidence_map.md` 登记。
+- 采用正式图时，在本篇结论中引用其依据，图件元数据保留来源。
 - 保持图中物理量、方法名称、数据文件和 caption 与本计划一致。
 - 保持 manifest 中的 `figurePlanId`、`claimId` 和数据说明与本计划一致。
 - 实际结果与预期不一致时，依据当前数据修改图表解释和结论，不按计划字段补写观察结果。

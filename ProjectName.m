@@ -26,8 +26,9 @@ end
 
 projectConfig = struct();
 projectConfig.projectRoot = string(projectRoot);
-projectConfig.resultDir = resultDir;
-projectConfig.figureDir = fullfile(projectConfig.resultDir, "project", "figures");
+[projectConfig.resultDir, projectConfig.runId] = ProjectName_utils.workflow.create_run_dir( ...
+    fullfile(resultDir, "project"));
+projectConfig.figureDir = fullfile(projectConfig.resultDir, "figures");
 projectConfig.summaryFile = fullfile(projectConfig.resultDir, "project_summary.txt");
 projectConfig.caseNames = [caseSummaries.caseName];
 projectConfig.workflowStatus = "scaffold";
@@ -38,6 +39,8 @@ projectFigureOutputs = ProjectName_utils.plotting.export_project_figures(project
 projectSummary = struct();
 projectSummary.project = "ProjectName";
 projectSummary.paperId = paperId;
+projectSummary.runId = projectConfig.runId;
+projectSummary.caseRunIds = [caseSummaries.runId];
 projectSummary.status = "scaffold";
 projectSummary.caseEntries = string(caseEntries(:).');
 projectSummary.caseNames = projectConfig.caseNames;

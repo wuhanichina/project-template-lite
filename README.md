@@ -6,7 +6,7 @@
 
 *A lightweight MATLAB template for reproducible power systems research.*
 
-Version: 2026.12.21
+Version: 2026.12.27
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -26,8 +26,9 @@ Version: 2026.12.21
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
+- 2026-12-27　项目用一份总体构想维护长期方向，每篇独立记录研究问题和结论。算例按运行批次保存，项目证据索引供各篇引用。精简论文配置，按需维护推导、符号、图表计划和研究笔记。
 - 2026-12-21　新增英文快速入门和语言切换，明确双语同步规则，补充项目改名检查与论文配置说明。补充 GitHub 模板创建入口和软件工程模板链接，说明本地复制、已有项目同步和 MIT 许可范围。
-- 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
+- 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
 - 2026-12-16　新增可选的[冷数据归档工具](tools/README.md)。支持按论文和算例编制清单、去重分卷、上传 Google Drive、按原路径恢复及独立校验。保留本地文件，正式计算沿用原有输入目录。
 - 2026-12-08：在 `03_REFERENCE/项目禁用词表.md` 末尾单设频次上限表，对常识渲染、切口偏窄与术语堆砌三类高频表达设定位置与频次上限；以对照表细化 `readership` 三档在开篇、术语交代、公式位置与结果落点上的具体写法（以 `specialist` 专业底盘逐层扩展至 *Applied Energy* 等能源综合刊与 *Nature* 系列）；同步更新 `AGENTS.md` 与 `README.md` 的引用说明、禁用词自检修正和表格排版。
 - 2026-12-04：补齐近期版本记录，校正示例算例的编号和结果路径、证据状态、文献计数及绘图参数说明；明确只读审阅或要求暂不改文件时先逐项报告、不直接修改；区分中英文期刊引言末尾章节安排的写法（英文期刊及面向英文期刊的中文初稿必须写出，中文期刊不写）。
@@ -35,7 +36,6 @@ Version: 2026.12.21
 - 2026-12-02：细化写作前的语料查阅与术语检索、摘要和引言的内容取舍、算例分析的重点及图组与子图编号顺序；明确避用电力系统歧义词与生造词，禁止节外生枝、喧宾夺主及渲染常识和琐碎建模细节。
 - 2026-12-01：补充信息顺序、术语复现、指代和段落衔接要求，明确中英文分别采用各自的科技论文表达习惯。
 - 2026-11-29：区分中文草稿、中英文作者稿及支撑材料。将写作规则集中到 `02_PAPER/AGENTS.md`，增加独立附录、支撑材料及 Overleaf 跨文档引用配置。论文配置增加 `readership` 和 `knowledgePresumption`。移除 PowerLit 交接配置文件，取消对图件元信息中合同版本号和证据角色的检查，将证据状态精简为四种。按章节组织语料，增加 PowerLit 位置配置和待人工下载表，并修订规则用语。
-- 2026-11-26：首批相关论文全文可读后按稿件整理写作语料，记录技术表达、论证顺序和分章实例，起草或返修时查阅。
 
 ---
 
@@ -65,15 +65,15 @@ Version: 2026.12.21
    - `+ProjectName_core/`
    - `+ProjectName_utils/`
    - `+ProjectName_sota/`
-3. 明确研究对象与当前工程缺口后，按 `03_REFERENCE/AGENTS.md` 检索目标期刊和相关高水平期刊（有 PowerLit 时先读取 PowerLit，再联网补充），核对工程动机及中英文表达；在 `03_REFERENCE/` 维护参考文献目录和专业术语表。具体项目至少收录 40 篇高水平非中文相关文献。在 `01_IDEA/story.md` 确认研究目的及范围，后续实质修订记录在 `ProjectName_changelog.md`。
+3. 明确研究对象与当前工程缺口后，按 `03_REFERENCE/AGENTS.md` 检索目标期刊和相关高水平期刊（有 PowerLit 时先读取 PowerLit，再联网补充），核对工程动机及中英文表达；在 `03_REFERENCE/` 维护参考文献目录和专业术语表。具体项目至少收录 40 篇高水平非中文相关文献。在[总体构想](01_IDEA/vision.md)确认长期目标和论文分工。
    首批相关论文全文可读后，同步整理当前稿件的[写作语料](03_REFERENCE/corpus/README.md)，随全文增加更新。写作和返修时查阅对应章节的实例。PowerLit 的位置在每台机器上配置一次：设置环境变量 `POWERLIT_ROOT`，或在用户目录的 `~/.powerlit/config.yaml` 中写一行 `root: D:/PowerLit`。
 4. 复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为受版本控制的
-   `paper-profile.yaml`，同步 `researchPurpose`，并确认目标期刊、读者层次 `readership`、研究对象和结论适用条件。
-5. 继续填写 `01_IDEA/story.md`，判定最小可辨识研究对象、研究领域、具体工程对象和研究方向，写清楚工程痛点、物理原因和科学问题。
-6. 再填 `01_IDEA/claims.md`，用正向技术句把可验证结论绑定到证据编号和验证标准。
-7. 在 `01_IDEA/symbols.md` 登记符号、单位、维度和代码变量映射。
+   `paper-profile.yaml`，填写目标期刊、语言、读者层次和预备知识。
+5. 在[本篇研究主线](01_IDEA/01_voltage_violations/story.md)确认研究目的、工程对象、范围和关键关系。
+6. 在[本篇结论](01_IDEA/01_voltage_violations/claims.md)记录待检验问题和判断标准，取得证据后再引用编号。
+7. 在推导中定义符号和单位。共用符号较多时使用 `01_IDEA/symbols.md`。
 8. 把完整复现输入放入 `data/`，包括原始数据、算例文件、参数表和必要外部输入。
-9. 在 `01_IDEA/figure_plan.md` 写明图表要回答的工程问题、比较条件和需要展示的量，依据实际结果决定正文图表。
+9. 在本篇主线中说明图表用途。复杂图组可单独使用[图表计划](01_IDEA/01_voltage_violations/figure_plan.md)。
 10. 把正式计算写进根目录的 `ProjectName_case*.m`，把可复用函数放入对应 MATLAB 包目录。
 11. 作者明确选择运行算例后，在 MATLAB 中进入项目根目录，执行对应入口，例如：
 
@@ -81,11 +81,7 @@ Version: 2026.12.21
 ProjectName_case33bw
 ```
 
-12. 有正式结果后，同步更新：
-   - `ProjectName_note.md`
-   - `ProjectName_changelog.md`
-   - `01_IDEA/evidence_map.md`
-   - 对应的 `result/<paper>/<case>/` 路径
+12. 核对结果后在项目证据索引登记来源，在本篇结论中引用证据。研究内容实质变化时写一句版本摘要。
 13. 提交前执行作者选定的验证；执行冷启动验证时，临时移走或清空 `cache/`，确认
      `ProjectName` 或正式 `ProjectName_case*.m` 能只依赖代码和 `data/` 重新开始。
 
@@ -186,7 +182,7 @@ done
 grep -rn --exclude-dir=.git 'ProjectName' .
 ```
 
-算例名（如 `case33bw`、`case123`）按项目实际网络单独重命名。更新对应的 `<简称>_case*.m` 文件名、`local_case_config` 中的 `name` 和 `network`，并同步相关论文的 `config/case_list.json`、`result/<paper>/<case>/` 和 `01_IDEA/` 中的引用。
+算例名（如 `case33bw`、`case123`）按项目实际网络单独重命名。更新对应的 `<简称>_case*.m` 文件名、`local_case_config` 中的 `name` 和 `network`，并同步相关论文的 `config/case_list.json`、`result/<paper>/<case>/<runId>/` 和 `01_IDEA/` 中的引用。
 
 ---
 
@@ -194,8 +190,9 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 | 对象 | 放置位置 | 交付要求 |
 | --- | --- | --- |
-| 研究目的与故事线 | `01_IDEA/story.md` | 保存项目研究目的的立项基线，判定最小可辨识研究对象，说明工程需求、现有不足、痛点问题、物理原因和科学问题 |
-| 待验证结论 | `01_IDEA/claims.md` | 用正向技术句记录结论编号、工程场景、证据编号、验证标准和当前状态 |
+| 总体构想 | `01_IDEA/vision.md` | 作者维护长期目标、核心判断、研究路线和各篇分工。 |
+| 单篇研究主线 | `01_IDEA/<paper>/story.md` | 确认研究问题、最接近工作、关键关系与范围。 |
+| 待验证结论 | `01_IDEA/<paper>/claims.md` | 用正向技术句记录结论编号、工程场景、证据编号、验证标准和当前状态 |
 | 数学推导 | `01_IDEA/derivation.md` | 记录变量、假设、公式、近似、建模前提和输入数据 |
 | 符号和单位 | `01_IDEA/symbols.md` | 统一论文符号、单位、维度和代码变量名 |
 | 对外叙事参考 | `ProjectName_blog.md` | 用“起、承、转、合、升”讲清一个工程故事，证据约束留在研究档案和简短边界说明中，不作为证据索引或论文正文模板 |
@@ -207,7 +204,7 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 | 对比算法 | `+ProjectName_sota/` | 放基线方法和对比算法实现 |
 | 复现输入 | `data/` | 保存正式计算从零开始运行所需的输入 |
 | 中间缓存 | `cache/` | 保存可由 `data/` 和代码再生成的派生结果 |
-| 结果证据 | `result/<paper>/<case>/` | 保存正式结果、表格、日志、`run_manifest.json` 和图表证据包 |
+| 结果证据 | `result/<paper>/<case>/<runId>/` | 保存正式结果、表格、日志、`run_manifest.json` 和图表证据包 |
 | 论文材料 | `02_PAPER/<paper>/manuscript/`、`02_PAPER/<paper>/latex/`、`03_REFERENCE/` | 保存 Markdown 草稿和作者稿、支撑材料、LaTeX 正式稿、稿件用图、参考文献和阅读记录 |
 | AI 助手规范 | 根目录及相关子目录的 `AGENTS.md` | 按目录维护全局编码、论文、文献和绘图规范 |
 
@@ -218,8 +215,8 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 | 任务 | 先看哪里 | 应修改哪里 | 完成信号 |
 | --- | --- | --- | --- |
 | 开一个新项目 | `README.md`、`01_IDEA/README.md` | `ProjectName*` 文件和三个 `+ProjectName_*` 包目录 | 项目简称、文件名、包名和调用引用一致 |
-| 作者确认新增研究问题后 | `01_IDEA/story.md` 中对应论文的目的与范围 | `story.md`、论文配置、`claims.md`、研究笔记与研究内容版本 | 写清确认的新问题、变更原因及所需依据 |
-| 增加正式算例 | 现有 `ProjectName_case*.m` | 新算例入口、所属论文的 `config/case_list.json`、`result/<paper>/<case>/`、`evidence_map.md` | 算例可从 `data/` 从零开始运行并写出 `run_manifest.json` |
+| 作者确认新论文后 | `01_IDEA/vision.md` | 对应论文的 `story.md`、`claims.md` | 确认目的、范围及与其他论文的关系。 |
+| 增加正式算例 | 现有 `ProjectName_case*.m` | 新算例入口、所属论文的 `config/case_list.json`、`result/<paper>/<case>/<runId>/`、`evidence_map.md` | 算例可从 `data/` 从零开始运行并写出 `run_manifest.json` |
 | 增加核心方法 | `01_IDEA/derivation.md` | `+ProjectName_core/+<对象或阶段>/` | 函数名表达物理对象、数学操作或求解阶段 |
 | 增加对比算法 | `+ProjectName_sota/README.md` | `+ProjectName_sota/+<算法族>/` | 与本文方法共用数据、指标和约束条件 |
 | 生成正式图 | `+ProjectName_utils/+plotting/AGENTS.md` | `+ProjectName_utils/+plotting/`、算例出图调用 | FIG、PNG、SVG、所选投稿格式、绘图数据、追溯记录和检查报告齐全 |
@@ -240,46 +237,46 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 请严格按照 project-template-lite 模板改造当前项目。
 ```
 
-迁移时优先补齐入口脚本、`01_IDEA/`、`02_PAPER/`、`03_REFERENCE/`、`data/`、`cache/`、`result/` 和 MATLAB 包目录，再按提交前检查清单确认项目能交接。
+已有项目可沿用原目录。优先核对[研究材料的归属与迁移规则](01_IDEA/README.md#已有项目)，按作者确认的论文范围整理，保留历史材料和编号。已有综合规划承担总体构想时只保留一份。
 
 ### 从研究想法到待验证结论
 
-1. 在 `01_IDEA/story.md` 先确认项目研究目的的立项基线，再判定最小可辨识研究对象、研究领域、具体工程对象和研究方向，写清楚工程需求、现有不足、痛点问题、物理原因和科学问题。
-2. 在 `01_IDEA/claims.md` 把研究想法写成正向可验证结论，记录工程场景、证据编号和验证判据。
+1. 从 `01_IDEA/vision.md` 了解项目分工，按作者确认的 `01_IDEA/<paper>/story.md` 确定当前论文要回答的问题。
+2. 在本篇 `claims.md` 中记录待验证判断、假设和判据。
 3. 在 `01_IDEA/research_trace.yaml` 记录关键决策、分叉探索、失败路径、路线转向和未解决问题。
-4. 在 `ProjectName_note.md` 说明当前工程问题、主要发现及其依据。
+4. 需要综合解释多篇论文时，再编写 `ProjectName_note.md`。
 5. 在 `ProjectName_changelog.md` 用当前日期写一句话版本摘要，并保持最新记录在最前。
 
 ### 从待验证结论到正式算例
 
-1. 在 `01_IDEA/evidence_map.md` 为待验证结论预留证据编号。
+1. 按本篇待检验问题选择工况、比较条件和指标。运行前无需分配证据编号。
 2. 在 `ProjectName_case*.m` 编排正式算例流程。
 3. 在 `data/` 放入从零开始运行所需的输入。
 4. 在 MATLAB 包目录中实现核心方法、支撑流程和对比算法。
-5. 运行算例后写入 `result/<paper>/<case>/summary.txt` 和 `result/<paper>/<case>/run_manifest.json`。
+5. 运行算例后写入 `result/<paper>/<case>/<runId>/summary.txt` 和 `result/<paper>/<case>/<runId>/run_manifest.json`。
 
 ### 从正式算例到图表证据
 
 1. 算例入口生成正式结果表、日志和图表输入数据。
 2. 正式图通过 `ProjectName_utils.plotting.save_figure(...)` 导出。
 3. 每张正式图写入源图、预览图、矢量图、绘图数据、追溯记录和检查报告。
-4. `01_IDEA/evidence_map.md` 登记图表和结果对应的待验证结论。
+4. 在项目索引登记采用的结果。在本篇 `claims.md` 中说明它支持或反驳哪一项判断。
 
 ### 从图表证据到论文文字
 
-1. 在 `ProjectName_note.md` 解释结果及适用工况，在 `01_IDEA/claims.md` 登记证据状态。
+1. 在本篇 `claims.md` 登记判断、适用条件和证据状态。
 2. `ProjectName_changelog.md` 记录本次研究内容变化的一句话版本摘要。
-3. 论文草稿只使用已登记的待验证结论、公式、结果和图表证据。
+3. 论文草稿根据已登记的推导、结果和图表论证结论，尚未验证的问题保留在研究材料中。
 4. 图题、结果段和结论说明具体指标、算例范围和已观察到的结果。
-5. 审稿意见改变工程场景、证据状态或结论表述时，先更新 `claims.md`、`ProjectName_note.md` 和 `ProjectName_changelog.md`。
+5. 返修时只更新受影响的结论与材料，保留此前的投稿版本。
 
 ### 从研究档案到对外介绍
 
-1. 从 `paper-profile.yaml` 和 `story.md` 确认最小可辨识研究对象、叙事中心、重点解释关系和证据边界。
+1. 按本篇 `story.md` 和 `claims.md` 确认研究对象、叙事中心与结论适用范围。
 2. 在 `ProjectName_blog.md` 用“起、承、转、合、升”讲清一个工程故事：从真实问题进入，经由对象解释、困境与关键转折，落到本文处理、结果闭合和有范围的工程含义。开篇先区分研究对象、应用场景和证据场景，不能让主要算例反向限定通用方法；叙事中心只在写作准备中控制重心，不作为正文标签。
 3. 项目特有判断必须能追到 `claims.md`、`derivation.md`、`evidence_map.md`、登记结果或已核查文献。作者经验和工程直觉只能形成 `尚未验证` 的问题，不能单独支撑强结论。
 4. blog 只提供对外叙事顺序，不提供论文证据或可直接粘贴的正文。Introduction 和 Contributions 必须从研究笔记、结论、推导、登记结果与参考文献重新提炼和改写。
-5. 当 `story.md`、`claims.md`、`evidence_map.md` 或正式结果改变了对外叙事时，同步检查 `ProjectName_blog.md` 是否需要改写。
+5. 对外介绍按需撰写，注明所依据的论文版本。
 
 ---
 
@@ -287,8 +284,8 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 ```text
 .
-├── ProjectName_note.md       # 项目研究笔记：研究意义、模型、证据、工程场景和引言思路
-├── ProjectName_blog.md       # 对外叙事参考：范围、证据和证据状态受研究档案约束
+├── ProjectName_note.md       # 按需使用的综合研究笔记示例
+├── ProjectName_blog.md       # 按需使用的对外介绍示例
 ├── ProjectName_changelog.md  # 研究内容版本：按日期倒序记录实质修改
 ├── ProjectName.m             # 项目级入口：串联登记算例并生成跨算例汇总
 ├── ProjectName_case33bw.m    # case33bw 正式流程入口
@@ -300,11 +297,21 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 ├── cache/                    # 可删除中间缓存，不作为从零开始运行的必需输入
 ├── result/                   # 各篇论文的结果
 │   └── 01_voltage_violations/
-│       ├── case33bw/
-│       └── case123/
+│       ├── case33bw/<runId>/
+│       ├── case123/<runId>/
+│       └── project/<runId>/
 ├── tools/                    # 可选的冷数据归档与恢复工具
 ├── tests/                    # 调参、局部验证和临时检查
-├── 01_IDEA/                  # 故事线、待验证结论、推导、符号、证据索引、研究轨迹
+├── 01_IDEA/
+│   ├── vision.md               # 总体构想与论文分工
+│   ├── evidence_map.md         # 共用证据索引
+│   ├── research_trace.yaml     # 探索与决策
+│   ├── derivation.md           # 可选的共用推导
+│   ├── symbols.md              # 可选的共用符号表
+│   └── 01_voltage_violations/
+│       ├── story.md
+│       ├── claims.md
+│       └── figure_plan.md      # 复杂图组按需使用
 ├── 02_PAPER/                 # 论文写作规则和各篇论文的稿件目录
 │   ├── AGENTS.md
 │   └── 01_voltage_violations/ # Markdown 稿件、支撑材料、LaTeX 正式稿、配置与返修材料
@@ -316,9 +323,9 @@ grep -rn --exclude-dir=.git 'ProjectName' .
 
 GitHub 不保存空目录，所以模板用少量 README 文件保留关键目录。目录 README 只说明放置规则；结果证据以 `result/`、`01_IDEA/evidence_map.md` 和正式图证据包为准。
 
-`02_PAPER/` 顶层放 `AGENTS.md` 和各篇论文子目录。每篇论文在 `02_PAPER/<paper>/` 保存稿件，在 `result/<paper>/` 保存结果。两处目录同名，使用至少两位数字序号和有工程含义的小写英文，以 `_` 分隔，例如 `01_voltage_violations`。论文数量不限，已有序号保持稳定。
+同一论文在 `01_IDEA/`、`02_PAPER/` 和 `result/` 使用相同的目录名。名称由至少两位数字序号与小写英文组成，以 `_` 分隔，例如 `01_voltage_violations`。已有编号保持稳定，阅读顺序和主稿选择由总体构想说明。
 
-新增论文时建立一对同名目录。从示例论文复制所需的稿件结构和配置示例，按新论文更新配置及返修文件引用的路径，并在 `01_IDEA/story.md` 按论文登记研究目的。相同工况、输入、约束和指标定义下，可在证据索引中引用其他论文目录中的原有结果。
+作者确认研究问题后，新建同名论文目录。研究材料先写 `story.md` 和 `claims.md`，按需增加专用推导、符号表或图表计划。配置和稿件沿用示例结构。复用已有证据时引用原编号，输入或约束改变时另行计算。
 
 每篇论文目录内的文件如下。
 
@@ -338,11 +345,15 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 “写论文”和“修改稿件”先撰写 `02_PAPER/<paper>/manuscript/paper_CN_draft.md`，AI 不单独生成英文草稿。作者主导写作后，中英文作者稿逐段同时推进，技术内容、公式、符号、图表编号、数值、引用键、成立条件和结论保持一致，两种语言各用原生表达。作者稿出现后同步生成中英文支撑材料。只有用户明确要求组织 LaTeX 稿件时，才依据 `paper_EN_author.md` 转稿或修改 LaTeX 正文；已有 LaTeX 文件、Overleaf 配置或 Markdown 稿件完成均不自动触发转稿。转稿后继续维护 Markdown 作者稿，LaTeX 正文的实质修改同步回中英文作者稿，模型、公式和结论的重要变化同步到研究笔记和 `01_IDEA/`。具体约定见 [02_PAPER/AGENTS.md](02_PAPER/AGENTS.md) 和 [02_PAPER/01_voltage_violations/README.md](02_PAPER/01_voltage_violations/README.md)。
 
-`latex/` 包含独立编译所需的正文、附录、支撑材料、文献、图片、`latexmkrc` 和期刊模板文件，使用相对路径引用。稿件图片从 `result/<paper>/<case>/figures/` 的正式导出文件中选取，在证据索引中记录来源和稿件路径。建立 Overleaf Git 同步时，明确本地 `latex/` 与 Overleaf 项目根目录的对应关系及同步范围。
+`latex/` 包含独立编译所需的正文、附录、支撑材料、文献、图片、`latexmkrc` 和期刊模板文件，使用相对路径引用。稿件图片从 `result/<paper>/<case>/<runId>/figures/` 的正式导出文件中选取，随稿件版本保存所用图件的来源。建立 Overleaf Git 同步时，明确本地 `latex/` 与 Overleaf 项目根目录的对应关系及同步范围。
 
 ---
 
 ## 关键目录职责
+
+每次调用算例入口都新建一个运行目录。单个算例返回的 `runSummary` 和成功、失败清单均含 `paperId` 与 `runId`。跨算例汇总另有自己的运行编号，并列出各算例的运行编号和清单路径。旧结果可原位引用。切换到新版后，读取运行摘要的脚本应使用返回的 `runManifestFile` 和 `resultDir`，用 `paperId` 和 `runId` 定位本次运行。旧版的 `claim` 与 `evidenceId` 由论文结论和项目证据索引接管。
+
+例如，复核一个算例后在项目索引登记 `E07`。两篇论文可以分别在各自的 `claims.md` 中引用 `[E07]`，写明它对本篇判断的作用。更正输入后重新计算，采用新结果时分配新编号，并在旧条目说明更正关系。单纯迁移文件时只更新归档位置。
 
 `ProjectName_note.md` 面向电力系统资深工程师和高级研究员，直接说明当前运行或规划任务、现实需求与紧迫性、现有方法的不足及工程后果、本文方法的动机、作用机理和已有结果的工程含义。
 
@@ -350,22 +361,15 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 `ProjectName_changelog.md` 记录研究内容版本。它使用 `YYYY-MM-DD` 作为版本号，最新记录放在最前，每条先用一句话说明该版本修改了什么。它不记录模板本身的发布历史，模板历史仍放在 README 的“版本更新记录”。
 
-`01_IDEA/` 是论文想法的结构化草稿：
-
-- `story.md`：最小可辨识研究对象、工程痛点、物理原因、论文故事线和科学问题。
-- `claims.md`：待验证结论、工程场景、证据编号、验证标准和当前状态。
-- `derivation.md`：变量、假设、公式、近似、建模前提和输入数据。
-- `symbols.md`：统一符号、单位、维度和代码变量映射。
-- `evidence_map.md`：待验证结论到入口脚本、运行 manifest、结果文件和证据状态的索引。
-- `research_trace.yaml`：关键决策、分叉探索、失败路径、路线转向和未解决问题。
+[研究材料说明](01_IDEA/README.md)列出项目和单篇材料的分工、迁移办法及投稿时需要保存的版本。
 
 `ProjectName_case33bw.m` 和 `ProjectName_case123.m` 分别给出 33 节点和 123 节点配电网算例的入口结构，涵盖配置、输入检查、进度跟踪、本文方法、对比方法、指标汇总和图表导出。`data/` 当前只有目录说明。实际项目需要放入网络和运行数据，并在对应 MATLAB 包中补齐模型计算、对比方法、指标和绘图实现。
 
 在 `02_PAPER/<paper>/config/case_list.json` 中按运行顺序填写算例函数名，格式为 JSON 字符串数组，函数名无需附加 `.m`。增加论文或调整算例时，编辑该论文的清单。 [示例算例清单](02_PAPER/01_voltage_violations/config/case_list.json)
 
-在 MATLAB 项目根目录调用 `ProjectName("01_voltage_violations")`。入口先核对所选论文的清单，再依次运行其中登记的算例，将汇总写入 `result/<paper>/project_summary.txt`。`ProjectName` 不带参数时使用模板示例论文。需要单独运行一个算例时，可调用 `ProjectName_case33bw(pwd, "01_voltage_violations")`。
+在 MATLAB 项目根目录调用 `ProjectName("01_voltage_violations")`。入口先核对所选论文的清单，再依次运行其中登记的算例，将汇总写入 `result/<paper>/project/<runId>/project_summary.txt`。`ProjectName` 不带参数时使用模板示例论文。需要单独运行一个算例时，可调用 `ProjectName_case33bw(pwd, "01_voltage_violations")`。
 
-`ProjectName.m` 还为跨算例图表预留 `result/<paper>/project/figures/`。当前示例入口生成流程状态和输出路径，运行状态为 `scaffold`。摘要和运行记录的布局见[示例结果目录](result/01_voltage_violations/README.md)。
+`ProjectName.m` 还为跨算例图表预留 `result/<paper>/project/<runId>/figures/`。当前示例入口生成流程状态和输出路径，运行状态为 `scaffold`。摘要和运行记录的布局见[示例结果目录](result/01_voltage_violations/README.md)。
 
 `+ProjectName_core/` 放定义本文贡献的核心代码，例如物理模型、数学模型、核心算法、求解器封装和论文主指标。
 
@@ -385,7 +389,7 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 
 `cache/` 只放由代码从 `data/`、配置和随机种子派生出来的中间结果。缓存可以加速复跑，但不能作为正式计算的启动条件。代码需要某个缓存文件才能启动时，应把该文件上溯为 `data/` 输入，或让代码从 `data/` 自动生成。
 
-`result/<paper>/<case>/` 放这个算例的正式结果、表格、日志和 `run_manifest.json`。`run_manifest.json` 记录入口命令、Git、MATLAB/平台、求解器可见性、输入文件、缓存文件清单、输出文件、图表证据路径和证据登记提示。正式图统一放在 `result/<paper>/<case>/figures/`。
+`result/<paper>/<case>/<runId>/` 放这个算例的正式结果、表格、日志和 `run_manifest.json`。`run_manifest.json` 记录入口命令、Git、MATLAB/平台、求解器可见性、输入文件、缓存文件清单、输出文件、图表证据路径和证据登记提示。正式图统一放在 `result/<paper>/<case>/<runId>/figures/`。
 
 ---
 
@@ -402,7 +406,7 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 | 论文与文献规范 | `02_PAPER/AGENTS.md`、`03_REFERENCE/AGENTS.md` | 工程动机、稿件协作、排版、文献检索、中英文术语和返修 |
 | 图表规范 | `+ProjectName_utils/+plotting/AGENTS.md` | 算例图表计划、指标、白底绘图、视觉编码和导出文件 |
 | 代码质量门 | `+ProjectName_utils/+plotting/save_figure.m` | 在正式出图时检查图表元信息、导出包和检查报告 |
-| 运行记录 | `result/<paper>/<case>/run_manifest.json` | 记录算例入口、环境、配置、输入、缓存、输出和图表证据路径 |
+| 运行记录 | `result/<paper>/<case>/<runId>/run_manifest.json` | 记录算例入口、环境、配置、输入、缓存、输出和图表证据路径 |
 
 `01_IDEA/` 不承担 AI 助手规则说明的职责。它像研究白板一样呈现故事线、待验证结论、推导、证据和路线记录。
 
@@ -444,7 +448,7 @@ MATLAB 绘图统一使用白色背景，坐标轴和文字使用黑色。新图�
 每个算例都有自己的图表目录：
 
 ```text
-result/<paper>/<case>/figures/
+result/<paper>/<case>/<runId>/figures/
 ```
 
 正式图统一通过：
@@ -455,7 +459,7 @@ ProjectName_utils.plotting.save_figure(...)
 
 默认图表配置为 `ProjectName_utils.plotting.figure_profile("ieee")`。`create_figure()` 默认以 `8.89 cm` 单栏宽度打开可见图窗，也可显式选择 `half-column`、`single-column` 或 `double-column`。选定初始布局后，由作者手动调整长宽比、坐标区、图例和留白。批处理可以设置 `Visible="off"`，保存的 `.fig` 打开时图窗可见。`save_figure` 导出后默认关闭源图窗，指定 `CloseFigure=false` 可保留源图窗及其原有的可见状态。导出默认保留当前尺寸，并在 manifest 中记录实际宽高。设置 `ApplyProfileSize=true` 时按 `targetLayout` 重置尺寸。双栏论文中的单栏图和跨栏图正常使用 10 pt，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字在最终排版尺寸下最小为 8 pt。确需缩小字号时显式设置 `FontSizePt` 并记录，插图缩放后同步核对实际字号。目标期刊给出更具体要求时，以目标期刊为准。
 
-同一项目内折线图的 x、y 轴网格线统一同时开启或关闭，默认关闭，次网格线关闭。在 `01_IDEA/figure_plan.md` 记录选择，并同步 `figure_profile.m` 中的 `lineGrid`，创建与导出时使用同一设置。英文、数字及单位使用 Times New Roman，中文使用微软雅黑（`Microsoft YaHei`）；纯中文对象显式指定字体，中英文混排用 TeX 字体分组分别包裹。所需字体须已安装，导出时保留中文字体设置。
+同一项目内折线图的 x、y 轴网格线统一同时开启或关闭，默认关闭，次网格线关闭。在 `+ProjectName_utils/README.md` 记录选择，并同步 `figure_profile.m` 中的 `lineGrid`，创建与导出时使用同一设置。英文、数字及单位使用 Times New Roman，中文使用微软雅黑（`Microsoft YaHei`）；纯中文对象显式指定字体，中英文混排用 TeX 字体分组分别包裹。所需字体须已安装，导出时保留中文字体设置。
 
 ```matlab
 ylabel(ax, '{\fontname{Microsoft YaHei}有功功率}{\fontname{Times New Roman} (MW)}', ...
@@ -492,7 +496,7 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 `ProjectName_utils.plotting.save_figure` 会检查图表元信息。缺少 `readerQuestion`、`engineeringObject`、`visibleResult`、`comparedMethods`、`storyContribution`、`claimId`、`figurePlanId`、`sciQuestion`、`metric`、`dataFiles`、`dataDescription`、`visualEncoding`、`targetLayout`、`command`、`keyParams` 或 `randomSeed` 时，不允许导出正式图。旧项目遗留的 `contractVersion`、`evidenceRole`、`physicsReproduction` 字段由导出器接收并原样保存，不再检查。
 
-规划主要算例图时，先明确读者需要判断的工程问题，再按[绘图规范](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)查阅同类高水平论文的原图、图注和结果分析。比较同行如何选择电气量、安排子图和展示工况差异，在[图表计划](01_IDEA/figure_plan.md#原文图件参考与绘图设计依据)中记录参考论文、图号、采用的表达方式及理由。图件难以读懂时，先检查展示变量和比较方式，再调整视觉样式。
+规划主要算例图时，先明确读者需要判断的工程问题，再按[绘图规范](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)查阅同类高水平论文的原图、图注和结果分析。比较同行如何选择电气量、安排子图和展示工况差异，在[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中记录参考论文、图号、采用的表达方式及理由。图件难以读懂时，先检查展示变量和比较方式，再调整视觉样式。
 
 先写完整算例故事，再生成图清单。按本文主张选取物理复现、灵敏度、约束作用、方法组成、运行时间或边界分析图。查阅原图时留意对比方法的分组、方法组成是否单独成图、坐标轴与图例写法，以及跨算例或运行时间的比较条件。
 
@@ -529,7 +533,7 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 ---
 
-配色、线型和标记的区分推荐参考 [EasyPlot](https://github.com/Rimagination/easyplot)。本文方法默认使用项目选定的中国红 `#C3272B`，MATLAB RGB 为 `[195 39 43]/255`，按项目自定义颜色登记；本文原始方法及同族变体沿用该颜色，通过线型、标记和灰度区分。每个项目选定方案后，在 `01_IDEA/figure_plan.md` 的“项目配色、线型与标记”一节记录参考来源、色带 ID、颜色值、方法与图例对应关系、线型、标记及其间隔；与 `methodStyle` 和实际图件同步维护。
+配色、线型和标记的区分推荐参考 [EasyPlot](https://github.com/Rimagination/easyplot)。本文方法默认使用项目选定的中国红 `#C3272B`，MATLAB RGB 为 `[195 39 43]/255`，按项目自定义颜色登记；本文原始方法及同族变体沿用该颜色，通过线型、标记和灰度区分。每个项目选定方案后，在 `+ProjectName_utils/README.md` 的“项目配色、线型与标记”一节记录参考来源、色带 ID、颜色值、方法与图例对应关系、线型、标记及其间隔；与 `methodStyle` 和实际图件同步维护。
 
 ## 研究笔记规范
 
@@ -543,7 +547,7 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 项目引言和创新点应站在理论意义和工程价值上组织材料。理论意义可以来自机理认识、模型关系、评价指标或可解释计算的推进；工程价值可以来自规划、运行、调度、定价、控制、风险评估或工程决策的作用。指标、算例和图表用于支撑这些判断。
 
-`ProjectName_note.md`、`01_IDEA/story.md`、`01_IDEA/claims.md` 和创新点锚定正文使用领域通用术语、工程对象、物理量、模型关系和可查证算例名称。生造词、内部实验配置代号、临时参数组名、分支名或脚本缩写只放在证据编号、入口文件、结果路径、run manifest、Git 记录或配置字段中，不作为研究对象、工程痛点、模型名称、方法名称或贡献主语。
+`ProjectName_note.md`、`01_IDEA/<paper>/story.md`、`01_IDEA/<paper>/claims.md` 和创新点锚定正文使用领域通用术语、工程对象、物理量、模型关系和可查证算例名称。生造词、内部实验配置代号、临时参数组名、分支名或脚本缩写只放在证据编号、入口文件、结果路径、run manifest、Git 记录或配置字段中，不作为研究对象、工程痛点、模型名称、方法名称或贡献主语。
 
 文献检索覆盖目标期刊及与当前工程问题相关的高水平期刊，流程见 `03_REFERENCE/AGENTS.md`。阅读同类问题的工程表述、输入假设、方法能力、机理原因和工程后果，再组织研究笔记中的论述。稿件写作的文件安排和协作方式见 `02_PAPER/AGENTS.md`。
 
@@ -563,11 +567,11 @@ ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");
 
 优先采用同类电力系统期刊的常用表达。跨学科术语确有必要时，查证后说明它在本文中对应的对象和用途。正文用电路关系、设备响应和运行约束解释工程直觉，只保留论证所需的公式和关键数值。详细写作要求见 [论文写作规则](02_PAPER/AGENTS.md)。
 
-研究笔记结合具体文献、推导或算例说明判断，写清适用工况和关键条件，解释结果对运行或规划决策的作用。详细证据状态登记在 `01_IDEA/claims.md` 和 `01_IDEA/evidence_map.md`。
+研究笔记按需综合说明结果及工程含义。结论状态只在本篇 `claims.md` 中维护。
 
 AI 生成的研究笔记、论文草稿、审稿回复、图注、README 和代码注释遵守根目录 `AGENTS.md`；涉及稿件、文献或图表时读取对应子目录的 `AGENTS.md`。文本直接陈述研究对象、工程问题、模型关系、理论意义、工程价值及支持证据，方法名称和专业用语应能被同行理解。
 
-证据状态共四种，供 `01_IDEA/claims.md` 和证据索引登记结论状态：`已由理论推导支持`、`已由数值实验支持`、`尚未验证`、`已排除`。
+各篇 `claims.md` 使用四种状态：`已由理论推导支持`、`已由数值实验支持`、`尚未验证`、`已排除`。
 
 研究档案可标注缺项。稿件中只说明影响当前判断的未知条件及其后果。
 
@@ -615,20 +619,20 @@ ProjectName_case123
 | 检查项 | 通过标准 |
 | --- | --- |
 | 项目命名 | `ProjectName` 前缀已替换为真实项目简称，README 或研究笔记中无误导性占位语境 |
-| 研究目的 | `01_IDEA/story.md` 已确认项目研究目的、基线版本、预期产出及非目标；`paper-profile.yaml` 和 `ProjectName_note.md` 与其一致，实质修订已进入 changelog |
+| 研究目的 | 总体构想说明各篇分工，作者已在 `01_IDEA/<paper>/story.md` 确认当前问题和范围。 |
 | 根入口 | `ProjectName` 或正式 `ProjectName_case*.m` 能在 MATLAB 项目根目录运行 |
 | 运行环境 | 最低 MATLAB R2025a；项目额外 toolbox、求解器和数据依赖已在入口或 README 声明，并记录实际验证 release |
 | 项目验证 | 作者已按真实模型、数据、toolbox 和求解器依赖显式运行项目级检查；模板本身不自动执行 MATLAB |
 | 复现输入 | 正式计算能在移走或清空 `cache/` 后，只依赖代码和 `data/` 启动 |
-| 运行 manifest | 每个正式算例写出 `result/<paper>/<case>/run_manifest.json`，并记录入口命令、Git、环境、配置、输入、缓存和输出 |
+| 运行 manifest | 每个正式算例写出 `result/<paper>/<case>/<runId>/run_manifest.json`，并记录入口命令、Git、环境、配置、输入、缓存和输出 |
 | 证据索引 | 正式结果已登记到 `01_IDEA/evidence_map.md` |
-| 研究笔记 | `ProjectName_note.md` 说明当前工程需求、紧迫性、现有不足及后果、方法机理和结果的工程含义 |
+| 研究笔记（如有） | 综合解释模型、关键发现与工程含义，引用对应版本。 |
 | 文献与术语 | 至少 40 篇高水平非中文相关文献具有完整书目信息、用途和获取状态。已取得原文的论文记录全文位置，中英文术语表记录来源和定义 |
 | 写作语料 | 已取得首批相关全文的稿件有对应的语料文件，摘录和写法归纳可定位到原文 |
 | 方法对比来源 | 对比方法来自相关高水平期刊中的电力系统研究，已核实期刊来源、论文内容及其工程对象、模型、输入条件和评价指标与本文的关系 |
 | 论文原文 | 对标和语料来源论文的 PDF 直接保存在 `03_REFERENCE/papers/`，文件名、用途和获取状态与文献目录一致；待人工下载的论文列在文献目录的“待人工下载”表 |
 | 文档用词 | 已读取项目禁用词表及末尾频次上限表并逐句检查，专业术语已核实，建模表述保留定义、假设、近似和结论的适用条件 |
-| 对外介绍 | `ProjectName_blog.md` 已替换项目名并围绕一个真实工程问题形成“起、承、转、合、升”的连续故事；研究对象、应用场景和证据场景已经分开，删除主要算例名称后仍能辨认通用问题、方法和主判断；正文没有定位卡、路线标签和过多写作过程说明，项目判断可追到范围、证据来源和证据状态 |
+| 对外介绍（如有） | 说明研究对象、适用条件和结果依据。 |
 | 研究版本 | `ProjectName_changelog.md` 已按日期倒序记录实质研究内容修改，且最新条目用一句话说明本版变化 |
 | 符号一致 | `01_IDEA/symbols.md`、`derivation.md`、代码变量和论文材料定义一致 |
 | 图表包 | 正式图包含 `.fig/.png/.svg`、绘图数据、追溯记录和检查报告 |
@@ -660,7 +664,7 @@ ProjectName_case123
 
 ## 冷数据归档
 
-对于已经结束的大型试验，可将历史计算结果、检查点及获准存放的原始数据归档到 Google Drive 的 `Research_Archive/`。在 `01_IDEA/archives/` 中登记各批清单，在 `01_IDEA/evidence_map.md` 中关联论文版本、证据编号和运行清单。小型项目可继续沿用本地工作方式。
+历史结果和获准归档的输入可存入 Google Drive 的 `Research_Archive/`。在 `01_IDEA/archives/` 保存归档清单，保留原相对路径。文件迁移不改变证据编号。小型项目可继续使用本地存储。
 
 [归档与恢复说明](tools/README.md)提供[命令行工具](tools/archive.py)的使用示例。编制清单和本地打包均可离线执行。上传按作者指定的范围和目标目录进行。恢复时可按原始路径选择算例或文件，独立校验按需执行。归档保留本地数据。正式计算前将所需输入备齐到 `data/`，计算入口无需连接云盘。
 
