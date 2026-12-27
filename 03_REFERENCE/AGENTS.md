@@ -23,9 +23,17 @@
 
 ## PowerLit 与联网检索
 
-PowerLit 是作者本机的文献库，不是每台机器都有。
+先检查当前客户端已授权的 PowerLit 工具，再按实际接口查库。检索和讨论可以分开进行。只有作者明确邀请其他 AI 时才进入[圆桌讨论](../tools/discuss.md)。
 
-1. **读取位置。** 环境变量 `POWERLIT_ROOT` 优先；没有时读取用户目录下 `~/.powerlit/config.yaml` 中 `root:` 一行的路径（Windows 为 `%USERPROFILE%\.powerlit\config.yaml`）。两者都没有，或路径不可访问时，按“没有 PowerLit”处理，并问作者是否配置一次。项目文件中不写机器路径。
+1. **查库与回查。** 用 `library_status` 查看收录情况和索引版本，按下表定位原文。用返回的原始片段 ID 调用 `fetch`，需要上下文时用 `context`。核对原文版本、论文题名、DOI、章节、页码或段落、工况和假设。将来源及用途登记在现有文献目录，区分原文、模型分析和本项目推断。
+
+   | 已连接的服务 | 查找方式 |
+   | --- | --- |
+   | PowerLit Local MCP | 用 `search(query)` 查找文献，或用 `evidence(phrase, limit, doi, venue, section)` 查原文，按需提供筛选条件。 |
+   | 要求 `id` 的 PowerLit 连接器 | 先用 `search` 获取论文或片段 ID，再用 `evidence(id, query)` 在该版本内定位短语。沿用客户端实际提供的参数。 |
+   | AI Roundtable 内置查证 | 在咨询请求的 `powerlit` 中提供短语及可选限定，按发送预览核对短引。需要多篇对照时先独立查库。 |
+
+   没有可用 MCP 时，依次检查本机环境变量 `POWERLIT_ROOT` 和 `~/.powerlit/config.yaml` 的 `root`。项目内不保存个人路径和凭据。
 2. **逐篇判断。** 目标论文在 PowerLit 中有全文时，读取 PowerLit。没有收录，或全文读不到时，这一篇转为联网获取，其余论文照常读取 PowerLit。没有 PowerLit 时，全部联网获取。
 3. **联网补充。** 在 PowerLit 之外补充 PowerLit 未收录的期刊，以及晚于 PowerLit 索引日期的新论文。索引日期以 PowerLit 清单中的记录为准。
 4. **无法下载。** 下载不了的论文，在答复中逐篇给出完整题名、期刊、PDF 链接（没有直链时给出出版商或机构资料库论文页）和完整 DOI，同时登记到 `Powerlit相关论文本地地址.md` 的“待人工下载”表。作者下载后保存到 `papers/`，下次整理语料时补入。

@@ -68,6 +68,14 @@ Check `summary.txt` and `run_manifest.json` under `result/01_voltage_violations/
 
 Keep earlier runs when correcting a result. Give the replacement a new evidence ID. Moving unchanged files to an [archive](tools/README.md) only changes their storage location. At submission or revision, save the cited versions, run manifests and Git commit with the manuscript. To check reproducibility, set the cache aside and repeat the run with the same inputs.
 
+## Optional peer discussion and literature checks
+
+Use [AI Roundtable and PowerLit MCP](tools/discuss.md) separately or together. Configure them once in your MCP client. The example starts Roundtable in mock mode. For real consultations, use the [local adapter instructions](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md) and a client that supports approval forms.
+
+> Check how the closest paper defines a voltage violation using PowerLit. Then ask Claude and Gemini to assess claim C1 independently. Explain any disagreement and suggest the smallest useful test. Leave the manuscript unchanged.
+
+Review the participants and excerpts before sending. Cite the original passage, derivation or case result. A reviewer’s suggestion can guide a new test. Neither service is required to run MATLAB.
+
 ## Related template
 
 [Software-template-lite](https://github.com/wuhanichina/Software-template-lite/blob/main/README.en.md) helps you turn research code into a tool others can use.

@@ -26,7 +26,7 @@ Version: 2026.12.27
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
-- 2026-12-27　项目用一份总体构想维护长期方向，每篇独立记录研究问题和结论。算例按运行批次保存，项目证据索引供各篇引用。精简论文配置，按需维护推导、符号、图表计划和研究笔记。
+- 2026-12-27　项目用一份总体构想维护长期方向，每篇独立记录研究问题和结论。算例按运行批次保存，项目证据索引供各篇引用。精简论文配置，按需维护推导、符号、图表计划和研究笔记。新增可选的 [AI Roundtable 多 AI 讨论与 PowerLit MCP 原文查证](tools/discuss.md)。
 - 2026-12-21　新增英文快速入门和语言切换，明确双语同步规则，补充项目改名检查与论文配置说明。补充 GitHub 模板创建入口和软件工程模板链接，说明本地复制、已有项目同步和 MIT 许可范围。
 - 2026-12-17　补充[从高水平期刊学习科研绘图](+ProjectName_utils/+plotting/AGENTS.md#从高水平期刊学习科研绘图)的要求，在[图表计划](01_IDEA/01_voltage_violations/figure_plan.md#原文图件参考与绘图设计依据)中增加原图对照表和机组启停示例。
 - 2026-12-16　新增可选的[冷数据归档工具](tools/README.md)。支持按论文和算例编制清单、去重分卷、上传 Google Drive、按原路径恢复及独立校验。保留本地文件，正式计算沿用原有输入目录。
@@ -66,7 +66,7 @@ Version: 2026.12.27
    - `+ProjectName_utils/`
    - `+ProjectName_sota/`
 3. 明确研究对象与当前工程缺口后，按 `03_REFERENCE/AGENTS.md` 检索目标期刊和相关高水平期刊（有 PowerLit 时先读取 PowerLit，再联网补充），核对工程动机及中英文表达；在 `03_REFERENCE/` 维护参考文献目录和专业术语表。具体项目至少收录 40 篇高水平非中文相关文献。在[总体构想](01_IDEA/vision.md)确认长期目标和论文分工。
-   首批相关论文全文可读后，同步整理当前稿件的[写作语料](03_REFERENCE/corpus/README.md)，随全文增加更新。写作和返修时查阅对应章节的实例。PowerLit 的位置在每台机器上配置一次：设置环境变量 `POWERLIT_ROOT`，或在用户目录的 `~/.powerlit/config.yaml` 中写一行 `root: D:/PowerLit`。
+   首批相关论文全文可读后，同步整理当前稿件的[写作语料](03_REFERENCE/corpus/README.md)，随全文增加更新。写作和返修时查阅对应章节的实例。已连接 PowerLit MCP 时可直接查库。参见[本机配置与讨论示例](tools/discuss.md)和[原文核对方法](03_REFERENCE/AGENTS.md#powerlit-与联网检索)。
 4. 复制 `02_PAPER/<paper>/config/paper-profile.example.yaml` 为受版本控制的
    `paper-profile.yaml`，填写目标期刊、语言、读者层次和预备知识。
 5. 在[本篇研究主线](01_IDEA/01_voltage_violations/story.md)确认研究目的、工程对象、范围和关键关系。
@@ -411,6 +411,12 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 `01_IDEA/` 不承担 AI 助手规则说明的职责。它像研究白板一样呈现故事线、待验证结论、推导、证据和路线记录。
 
 ## AI 助手兼容
+
+按需使用 [AI Roundtable 与 PowerLit MCP](tools/discuss.md)。例如，在 Codex 中可以说：
+
+> 请用 PowerLit 核对本文与最接近工作采用的电压越限事件定义，再请 Claude 和 Gemini 独立检查 C1 的成立条件。说明分歧及需要补充的最小算例，暂不改稿。
+
+只查原文可以单独使用 PowerLit。只讨论模型、推导或算例也可以单独使用圆桌。真实咨询由当前客户端展示发送预览，经作者确认后发送。两项服务均在个人客户端配置，日常写作与 MATLAB 计算无需启动它们。
 
 项目指令由根目录和子目录的 `AGENTS.md` 统一维护：
 

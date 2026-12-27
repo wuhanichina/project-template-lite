@@ -14,7 +14,7 @@
 
 ## 文献检索与收录
 
-具体项目立项时，先明确研究对象、当前工程缺口和检索词，再检索目标期刊及相关高水平期刊。有 PowerLit 时先读取 PowerLit，再联网补充 PowerLit 未收录的期刊和较新的论文；没有 PowerLit 时全部联网获取。PowerLit 的位置在每台机器上配置一次：设置环境变量 `POWERLIT_ROOT`，或在用户目录的 `~/.powerlit/config.yaml` 中写一行 `root: D:/PowerLit`。
+具体项目立项时，先明确研究对象、当前工程缺口和检索词，再检索目标期刊及相关高水平期刊。有 PowerLit 时先读取 PowerLit，再联网补充 PowerLit 未收录的期刊和较新的论文；没有 PowerLit 时全部联网获取。已连接 PowerLit MCP 时可直接查库。参见[本机配置与讨论示例](../tools/discuss.md)和[原文核对方法](AGENTS.md#powerlit-与联网检索)。
 
 每个具体项目至少收录 40 篇与本文直接相关的高水平非中文参考文献，覆盖 IEEE TPWRS、TSG、TPWRD、TSTE、TEC、TIA、TII，以及 Applied Energy、Energy、Renewable Energy、Nature、Nature Energy、Nature Communications 等期刊中的电力系统研究。每篇说明它支持本文哪个论点或哪项比较。通用模板尚未指定课题，文献目录保留填写格式。
 
