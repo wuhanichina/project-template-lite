@@ -4,7 +4,7 @@
 
 A lightweight MATLAB template for reproducible power systems research.
 
-Version: 2026.12.27
+Version: 2026.12.30
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -55,6 +55,8 @@ git grep -n -I --untracked 'Project[N]ame'
 All three checks should return no matches. Review new file names with `git status --short` as well. The brackets keep the search pattern intact during a batch rename. Open the case list and check that each entry matches a MATLAB file in the project root, without the `.m` extension.
 
 **Setup is complete** when the names match and your paper profile is in place. The example cases contain placeholders. You’ll supply the network data, algorithms, and comparison methods.
+
+Once the author has set the scope, focus on the agreed contribution. Identify the assumption, counterexample or comparison most likely to change the conclusion. When the evidence answers the question, finish the paper. Record new ideas separately for the author to consider.
 
 ## Run your first study
 
