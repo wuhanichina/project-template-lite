@@ -4,7 +4,7 @@
 
 A lightweight MATLAB template for reproducible power systems research.
 
-Version: 2026.12.30
+Version: 2026.12.31
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
