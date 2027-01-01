@@ -13,7 +13,9 @@ result/**
 tests/**
 !tests/
 !tests/README.md
-!tests/*.m
+!tests/**/
+!tests/**/*.m
+!tests/**/*.py
 tmp/
 *.asv
 *.fig
@@ -39,4 +41,8 @@ tmp/
 
 # The shared relay stores local session settings and messages here.
 /.local/peers/
-/docs/__pycache__/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/

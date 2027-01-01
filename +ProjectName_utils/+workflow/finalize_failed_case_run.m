@@ -27,6 +27,7 @@ outputFiles = get_context_struct(runContext, "outputFiles");
 figureOutputs = get_context_struct(runContext, "figureOutputs");
 
 manifest = struct();
+manifest.language = "MATLAB";
 manifest.schemaVersion = "research_template_lite_case_run_manifest_v4_failed";
 manifest.generatedAt = failedAt;
 manifest.caseName = get_optional_string(caseConfig, "name", "");

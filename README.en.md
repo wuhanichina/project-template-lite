@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-A lightweight MATLAB template for reproducible power systems research.
+A lightweight template for reproducible power systems research.
 
 Version: 2027.01.01
 
@@ -12,27 +12,37 @@ Start with a question worth years of work. Show what would change if you answere
 
 ## Get started
 
-[Create a repository from this template](https://github.com/wuhanichina/project-template-lite/generate), clone it, and open the project folder. You can set up the files before you have a model or data. Running the case workflows requires **MATLAB R2025a or later**.
+From a clean Git clone, use Python 3.10+ to create a sibling directory. Pick one command. Choose a name of up to 47 letters, digits and underscores, starting with a letter and ending with a letter or digit. Use `--parent` to choose an existing parent directory. Run `git init` in the new folder. For existing studies, preserve local entry points, environments and results.
 
-Most project notes are in Chinese. If you use an AI assistant, start with:
+```sh
+python tools/init_project.py GridStudy --language matlab
+python tools/init_project.py GridStudy --language python
+python tools/init_project.py GridStudy --language mixed
+```
 
-> Read the relevant AGENTS.md files. Help me explain what we want to change, what the first paper can establish, and which observation would make us reconsider. Leave MATLAB runs to me.
+## Workflow
 
-**Already have local commits?** Create an empty repository to preserve your history and tags. Use a normal Git push first. If only the GitHub connector can write to a new private repository, see the [import guide (Chinese)](github-import/README.md). Run `python github-import/prepare.py OWNER/REPO ../git-import-output v0.1.0 v0.2.0` with your own tag names to prepare files locally. This command does not upload anything. Verify the remote branch and tag object IDs after import.
+<!-- routes -->
+<!-- matlab -->
+### MATLAB
 
-### 1. Rename the project
+Run `ProjectName` in MATLAB R2025a or later. Both example manifests should report `scaffold`. Supply data, models, solver settings and plots as described in the [MATLAB guide](docs/matlab.md).
 
-Start with a clean checkout. Choose a short MATLAB identifier such as `GridStudy`. Start with a letter and use only letters, digits, and underscores.
+<!-- python -->
+### Python
 
-1. Replace `ProjectName` in text files, including MATLAB package references and [case_list.json](02_PAPER/01_main_study/config/case_list.json).
-2. Rename the top-level files and three package folders that use the prefix. The research note and blog examples are optional. Keep the leading `+` on package folders.
-3. Review the changes with `git status` and stage the replacements, including the old paths.
+Run `python run_paper.py 01_main_study` with Python 3.10+. The example computes generation minus demand in MW using the standard library. Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
 
-For a batch rename, open the [existing scripts](README.md#批量替换项目名前缀) **before editing**. Choose PowerShell for Windows or the Bash block for your system (macOS or Linux). Set `$New` or `NEW` to your chosen name and run that block from the repository root.
+<!-- mixed -->
+### Python and MATLAB
 
-### 2. Set up the first paper
+Run `python run_paper.py 01_main_study` with Python 3.10+ and MATLAB R2025a+ on PATH. Python stages the data, MATLAB runs `check_injections.m` and Python checks net injections by run and bus ID (absolute tolerance 1e-9 MW). Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
 
-The first paper uses the placeholder `01_main_study`. To rename it, use the same ID under `01_IDEA/`, `02_PAPER/` and `result/`. Update the default in `resolve_paper_result_dir.m` and the references to the old ID.
+<!-- end routes -->
+
+## Set up the first paper
+
+Use the same paper ID under `01_IDEA/`, `02_PAPER/` and `result/`. Update the entry point and [case list](02_PAPER/01_main_study/config/case_list.json) together.
 
 Write [vision.md](01_IDEA/vision.md) for someone encountering the project for the first time. Open with a concrete problem. Explain why it matters, what a breakthrough would let us understand or decide, and how the first paper moves us closer.
 
@@ -42,40 +52,17 @@ Copy [paper-profile.example.yaml](02_PAPER/01_main_study/config/paper-profile.ex
 
 The default editorial workflow uses Chinese for drafting and supports bilingual manuscripts. Asking an assistant to reply in English leaves those defaults in place.
 
-### 3. Check your setup
-
-Run these checks from the repository root after staging your changes:
-
-```sh
-git ls-files '*Project[N]ame*'
-git grep --cached -n -I 'Project[N]ame'
-git grep -n -I --untracked 'Project[N]ame'
-```
-
-All three checks should return no matches. Review new file names with `git status --short` as well. The brackets keep the search pattern intact during a batch rename. Open the case list and check that each entry matches a MATLAB file in the project root, without the `.m` extension.
-
-**Setup is complete** when the names match and your paper profile is in place. The example cases contain placeholders. You’ll supply the network data, algorithms, and comparison methods.
-
 Once the author has set the scope, focus on the agreed contribution. Identify the assumption, counterexample or comparison most likely to change the conclusion. When the evidence answers the question, finish the paper. Record new ideas separately for the author to consider.
 
 ## Run your first study
 
 In [claims.md](01_IDEA/01_main_study/claims.md), state what you expect to learn, the strongest competing explanation, and the observation that would distinguish the two. Define the quantities, units and comparison conditions.
 
-Keep inputs in `data/` and regenerable files in `cache/`. Put your method in `+GridStudy_core/`, baselines in `+GridStudy_sota/`, and shared helpers in `+GridStudy_utils/`.
-
-Once you’ve implemented the case, choose the appropriate command in MATLAB from the project root. These examples assume you chose `GridStudy`.
-
-```matlab
-GridStudy_case33bw   % Run one case
-GridStudy            % Run all registered cases
-```
-
-Check `summary.txt` and `run_manifest.json` under `result/01_main_study/<case>/<runId>/`. Each run gets a new directory. Use the returned `resultDir` and `runManifestFile` instead of constructing paths. Case summaries now identify runs by `paperId` and `runId`. The paper’s claims and the evidence map hold the former `claim` and `evidenceId` associations. The project entry writes a separate summary under `result/01_main_study/project/<runId>/` listing the case runs. Register selected results once in the [project evidence map](01_IDEA/evidence_map.md). Cite each evidence ID in the relevant paper’s claims and explain what it supports or contradicts.
+Keep inputs in `data/` and rebuildable files in `cache/`. Check `result/<paper>/<case>/<runId>/run_manifest.json` for each attempt. Register reviewed results in the [evidence map](01_IDEA/evidence_map.md) and cite the IDs in the paper’s claims.
 
 Keep earlier runs when correcting a result. Give the replacement a new evidence ID. Moving unchanged files to an [archive](tools/README.md) only changes their storage location. At submission or revision, save the cited versions, run manifests and Git commit with the manuscript. To check reproducibility, set the cache aside and repeat the run with the same inputs.
 
-For a simple figure, record `figurePlanId` and `claimId` in the paper’s story. Pass nonempty `PlotData` when exporting numerical results. Assign evidence IDs after reviewing the run.
+For a simple figure, record `figurePlanId` and `claimId` in the paper’s story. Keep [source code and nonempty plot data](docs/plotting.md) when exporting numerical results. Assign evidence IDs after reviewing the run.
 
 For submission or revision, use [`plan --submission`](tools/README.md#投稿与返修) on the cited run directories and approved inputs. This includes small files and Git-tracked files in the selected paths. Check coverage against the paper’s references. Resuming an upload requires a matching file size and SHA-256 for each existing volume.
 

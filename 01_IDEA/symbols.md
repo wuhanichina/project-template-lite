@@ -46,4 +46,4 @@
 | 缩写 | 全称 | 中文或项目内含义 | 首次出现位置 |
 | --- | --- | --- | --- |
 | ProjectName | 【待补充】 | 项目简称 | `README.md` |
-| SOTA | State of the Art | 最接近或最强对比方法 | `+ProjectName_sota/` |
+| SOTA | State of the Art | 最接近或最强对比方法 | 【对比方法代码】 |

@@ -29,7 +29,7 @@
 
 Git 跟踪 Markdown、LaTeX、BibTeX、模板文件和稿件用图，忽略 LaTeX 编译中间文件。与 Overleaf 同步的文件范围为 `latex/` 内的稿件材料；`latex/` 对应 Overleaf 项目根目录。同步前获取对方最新修改并处理冲突，确认后再提交和推送。
 
-正式用图从 `result/<paper>/<case>/<runId>/figures/` 导出后复制到 `latex/figures/`，保留可核查的文件名，并随稿件版本保留图件来源与稿件图片路径。更新图表时同时更新稿件副本。计算数据、FIG、manifest 和检查报告继续保存在结果目录。
+正式用图从 `result/<paper>/<case>/<runId>/figures/` 导出后复制到 `latex/figures/`，保留可核查的文件名，并随稿件版本保留图件来源与稿件图片路径。更新图表时同时更新稿件副本。计算数据、绘图源文件、manifest 和检查报告继续保存在结果目录。
 
 `03_REFERENCE/` 保存文献原文、阅读记录和收集的引用信息；`latex/references.bib` 维护当前论文使用的条目。中英文 Markdown 稿件中的引用键与该文件一致，LaTeX 转稿时沿用英文作者稿的引用键。
 
@@ -52,7 +52,7 @@ Introduction 和 Contributions 从研究档案、结论、推导、登记结果�
 
 正文、图注、审稿回复和作者侧说明遵守根目录 [AGENTS.md](../../AGENTS.md) 和 [02_PAPER/AGENTS.md](../AGENTS.md) 的表达、写作与返修规则。
 
-正式数值结果图来自 `result/<paper>/<case>/<runId>/figures/` 或跨算例的 `result/<paper>/project/<runId>/figures/`，并由 `ProjectName_utils.plotting.save_figure` 导出 FIG、PNG、SVG、绘图数据、manifest 和检查报告。默认 IEEE 配置同时导出 PDF。正式导出时传入非空 `PlotData`。结果核对后在 `01_IDEA/evidence_map.md` 登记来源，再由本篇结论引用。
+正式数值结果图来自 `result/<paper>/<case>/<runId>/figures/` 或跨算例的 `result/<paper>/project/<runId>/figures/`，按[科研绘图规范](../../docs/plotting.md)保留源文件和数据。结果核对后在 `01_IDEA/evidence_map.md` 登记来源，再由本篇结论引用。
 
 ## 作者配置
 

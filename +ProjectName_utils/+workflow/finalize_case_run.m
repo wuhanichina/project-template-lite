@@ -42,6 +42,7 @@ entryFunction = get_optional_string(caseConfig, "entryFunction", string(caseConf
 manifestFile = string(outputFiles.manifestFile);
 
 manifest = struct();
+manifest.language = "MATLAB";
 manifest.schemaVersion = "research_template_lite_case_run_manifest_v4";
 manifest.generatedAt = completedAt;
 manifest.caseName = string(caseConfig.name);
