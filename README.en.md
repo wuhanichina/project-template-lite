@@ -85,7 +85,9 @@ Use [00 for research design, 01 for execution and 02 for independent review](AGE
 
 Prefer Claude for 02 in a fresh, read-only session. Assign a different reviewer to any claim they led, implemented, wrote or corrected. Review the evidence first, then check the original criteria against the revision and read earlier judgments. The author decides on changes to scope.
 
-For ongoing 00 work, the optional [Windows relay](tools/discuss.md#本机共享常驻服务) connects the original Codex and Claude sessions. Once enabled by the author, each runs `python -B docs/discuss.py codex --role 00 --status` from the project root, substituting `claude` in Claude. This registers the session and may start the installed service. Keep independent reviews separate.
+For ongoing 00 work, the optional [Windows relay](tools/discuss.md#本机共享常驻服务) connects the original Codex and Claude sessions. Run `python -B docs/discuss.py codex --role 00 --status` to inspect configuration without registering. After the author enables the relay, replace `--status` with `--join` in each original session, using `claude` in Claude. Both clients may join at the same time. Joining can start the installed service.
+
+Use the [handoff guide](tools/discuss.md#四种交接) to pass the task, version and criteria. The reviewer [accepts the work, requests a targeted revision, or refers a disputed criterion to the author](AGENTS.md#验收结论). Acceptance closes the round. Optional suggestions can wait.
 
 ## Optional peer discussion and literature checks
 

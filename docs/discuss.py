@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from bind_peers import PEERS, auto_bind, project_peers
+from bind_peers import PEERS, auto_bind, join_lock, project_peers
 from peer_start import check_session, start
 
 
@@ -25,7 +25,7 @@ def location():
     # Check the main worktree, even when invoked from a linked checkout.
     paths = [".local/peers/" + name for name in (
         "provider.py", "peer-settings.json", "rounds/id/question.md",
-        "topics/id/1", "paused", "usage-warnings.log", "previous-id/provider.py")]
+        "topics/id/1", "paused", "session-paused", "join.lock", "usage-warnings.log", "previous-id/provider.py")]
     if (box.resolve() != box or git("-C", str(root), "ls-files", "--", ".local/peers")
             or set(git("-C", str(root), "check-ignore", "--", *paths).splitlines()) != set(paths)):
         raise ValueError("The local mailbox must be outside version control.")
@@ -37,11 +37,28 @@ def shared_provider():
     return base / "SoftwareTemplateLite/peers/v1/provider.py"
 
 
+def mailbox_status(box):
+    if any((box / flag).exists() for flag in ("paused", "session-paused")):
+        return "paused"
+    provider = box / "provider.py"
+    if not provider.exists():
+        if provider.is_symlink() or any((box / name).exists() for name in ("rounds", "topics")):
+            return "unconfigured"
+        if (box / "peer-settings.json").exists() and not set(PEERS) <= set(project_peers(box)):
+            return "unconfigured"
+        return "available"
+    if not provider.is_file() or provider.resolve() != provider or not set(PEERS) <= set(project_peers(box)):
+        return "unconfigured"
+    return "configured"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sender", choices=PEERS)
     parser.add_argument("--role", required=True, choices=("00",))
-    parser.add_argument("--status", action="store_true", required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--status", action="store_true", help="Read local configuration only.")
+    action.add_argument("--join", action="store_true", help="Register and join the current 00 session.")
     args = parser.parse_args()
     if os.name != "nt" or any(os.getenv(k) for k in ("CI", "STUDIO_DISCUSSION_ACTIVE", "ROUNDTABLE_MEMBER")):
         parser.error("Only a local Windows 00 session can join.")
@@ -53,19 +70,19 @@ def main():
         print("unconfigured")
         return
     box = location()
-    if any((box / flag).exists() for flag in ("paused", "session-paused")):
-        print("paused")
+    state = mailbox_status(box)
+    if args.status or state in ("paused", "unconfigured"):
+        print(state)
         return
     check_session(args.sender, host)
-    auto_bind(box)
-    provider = box / "provider.py"
-    if not provider.is_file() or provider.resolve() != provider:
-        print("unconfigured")
-        return
-    if not set(PEERS) <= set(project_peers(box)):
-        print("unconfigured")
-        return
-    print(start(args.sender, box, host))
+    with join_lock(box):
+        if mailbox_status(box) == "available":
+            auto_bind(box)
+        state = mailbox_status(box)
+        if state != "configured":
+            print(state)
+            return
+        print(start(args.sender, box, host))
 
 
 if __name__ == "__main__":

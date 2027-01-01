@@ -1,6 +1,11 @@
 # Adapted from Software-template-lite deaefd2. Copyright (c) 2026 Han Wu. See LICENSE (MIT).
 """Initialize the project mailbox once and preserve existing settings."""
+from contextlib import contextmanager
 import json
+import os
+from pathlib import Path
+import tempfile
+import time
 
 PEERS = ("codex", "claude")
 
@@ -39,16 +44,46 @@ def project_peers(box):
     return peers
 
 
+@contextmanager
+def join_lock(box):
+    """Serialize registration and joining for all worktrees sharing this mailbox."""
+    import msvcrt
+
+    box.mkdir(parents=True, exist_ok=True)
+    path = box / "join.lock"
+    if path.resolve() != path:
+        raise ValueError("Check the mailbox lock path.")
+    with path.open("a+b") as lock:
+        deadline = time.monotonic() + 35
+        while True:
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Another join may be active. Check the relay with local.")
+                time.sleep(0.1)
+        try:
+            yield
+        finally:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def publish_new(path, content):
+    """Windows rename publishes a complete file and preserves any existing target."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        pending = Path(tmp) / path.name
+        pending.write_bytes(content.encode("utf8"))
+        os.rename(pending, path)
+
+
 def auto_bind(box):
     target = box / "provider.py"
     if target.exists() or target.is_symlink() or any((box / name).exists() for name in ("rounds", "topics")):
         return
-    box.mkdir(parents=True, exist_ok=True)
     settings = box / "peer-settings.json"
     if not settings.exists():
-        with settings.open("x", encoding="utf8") as stream:
-            json.dump({"peers": list(PEERS)}, stream, indent=2)
+        publish_new(settings, json.dumps({"peers": list(PEERS)}, indent=2))
     if not set(PEERS) <= set(project_peers(box)):
         return
-    with target.open("x", encoding="utf8", newline="\n") as stream:
-        stream.write(LAUNCHER)
+    publish_new(target, LAUNCHER)
