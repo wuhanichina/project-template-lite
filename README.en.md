@@ -4,7 +4,7 @@
 
 A lightweight MATLAB template for reproducible power systems research.
 
-Version: 2026.12.31
+Version: 2027.01.01
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2da44e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wuhanichina/project-template-lite/generate) · [MIT License](LICENSE)
 
@@ -78,6 +78,14 @@ Keep earlier runs when correcting a result. Give the replacement a new evidence 
 For a simple figure, record `figurePlanId` and `claimId` in the paper’s story. Pass nonempty `PlotData` when exporting numerical results. Assign evidence IDs after reviewing the run.
 
 For submission or revision, use [`plan --submission`](tools/README.md#投稿与返修) on the cited run directories and approved inputs. This includes small files and Git-tracked files in the selected paths. Check coverage against the paper’s references. Resuming an upload requires a matching file size and SHA-256 for each existing volume.
+
+## Research roles and handoff
+
+Use [00 for research design, 01 for execution and 02 for independent review](AGENTS.md#000102-协作). Codex can chair a discussion with Claude and Gemini on major decisions. Before running the study, give both roles the same question and the commit or package version of the agreed criteria. In a separate session, 01 delivers the inputs, code, manuscript and results. Keep the self-assessment separate.
+
+Prefer Claude for 02 in a fresh, read-only session. Assign a different reviewer to any claim they led, implemented, wrote or corrected. Review the evidence first, then check the original criteria against the revision and read earlier judgments. The author decides on changes to scope.
+
+For ongoing 00 work, the optional [Windows relay](tools/discuss.md#本机共享常驻服务) connects the original Codex and Claude sessions. Once enabled by the author, each runs `python -B docs/discuss.py codex --role 00 --status` from the project root, substituting `claude` in Claude. This registers the session and may start the installed service. Keep independent reviews separate.
 
 ## Optional peer discussion and literature checks
 

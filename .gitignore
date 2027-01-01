@@ -36,3 +36,7 @@ tmp/
 02_PAPER/*/latex/Appendix.pdf
 02_PAPER/*/latex/Supplementary.pdf
 02_PAPER/*/latex/output-subdoc/
+
+# The shared relay stores local session settings and messages here.
+/.local/peers/
+/docs/__pycache__/

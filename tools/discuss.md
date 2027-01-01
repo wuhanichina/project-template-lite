@@ -2,6 +2,46 @@
 
 当前助手主持讨论。作者点名其他成员时，使用已有的 [AI Roundtable](https://github.com/wuhanichina/AI-Roundtable/blob/67d39e9cf8e2b70c472ba50de7295d4aad2b3609/docs/LOCAL_MCP.md)。只需核对文献时，直接使用 [PowerLit MCP](https://github.com/wuhanichina/PowerLit/blob/33702ad121c86ca2e14cd8dc63918fe02b0ca38f/addons/powerlit-mcp/README.md)。两项服务都可以单独使用。已配置的客户端直接从下节开始，无需在每个论文项目重复安装。
 
+## 角色交接示例
+
+- **00**　请以研究构想负责人身份，围绕本篇 C1 确定关键比较和什么结果会改变判断。先提出方案，待我确认后再交给 01。
+- **01**　请按我确认的范围执行，给出候选版本、可复核的原始材料和复现方法。单列自检结果。
+- **02**　请在独立会话只读验收指定版本。先依据原始材料逐项判断，再对照执行说明，给出影响结论的差异及复验条件。
+
+## 选择讨论方式
+
+00 需要新的判断时用 AI Roundtable。主持人先写下自己的判断，再把同一份问题和原始材料交给受邀成员，首轮隐去各方倾向。分歧涉及事实时查原文或算例，涉及方向时请作者决定。需要同一位合作者继续已授权的工作时用下节的常驻服务。独立验收按[角色分工](../AGENTS.md#000102-协作)另开会话。
+
+## 本机共享常驻服务
+
+沿用[软件工程模板的 Windows 服务](https://github.com/wuhanichina/Software-template-lite/blob/deaefd2d7ff4041c016cd180ec7b19aac08ace5b/docs/session-continuity.md)。每台机器安装一次。项目只提供登记入口，复用已安装的适配器、后台进程和调度设置。其他平台可直接用项目文件交接。
+
+每个仓库共用一组 00 原会话。首次绑定由作者指定的 Codex 与 Claude 原 00 分别操作。多篇论文以目录名、版本和问题编号区分消息。作者启用后，两个本机 00 分别在自己的原会话、同一个项目根目录执行对应命令。使用与常驻服务相同的 Python 解释器（3.10 及以上）。
+
+```powershell
+# 在 Codex 原 00 中运行这一行。
+python -B docs/discuss.py codex --role 00 --status
+# 在 Claude 原 00 中运行这一行。
+python -B docs/discuss.py claude --role 00 --status
+```
+
+`--role 00` 表示调用者声明的职责，脚本先检查客户端身份，服务在 `join` 时复核并保留已有绑定。角色分工由作者指定，程序无法从会话 ID 判断研究职责。此命令只为 Codex 与 Claude 初始化本地信箱、登记当前会话，并可唤起已安装的服务。它不向模型提问。`unconfigured` 表示接入条件尚未满足，`paused` 沿用暂停决定，`waiting for peer` 表示等待另一方，`paired` 表示双方已绑定。信箱位于主工作区的 `.local/peers/`，同一仓库的关联工作区共用信箱。换窗时先核对原绑定，按上游交接说明由作者确认接管。
+
+在已登记的项目根目录检查服务状态：
+
+```powershell
+$relay = Join-Path $HOME '.local/share/SoftwareTemplateLite/peers/v1/resident.py'
+python -I -B $relay local
+```
+
+核对 `enabled`、`paired`、`host` 和 `dispatcher_configured`。结合 `recent_check`、Claude 空闲时的 `claude_idle_listener` 和 `outstanding` 判断接收情况。实际送达以原会话读到消息为准。
+
+双方按上游说明沿用同一消息编号完成 `post → read → answer → read → ack`。入队后等待原编号。若命令超时，先查 `local` 中的绑定和在途消息，再决定如何接续。项目状态和研究判断仍以文件为准。Gemini 通过独立圆桌参与。重要分歧及作者决定记入现有 `01_IDEA/research_trace.yaml`。
+
+## 返修示例
+
+审稿人质疑计算提速来自省略预处理。00 先约定相同输入、精度和计时范围。01 提供分阶段计时及完整耗时，另存自检结论。02 从原始计时记录独立计算差异，再核对摘要、正文和回复信。若只在重复求解阶段节省时间，就将结论限定在这一阶段。修订后按同一判据复验。
+
 ## 型号与推理强度
 
 主持人、受邀成员和复核者均选用各系列最新高档型号，推理强度至少为 Medium。按厂商说明核对客户端的型号与档位。设置不明时暂停该成员的调用，说明原因并保留原选型。
