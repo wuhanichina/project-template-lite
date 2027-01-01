@@ -9,10 +9,12 @@ arguments
     options.Orientation (1,1) string {mustBeMember(options.Orientation, ["vertical", "horizontal"])} = "vertical"
     options.AutoUpdate (1,1) string {mustBeMember(options.AutoUpdate, ["on", "off"])} = "off"
     options.FontSizePt (1,1) double {mustBeReal, mustBeFinite, mustBeGreaterThanOrEqual(options.FontSizePt, 8)} = 10
-    options.FontName (1,1) string {mustBeMember(options.FontName, ["Times New Roman", "Microsoft YaHei"])} = "Times New Roman"
+    options.FontName (1,1) string = "Times New Roman"
     options.Interpreter (1,1) string {mustBeMember(options.Interpreter, ["none", "tex"])} = "none"
 end
 
+profile = ProjectName_utils.plotting.figure_profile();
+mustBeMember(options.FontName, profile.recommendedFonts);
 if isempty(ax)
     ax = gca;
 end

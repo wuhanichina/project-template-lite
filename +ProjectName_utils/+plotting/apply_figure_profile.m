@@ -23,7 +23,7 @@ if options.ApplySize && strlength(options.TargetLayout) > 0
     resize_figure(figHandle, profile, options.TargetLayout);
 end
 
-apply_font_defaults(figHandle, fontName, profile.appliedFontSizePt);
+profile.usedChineseFonts = apply_font_defaults(figHandle, fontName, profile);
 apply_axes_defaults(figHandle, profile);
 apply_line_defaults(figHandle, profile);
 apply_marker_defaults(figHandle, profile);
@@ -75,26 +75,66 @@ figHandle.PaperUnits = "centimeters";
 figHandle.PaperPosition = [0 0 widthCm heightCm];
 end
 
-function apply_font_defaults(figHandle, fontName, fontSizePt)
+function usedFonts = apply_font_defaults(figHandle, fontName, profile)
+fontSizePt = profile.appliedFontSizePt;
+usedFonts = strings(1, 0);
 fontObjects = findall(figHandle, "-property", "FontName");
+% Changing an axes font also changes its title and labels.
+originalFonts = strings(size(fontObjects));
+for k = 1:numel(fontObjects)
+    originalFonts(k) = string(fontObjects(k).FontName);
+end
+preserve = false(size(fontObjects));
 availableFonts = string(listfonts());
 for k = 1:numel(fontObjects)
-    % 中文对象保留微软雅黑；混排文字由 TeX 分组指定各段字体。
-    isChineseFont = strcmpi(string(fontObjects(k).FontName), "Microsoft YaHei");
-    hasChineseWrapper = false;
-    for textProperty = ["String", "XTickLabel", "YTickLabel", "ZTickLabel", "TickLabels"]
-        if isprop(fontObjects(k), textProperty)
-            hasChineseWrapper = hasChineseWrapper || any(contains( ...
-                string(fontObjects(k).(textProperty)), ...
-                "\fontname{Microsoft YaHei}"), "all");
+    % Preserve fonts embedded by older scripts and figures from either platform.
+    objectFont = originalFonts(k);
+    labels = strings(0, 1);
+    for prop = ["String", "XTickLabel", "YTickLabel", "ZTickLabel", "TickLabels"]
+        if isprop(fontObjects(k), prop)
+            text = string(fontObjects(k).(prop));
+            labels = [labels; text(:)]; %#ok<AGROW>
         end
     end
-    if isChineseFont || hasChineseWrapper
-        assert(any(strcmpi(availableFonts, "Microsoft YaHei")), ...
-            "ProjectName_utils:plotting:MissingChineseFont", ...
-            "Microsoft YaHei is unavailable. Install it and check listfonts.");
+    % Older figures can name a custom font no longer selected on this machine.
+    labelText = char(strjoin(labels, newline));
+    groups = regexp(labelText, '\\fontname\{([^{}]+)\}', 'tokens');
+    plain = regexprep(labelText, '\{\\fontname\{[^{}]+\}[^{}]*\}', '');
+    hasHan = ~isempty(regexp(plain, '[一-鿿㐀-䶿]', 'once'));
+    if hasHan && strcmpi(objectFont, fontName)
+        % MATLAB can reset axis labels to the axes font when reopening a FIG.
+        objectFont = profile.chineseFont;
+        if isappdata(fontObjects(k), 'PaperLabelFont')
+            objectFont = string(getappdata(fontObjects(k), 'PaperLabelFont'));
+        end
+        originalFonts(k) = objectFont;
     end
-    if ~isChineseFont
+    preserve(k) = hasHan || any(strcmpi(objectFont, [profile.chineseFamilies{:}]));
+    required = strings(1, 0);
+    if preserve(k)
+        required = objectFont;
+    end
+    for j = 1:numel(groups)
+        required(end+1) = string(groups{j}{1}); %#ok<AGROW>
+    end
+    for requested = required
+        names = requested;
+        for family = profile.chineseFamilies
+            if any(strcmpi(requested, family{1}))
+                names = family{1};
+                break
+            end
+        end
+        installed = names(ismember(lower(names), lower(availableFonts)));
+        assert(~isempty(installed), "ProjectName_utils:plotting:MissingChineseFont", ...
+            "Missing font %s. Check listfonts or regenerate labels with profile.chineseFont.", requested);
+        if ~strcmpi(requested, fontName)
+            usedFonts = union(usedFonts, installed(1));
+        end
+    end
+end
+for k = 1:numel(fontObjects)
+    if ~preserve(k) && ~strcmpi(string(fontObjects(k).FontName), fontName)
         fontObjects(k).FontName = char(fontName);
     end
     if isprop(fontObjects(k), "FontSize")
@@ -102,6 +142,12 @@ for k = 1:numel(fontObjects)
             fontObjects(k).FontUnits = "points";
         end
         fontObjects(k).FontSize = fontSizePt;
+    end
+end
+for k = reshape(find(preserve), 1, [])
+    setappdata(fontObjects(k), 'PaperLabelFont', char(originalFonts(k)));
+    if ~strcmpi(string(fontObjects(k).FontName), originalFonts(k))
+        fontObjects(k).FontName = char(originalFonts(k));
     end
 end
 end

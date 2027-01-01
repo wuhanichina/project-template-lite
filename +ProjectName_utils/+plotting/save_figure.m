@@ -950,6 +950,7 @@ metadata = set_default_field(metadata, "logAxisThreshold", "not_applicable");
 metadata.matlabVersion = string(version);
 metadata.font = fontName;
 metadata.chineseFont = profile.chineseFont;
+metadata.usedChineseFonts = profile.usedChineseFonts;
 metadata.lineGrid = profile.lineGrid;
 metadata.figureProfile = profile.name;
 metadata.figureProfileSource = profile.source;

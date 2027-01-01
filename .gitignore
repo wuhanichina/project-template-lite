@@ -1,3 +1,5 @@
+.DS_Store
+
 # Project-private folders and generated outputs stay off GitHub by default.
 cache/**
 !cache/

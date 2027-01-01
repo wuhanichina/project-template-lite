@@ -63,7 +63,7 @@ for k = 1:numel(entries)
         continue
     end
 
-    if strcmpi(entry.name, "README.md")
+    if strcmpi(entry.name, "README.md") || strcmp(entry.name, ".DS_Store")
         continue
     end
 

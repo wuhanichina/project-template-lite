@@ -6,6 +6,12 @@
 - 清单条目填写项目根目录的函数名，省略 `.m`。函数接收项目根目录和论文目录名，返回算例汇总。
 - 绘图时另读 [MATLAB 绘图规范](../+ProjectName_utils/+plotting/AGENTS.md)。
 
+## Mac 设置
+
+在 Apple Silicon 上安装原生 MATLAB R2025a 或更新版本及其支持的 Java。用 `computer('arch')` 核对架构，用 `which` 核对本项目实际调用的求解器接口。项目路径使用与磁盘一致的大小写，同一目录的文件名避免仅以大小写区分。
+
+中文字体默认使用 Mac 的 PingFang SC 或 Windows 的 Microsoft YaHei。默认配置从 `listfonts` 识别同一字体的中文或英文名称。项目需要统一字体时，在创建图窗前用 `setenv("PAPER_CHINESE_FONT", "字体名称")` 指定已安装字体，随后按下文示例读取配置。英文、数字和单位采用 Times New Roman。重新打开 FIG 后执行 `ProjectName_utils.plotting.apply_figure_profile(gcf)`，恢复导出时记录的中文标签字体。缺少原字体时先安装该字体，或从绘图脚本重新生成。跨平台复用脚本时，将图例、轴标签和混排命令中的固定中文字体改为 `profile.chineseFont`。
+
 ## MATLAB 编码与平台
 
 本节适用于全项目所有 `.m` 文件及其 MATLAB 调用的求解器接口。
@@ -93,10 +99,11 @@ ProjectName_utils.plotting.save_figure(...)
 
 默认图表配置为 `ProjectName_utils.plotting.figure_profile("ieee")`。`create_figure()` 默认以 `8.89 cm` 单栏宽度打开可见图窗，也可显式选择 `half-column`、`single-column` 或 `double-column`。选定初始布局后，由作者手动调整长宽比、坐标区、图例和留白。批处理可以设置 `Visible="off"`，保存的 `.fig` 打开时图窗可见。`save_figure` 导出后默认关闭源图窗，指定 `CloseFigure=false` 可保留源图窗及其原有的可见状态。导出默认保留当前尺寸，并在 manifest 中记录实际宽高。设置 `ApplyProfileSize=true` 时按 `targetLayout` 重置尺寸。双栏论文中的单栏图和跨栏图正常使用 10 pt，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字在最终排版尺寸下最小为 8 pt。确需缩小字号时显式设置 `FontSizePt` 并记录，插图缩放后同步核对实际字号。目标期刊给出更具体要求时，以目标期刊为准。
 
-同一项目内折线图的 x、y 轴网格线统一同时开启或关闭，默认关闭，次网格线关闭。在 `+ProjectName_utils/README.md` 记录选择，并同步 `figure_profile.m` 中的 `lineGrid`，创建与导出时使用同一设置。英文、数字及单位使用 Times New Roman，中文使用微软雅黑（`Microsoft YaHei`）；纯中文对象显式指定字体，中英文混排用 TeX 字体分组分别包裹。所需字体须已安装，导出时保留中文字体设置。
+同一项目内折线图的 x、y 轴网格线统一同时开启或关闭，默认关闭，次网格线关闭。在 `+ProjectName_utils/README.md` 记录选择，并同步 `figure_profile.m` 中的 `lineGrid`，创建与导出时使用同一设置。英文、数字及单位使用 Times New Roman，中文使用 `profile.chineseFont`；纯中文对象显式指定字体，中英文混排用 TeX 字体分组分别包裹。所需字体须已安装，导出时保留中文字体设置。
 
 ```matlab
-ylabel(ax, '{\fontname{Microsoft YaHei}有功功率}{\fontname{Times New Roman} (MW)}', ...
+profile = ProjectName_utils.plotting.figure_profile();
+ylabel(ax, "{\fontname{" + profile.chineseFont + "}有功功率}{\fontname{Times New Roman} (MW)}", ...
     'Interpreter', 'tex', 'FontSize', 10);
 % 图例标签采用相同的字体包裹方式。
 ProjectName_utils.plotting.place_legend(ax, Interpreter="tex");

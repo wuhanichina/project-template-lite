@@ -23,9 +23,30 @@ function profile = ieee_profile()
 profile = struct();
 profile.name = "IEEE";
 profile.source = "IEEE-oriented project default for two-column manuscripts, updated 2026-10-30";
-profile.recommendedFonts = ["Times New Roman", "Microsoft YaHei"];
 profile.fontCandidates = "Times New Roman";
-profile.chineseFont = "Microsoft YaHei";
+yahei = ["Microsoft YaHei", "微软雅黑"];
+pingfang = ["PingFang SC", "苹方-简", "苹方 简"];
+profile.chineseFont = string(getenv("PAPER_CHINESE_FONT"));
+if strlength(profile.chineseFont) == 0
+    names = yahei;
+    if ismac
+        names = pingfang;
+    end
+    % MATLAB can list a localized name for the same font family.
+    available = string(listfonts());
+    profile.chineseFont = names(1);
+    for name = names
+        if any(strcmpi(available, name))
+            profile.chineseFont = name;
+            break
+        end
+    end
+end
+profile.chineseFamilies = {yahei, pingfang};
+if ~any(strcmpi(profile.chineseFont, [yahei, pingfang]))
+    profile.chineseFamilies{end+1} = profile.chineseFont;
+end
+profile.recommendedFonts = [profile.fontCandidates, profile.chineseFamilies{:}];
 profile.lineGrid = "off";
 profile.fontSizePt = 10;
 profile.defaultFontSizePt = 10;

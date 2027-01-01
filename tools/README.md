@@ -16,7 +16,7 @@ Google Drive 根目录建议采用 `Research_Archive/`。将共享数据放在 `
 
 ## 1. 在本机盘点并编制清单
 
-在项目根目录运行命令。使用 Python 3.12 或更新版本及 Git。脚本使用 Python 标准库，只有 `upload` 调用已授权的 rclone。示例假定项目已有指定结果目录。将 `FOLDER_ID` 换成本批独立空目录的 Google Drive ID。仅在本地打包时可省略该选项。
+在项目根目录运行命令。使用 Python 3.12 或更新版本及 Git。macOS 可用 `python3` 执行下列命令。盘点和新建归档清单时跳过 Finder 的 `.DS_Store`。脚本使用 Python 标准库，只有 `upload` 调用已授权的 rclone。示例假定项目已有指定结果目录。将 `FOLDER_ID` 换成本批独立空目录的 Google Drive ID。仅在本地打包时可省略该选项。
 
 先用 `python tools/archive.py inventory` 只读统计 `data/`、`result/` 和 `cache/` 中的文件数与字节数，分别列出 Git 跟踪量、未跟踪多链接文件和未跟踪单链接文件。目录汇总按路径累计文件长度。估计可释放的磁盘空间时，另查入选文件的实际分配空间并排除仍有其他链接的文件。
 

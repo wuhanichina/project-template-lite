@@ -45,10 +45,10 @@ its original visibility. Every saved `.fig` must store its
 figure `Visible` property as `'on'`, explicitly set before `savefig`.
 All figure text, including legends, normally uses 10 pt in two-column
 manuscripts. The minimum is 8 pt at the final publication size. English text,
-numbers, and units use Times New Roman; Chinese text uses Microsoft YaHei.
+numbers, and units use Times New Roman; Chinese text uses `profile.chineseFont` (PingFang SC on macOS, Microsoft YaHei on Windows).
 Set the font explicitly for Chinese objects and wrap mixed-language text in
 TeX font groups with the appropriate interpreter. Required fonts must be
-installed. The exporter preserves Microsoft YaHei objects and checks font
+installed. The exporter preserves the selected Chinese font and checks font
 availability for mixed-language labels.
 
 Line plots use the same x- and y-axis grid setting throughout a project.
@@ -83,7 +83,7 @@ Do not put model formulation, solver logic, contribution-defining algorithms, or
 | 方法或类别的固定顺序 | 【填写与图例一致的顺序】 |
 | 连续色带的范围、归一化与中心值 | 【适用时填写数值范围、线性或对数尺度及中心值】 |
 | 折线图 x、y 轴网格线 | 默认同时关闭，`figure_profile.lineGrid="off"`；项目如选择开启，统一改为 `"on"` 并更新全部折线图；次网格线关闭 |
-| 图中文字字体 | 英文、数字和单位使用 Times New Roman，中文使用 Microsoft YaHei；混排文字使用 TeX 字体分组包裹 |
+| 图中文字字体 | 英文、数字和单位使用 Times New Roman，中文使用 `profile.chineseFont`；混排文字使用 TeX 字体分组包裹 |
 
 | 方法或类别 | `methodStyle` 键 | 图例名称 | HEX 与 MATLAB RGB | 线型 `LineStyle` | 标记 `Marker` | 标记间隔或 `MarkerIndices` | 灰度或填充图案 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

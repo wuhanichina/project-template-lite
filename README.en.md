@@ -12,7 +12,7 @@ Start with a question worth years of work. Show what would change if you answere
 
 ## Get started
 
-From a clean Git clone, use Python 3.10+ to create a sibling directory. Pick one command. Choose a name of up to 47 letters, digits and underscores, starting with a letter and ending with a letter or digit. Use `--parent` to choose an existing parent directory. Run `git init` in the new folder. For existing studies, preserve local entry points, environments and results.
+On macOS, use `python3` for the commands below. From a clean Git clone, use Python 3.10+ to create a sibling directory. Pick one command. Choose a name of up to 47 letters, digits and underscores, starting with a letter and ending with a letter or digit. Use `--parent` to choose an existing parent directory. Run `git init` in the new folder. For existing studies, preserve local entry points, environments and results.
 
 ```sh
 python tools/init_project.py GridStudy --language matlab
@@ -26,7 +26,7 @@ python tools/init_project.py GridStudy --language mixed
 <!-- matlab -->
 ### MATLAB
 
-Run `ProjectName` in MATLAB R2025a or later. Both example manifests should report `scaffold`. Supply data, models, solver settings and plots as described in the [MATLAB guide](docs/matlab.md).
+Run `ProjectName` in MATLAB R2025a or later. Both example manifests should report `scaffold`. Supply data, models, solver settings and plots as described in the [MATLAB guide](docs/matlab.md). Chinese labels default to PingFang SC on macOS and Microsoft YaHei on Windows. Run `setenv("PAPER_CHINESE_FONT", "Noto Sans SC")` in MATLAB before creating figures to select another installed font.
 
 <!-- python -->
 ### Python
@@ -36,9 +36,17 @@ Run `python run_paper.py 01_main_study` with Python 3.10+. The example computes 
 <!-- mixed -->
 ### Python and MATLAB
 
-Run `python run_paper.py 01_main_study` with Python 3.10+ and MATLAB R2025a+ on PATH. Python stages the data, MATLAB runs `check_injections.m` and Python checks net injections by run and bus ID (absolute tolerance 1e-9 MW). Each run retains `matlab.log` and plots use the verified output. Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
+Run `python run_paper.py 01_main_study` with Python 3.10+ and MATLAB R2025a+. Python stages the data, MATLAB runs `check_injections.m` and Python checks net injections by run and bus ID (absolute tolerance 1e-9 MW). Each run retains `matlab.log` and plots use the verified output. Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
+
+The launcher checks `MATLAB_BIN` first, then `PATH`, then the newest standard Mac bundle from R2025a onward under `/Applications`. To pin a release, run `export MATLAB_BIN="/Applications/MATLAB_R2026a.app/bin/matlab"` with the installed version. The manifest records the launcher and runtime version.
 
 <!-- end routes -->
+
+## Working on macOS
+
+Check `python3 --version`. Run `python3 -m venv .venv` and `source .venv/bin/activate` in the project root to use the `python` commands above. Use Python 3.10+ for setup and examples, or 3.12+ for archiving. Create an environment on each machine and preserve filename case. Case inputs and archives exclude Finder’s `.DS_Store`.
+
+For MATLAB on Apple silicon, install a [compatible Java runtime](https://www.mathworks.com/support/requirements/apple-silicon.html) and check the solver interfaces used by your study.
 
 ## Set up the first paper
 

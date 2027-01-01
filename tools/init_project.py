@@ -36,7 +36,8 @@ def main():
             or re.fullmatch("(?i)con|prn|aux|nul|com[1-9]|lpt[1-9]", name)
             or name in "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return spmd switch try while".split()):
         parser.error("Use a portable identifier starting with a letter (max 47 characters)")
-    if dest.is_relative_to(ROOT) or dest.exists() or dest.is_symlink():
+    if (dest.exists() or dest.is_symlink() or parent.samefile(ROOT)
+            or any(ancestor.samefile(ROOT) for ancestor in parent.parents)):
         parser.error("Choose a new directory outside the template")
     if subprocess.check_output(["git", "status", "--porcelain", "-uno"], cwd=ROOT):
         parser.error("Use a clean checkout of the template")

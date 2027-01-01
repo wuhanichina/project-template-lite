@@ -26,7 +26,7 @@ Version: 2027.01.01
 
 页首标明当前模板版本。此处保留最近 10 个日期版本，同一天的修改合并记录。各项目在自己的 `README.md` 中记录同步到的模板版本，下次同步时核对两个版本之间的差异。
 
-- 2027-01-01　明确 00 研究构想、01 研究执行和 02 独立验收的分工，接入本机共享常驻服务，区分原会话接续和独立圆桌。补齐四种交接与三种验收结论，分开配置查询和会话登记，支持两端并发首次接入。新增纯 Python 和混合计算示例，三种技术路线共用论文、绘图与证据规范。混合示例保留 MATLAB 日志，并按节点核对求解输出后绘图。
+- 2027-01-01　明确 00 研究构想、01 研究执行和 02 独立验收的分工，接入本机共享常驻服务，区分原会话接续和独立圆桌。补齐四种交接与三种验收结论，分开配置查询和会话登记，支持两端并发首次接入。新增纯 Python 和混合计算示例，三种技术路线共用论文、绘图与证据规范。混合示例保留 MATLAB 日志，并按节点核对求解输出后绘图。补充 macOS 启动、中文字体和跨平台文件处理。
 - 2026-12-31　明确临时 Git 工作区由创建者负责，使用结束并核实远端提交、保存独有材料后自动清理。
 - 2026-12-30　明确立项后集中验证已有创新点，按核心问题是否得到回答决定何时成稿。
 - 2026-12-27　按长期研究目标和单篇问题组织材料。采用通用论文目录，精简研究笔记和对外介绍。按批次保存结果，统一改名检查和正式图数据要求，补充[多 AI 讨论与查证](tools/discuss.md)、投稿归档和分卷续传说明。
@@ -44,7 +44,7 @@ Version: 2027.01.01
 
 ## 三分钟上手
 
-用 `git clone https://github.com/wuhanichina/project-template-lite.git` 克隆母版，在干净的母版根目录用 Python 3.10+ 任选一条命令。项目简称用英文字母开头，限字母、数字和下划线，以字母或数字结尾，最长 47 个字符。默认在同级新建目录，`--parent` 可指定已有父目录。进入新目录后执行 `git init`。已有项目按[迁移说明](#从已有项目迁移到本模板)更新，保留实际入口、环境和历史结果。
+macOS 使用 `python3` 执行下列 Python 命令。用 `git clone https://github.com/wuhanichina/project-template-lite.git` 克隆母版，在干净的母版根目录用 Python 3.10+ 任选一条命令。项目简称用英文字母开头，限字母、数字和下划线，以字母或数字结尾，最长 47 个字符。默认在同级新建目录，`--parent` 可指定已有父目录。进入新目录后执行 `git init`。已有项目按[迁移说明](#从已有项目迁移到本模板)更新，保留实际入口、环境和历史结果。
 
 ```sh
 python tools/init_project.py GridStudy --language matlab
@@ -60,7 +60,7 @@ python tools/init_project.py GridStudy --language mixed
 <!-- matlab -->
 ### MATLAB
 
-在 MATLAB R2025a 或更高版本中打开项目目录，运行 `ProjectName`。两个示例的运行清单应标明 `scaffold`。按[实现说明](docs/matlab.md)补充实际输入、模型、求解器和绘图函数后，核对算例汇总与图件。
+在 MATLAB R2025a 或更高版本中打开项目目录，运行 `ProjectName`。两个示例的运行清单应标明 `scaffold`。Apple Silicon 环境及中英文字体配置见 [Mac 设置](docs/matlab.md#mac-设置)。按[实现说明](docs/matlab.md)补充实际输入、模型、求解器和绘图函数后，核对算例汇总与图件。
 
 <!-- python -->
 ### Python
@@ -70,9 +70,17 @@ python tools/init_project.py GridStudy --language mixed
 <!-- mixed -->
 ### Python 与 MATLAB
 
-用 Python 3.10+ 执行 `python run_paper.py 01_main_study`。Python 准备输入，调用命令行可用的 MATLAB R2025a+ 运行 `check_injections.m`，再按批次和节点编号核对净注入有功功率（MW），允许绝对误差 1e-9 MW。用 `python -m unittest discover -s tests` 验证错配处理。需要诊断图时执行 `python -m pip install ".[plot]"`，再给运行命令加 `--plot`。
+用 Python 3.10+ 执行 `python run_paper.py 01_main_study`。Python 准备输入，调用 MATLAB R2025a+ 运行 `check_injections.m`，再按批次和节点编号核对净注入有功功率（MW），允许绝对误差 1e-9 MW。用 `python -m unittest discover -s tests` 验证错配处理。需要诊断图时执行 `python -m pip install ".[plot]"`，再给运行命令加 `--plot`。
+
+启动顺序为 `MATLAB_BIN` 指定的可执行文件绝对路径（Windows 指向 `matlab.exe`）、`PATH`、Mac 的 `/Applications/MATLAB_R*.app/bin/matlab`。自动搜索选择 R2025a 起最新的正式版本。需要固定版本时，在终端执行 `export MATLAB_BIN="/Applications/MATLAB_R2026a.app/bin/matlab"`，版本号按本机安装修改。运行清单记录启动路径和实际版本。
 
 <!-- end routes -->
+
+## 在 Mac 上工作
+
+先用 `python3 --version` 核对版本。在项目根目录执行 `python3 -m venv .venv` 和 `source .venv/bin/activate`，随后可直接使用文中的 `python` 命令。初始化和 Python 算例需要 Python 3.10+，使用归档工具时选择 3.12+。不同电脑各自创建环境，保留相同的文件名大小写。Finder 的 `.DS_Store` 不计入算例输入和归档。
+
+Apple Silicon 上使用 MATLAB 时安装对应版本支持的 [Java 运行环境](https://www.mathworks.com/support/requirements/apple-silicon.html)，并核对用到的求解器接口。
 
 ## 第一篇论文
 

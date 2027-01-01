@@ -62,7 +62,7 @@ def inventory():
                     if item in dirs:
                         dirs.remove(item)
                     continue
-                if not path.is_file():
+                if item == ".DS_Store" or not path.is_file():
                     continue
                 info = path.stat()
                 total += info.st_size
@@ -83,6 +83,7 @@ def plan(args):
         path = source(Path(name).as_posix())
         check(path.exists(), f"找不到指定目录或文件 {path}")
         if path.is_file():
+            check(path.name != ".DS_Store", "请选择研究数据文件。")
             candidates.add(path)
         else:
             check(path.is_dir(), f"请选择普通文件或目录 {path}")
@@ -91,6 +92,7 @@ def plan(args):
                 dirs[:] = [d for d in dirs if d.lower() != ".git"]
                 for directory in dirs:
                     source((Path(base) / directory).relative_to(ROOT).as_posix())
+                files = [f for f in files if f != ".DS_Store"]
                 candidates.update(Path(base) / file for file in files)
                 found |= bool(files)
             check(found or not args.submission, f"投稿目录没有可收录的文件 {path}")

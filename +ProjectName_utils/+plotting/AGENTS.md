@@ -20,7 +20,7 @@
 
 - 默认配置为 `ProjectName_utils.plotting.figure_profile("ieee")`。目标期刊的明确要求优先于默认配置。
 - 默认 `single-column` 宽度为 `8.89 cm`。双栏论文中的图，无论占用单栏还是跨越双栏，正常情况下全部文字均使用 `10 pt`，包括坐标轴刻度、轴标签、图内标注、色条及图例。所有图中文字最小为 `8 pt`；确需缩小字号时显式设置 `FontSizePt` 并写入 manifest。按稿件最终显示尺寸核对字号，插图缩放后也须满足最小字号。作者可按实际排版选择 `half-column` 或 `double-column`，再调整长宽比及留白。
-- 图中英文、数字及单位统一使用 Times New Roman，中文统一使用微软雅黑（MATLAB 字体名称为 `Microsoft YaHei`）。纯中文文字显式设置 `FontName="Microsoft YaHei"`；中英文混排使用 `Interpreter="tex"`，用 `{\fontname{Microsoft YaHei}中文}` 和 `{\fontname{Times New Roman}English}` 分别包裹文字，明确各段字体。刻度标签混排时设置 `TickLabelInterpreter="tex"`，图例混排时向 `place_legend` 传入 `Interpreter="tex"`。检查所需字体已安装，禁止静默替换字体。默认 IEEE 配置在导出时将坐标轴线宽、曲线线宽、标记尺寸分别设为至少 `0.75 pt`、`1.2 pt`、`5 pt`，保留原图中更大的设置。`plot_method_line` 创建曲线时默认使用 `1.8 pt` 线宽。导出分辨率采用所选配置的设定值。
+- 图中英文、数字及单位统一使用 Times New Roman，中文采用 `figure_profile().chineseFont`，具体配置见 [Mac 设置](../../docs/matlab.md#mac-设置)。纯中文对象显式指定该字体，混排标签用 `Interpreter="tex"` 和分组字体命令。刻度标签混排时设置 `TickLabelInterpreter="tex"`，图例混排时向 `place_legend` 传入 `Interpreter="tex"`。检查所需字体已安装，禁止静默替换字体。默认 IEEE 配置在导出时将坐标轴线宽、曲线线宽、标记尺寸分别设为至少 `0.75 pt`、`1.2 pt`、`5 pt`，保留原图中更大的设置。`plot_method_line` 创建曲线时默认使用 `1.8 pt` 线宽。导出分辨率采用所选配置的设定值。
 - 同一项目内所有折线图统一设置 x、y 轴网格线，两者同时开启或同时关闭，默认关闭，次网格线默认关闭。项目统一选择记录在 `+ProjectName_utils/README.md`，并同步 `figure_profile` 中的 `lineGrid`；创建和导出时沿用该设置。
 - 图形质量的优先顺序为：数据真实性、结果来源、黑白可辨识、字号可读性、目标版面尺寸、美观。
 - 配色、线型和标记的选择推荐参考 [EasyPlot](https://github.com/Rimagination/easyplot) 的色带目录与图形可读性建议。根据变量类型、方法数量和图形密度选择方案，使用准确的色带 ID 或明确的 HEX/RGB 值；保持本项目的 MATLAB 绘图和正式导出方式。

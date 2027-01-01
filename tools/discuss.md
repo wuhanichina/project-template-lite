@@ -21,7 +21,7 @@
 
 ## 本机共享常驻服务
 
-沿用[软件工程模板的 Windows 服务](https://github.com/wuhanichina/Software-template-lite/blob/deaefd2d7ff4041c016cd180ec7b19aac08ace5b/docs/session-continuity.md)。每台机器安装一次。项目只提供登记入口，复用已安装的适配器、后台进程和调度设置。其他平台可直接用项目文件交接。
+沿用[软件工程模板的 Windows 服务](https://github.com/wuhanichina/Software-template-lite/blob/deaefd2d7ff4041c016cd180ec7b19aac08ace5b/docs/session-continuity.md)。每台机器安装一次。项目只提供登记入口，复用已安装的适配器、后台进程和调度设置。macOS 上用 `python3 -B docs/discuss.py codex --role 00 --status` 查看支持情况，按上表交接论文编号、版本和材料路径。
 
 每个仓库共用一组 00 原会话，信箱位于主工作区的 `.local/peers/`。同一仓库的关联工作区共用信箱，多篇论文用目录名、版本和问题编号区分。使用与服务相同的 Python 解释器（3.10 及以上），从项目根目录运行。
 
@@ -105,7 +105,7 @@ python -I -B $relay local
 
 ## 每台机器配置一次
 
-如果客户端已有这两个服务，沿用现有连接。首次安装按页首两份上游说明构建 Roundtable、配置 PowerLit 本地索引。以下为支持 `mcpServers` 的客户端示例，路径均为示意，实际配置留在个人客户端。只启用所需服务。
+如果客户端已有这两个服务，沿用现有连接。首次安装按页首两份上游说明构建 Roundtable、配置 PowerLit 本地索引。以下为 Windows 上支持 `mcpServers` 的客户端示例，路径均为示意，实际配置留在个人客户端。只启用所需服务。
 
 ```json
 {
@@ -123,6 +123,7 @@ python -I -B $relay local
 }
 ```
 
+- macOS 在客户端填写本机绝对路径。用 `command -v node` 和 `command -v python3` 查找解释器。圆桌脚本位于 `AI-Roundtable/dist/apps/mcp/main.js`，PowerLit 可执行文件使用其虚拟环境中的 `.venv/bin/powerlit-mcp`，配置文件和适配器路径按本机安装填写。
 - 先用第一个问题检查模拟模式。模拟答复只用于检查调用。切换到真实咨询时，保留入口文件，把 `"--mock"` 替换成 `"--python", "C:/Example/Python/python.exe", "--provider", "C:/Example/bridge/provider.py"`。使用本机已授权的订阅适配器，按上游说明核对账户和用量。客户端无法识别主持人时再加 `"--host", "codex"` 等对应参数。建议把客户端超时设为至少 260 秒。
 - 启用圆桌内置查证时，在圆桌的 `args` 末尾追加 `"--powerlit-bin", "C:/Example/PowerLit/addons/powerlit-mcp/.venv/Scripts/powerlit-mcp.exe", "--powerlit-config", "C:/Example/mcp/local.toml"`。单独注册 `powerlit-local` 不会把这两个参数传给圆桌。仅使用内置查证时可以省去独立的服务项。
 - 服务、计费和原文归档沿用个人客户端的授权设置。讨论后按[项目约定](../AGENTS.md#多-ai-讨论)处理有研究价值的发现。

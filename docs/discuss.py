@@ -60,7 +60,12 @@ def main():
     action.add_argument("--status", action="store_true", help="Read local configuration only.")
     action.add_argument("--join", action="store_true", help="Register and join the current 00 session.")
     args = parser.parse_args()
-    if os.name != "nt" or any(os.getenv(k) for k in ("CI", "STUDIO_DISCUSSION_ACTIVE", "ROUNDTABLE_MEMBER")):
+    if os.name != "nt":
+        if args.status:
+            print("unsupported: Windows relay only. See tools/discuss.md for file handoff.")
+            return
+        parser.error("Use the file handoff in tools/discuss.md on this platform.")
+    if any(os.getenv(k) for k in ("CI", "STUDIO_DISCUSSION_ACTIVE", "ROUNDTABLE_MEMBER")):
         parser.error("Only a local Windows 00 session can join.")
     if Path.cwd().resolve() != Path(__file__).resolve().parents[1]:
         parser.error("Run this command from the paper repository root.")
