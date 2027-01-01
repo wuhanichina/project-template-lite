@@ -17,6 +17,8 @@ CASE = "injections"
 
 
 def git(*args):
+    if not (ROOT / ".git").exists():
+        return None
     try:
         return subprocess.check_output(["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
     except (OSError, subprocess.CalledProcessError):
@@ -47,11 +49,11 @@ def run(paper, plot=False):
         expected = injections(source)
         target = folder / "output.csv"
         solve(ROOT, folder, run_id, expected, state)
-        verify(folder, run_id, state["inputSha256"], expected)
+        verified = verify(folder, run_id, state["inputSha256"], expected)
         state.update(output=target.name, outputSha256=digest(target))
         if plot:
             from src.plotting import export
-            state["figure"] = export(folder, expected)
+            state["figure"] = export(folder, verified)
         state["status"] = "completed"
     except Exception as exc:
         state["error"] = str(exc)

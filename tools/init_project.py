@@ -28,14 +28,17 @@ def main():
     parser.add_argument("--parent", type=Path, default=ROOT.parent)
     args = parser.parse_args()
     name, language = args.name, args.language
-    dest = args.parent.resolve() / name
+    parent = args.parent.resolve()
+    if not parent.is_dir():
+        parser.error("Choose an existing parent directory")
+    dest = parent / name
     if (not re.fullmatch("[A-Za-z](?:[A-Za-z0-9_]{0,45}[A-Za-z0-9])?", name)
             or re.fullmatch("(?i)con|prn|aux|nul|com[1-9]|lpt[1-9]", name)
             or name in "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return spmd switch try while".split()):
         parser.error("Use a portable identifier starting with a letter (max 47 characters)")
     if dest.is_relative_to(ROOT) or dest.exists() or dest.is_symlink():
         parser.error("Choose a new directory outside the template")
-    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=ROOT).returncode:
+    if subprocess.check_output(["git", "status", "--porcelain", "-uno"], cwd=ROOT):
         parser.error("Use a clean checkout of the template")
     files = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     plan = {}

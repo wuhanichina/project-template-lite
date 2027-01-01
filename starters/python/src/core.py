@@ -16,8 +16,10 @@ def read_rows(path, columns):
             raise ValueError(f"{path}: expected {columns}")
         rows = {}
         for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"{path}: wrong column count at line {reader.line_num}")
             key = int(row["bus_id"])
-            if key <= 0 or key in rows or None in row or None in row.values():
+            if key <= 0 or key in rows:
                 raise ValueError(f"{path}: invalid or duplicate bus {key}")
             rows[key] = row
         if not rows:
@@ -44,3 +46,4 @@ def verify(folder, run_id, input_hash, expected):
             expected[k], float(row["injection_mw"]), rel_tol=0, abs_tol=1e-9
         ):
             raise ValueError(f"Wrong run or injection at bus {k}")
+    return {k: float(rows[k]["injection_mw"]) for k in expected}

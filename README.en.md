@@ -36,7 +36,7 @@ Run `python run_paper.py 01_main_study` with Python 3.10+. The example computes 
 <!-- mixed -->
 ### Python and MATLAB
 
-Run `python run_paper.py 01_main_study` with Python 3.10+ and MATLAB R2025a+ on PATH. Python stages the data, MATLAB runs `check_injections.m` and Python checks net injections by run and bus ID (absolute tolerance 1e-9 MW). Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
+Run `python run_paper.py 01_main_study` with Python 3.10+ and MATLAB R2025a+ on PATH. Python stages the data, MATLAB runs `check_injections.m` and Python checks net injections by run and bus ID (absolute tolerance 1e-9 MW). Each run retains `matlab.log` and plots use the verified output. Run `python -m unittest discover -s tests`. For a diagnostic plot, run `python -m pip install ".[plot]"` and append `--plot` to the run command.
 
 <!-- end routes -->
 
