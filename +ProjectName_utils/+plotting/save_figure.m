@@ -951,6 +951,9 @@ metadata.matlabVersion = string(version);
 metadata.font = fontName;
 metadata.chineseFont = profile.chineseFont;
 metadata.usedChineseFonts = profile.usedChineseFonts;
+if isappdata(figHandle, 'PaperFontMapping')
+    metadata.fontMapping = getappdata(figHandle, 'PaperFontMapping');
+end
 metadata.lineGrid = profile.lineGrid;
 metadata.figureProfile = profile.name;
 metadata.figureProfileSource = profile.source;

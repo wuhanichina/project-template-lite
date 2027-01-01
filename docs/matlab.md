@@ -10,7 +10,16 @@
 
 在 Apple Silicon 上安装原生 MATLAB R2025a 或更新版本及其支持的 Java。用 `computer('arch')` 核对架构，用 `which` 核对本项目实际调用的求解器接口。项目路径使用与磁盘一致的大小写，同一目录的文件名避免仅以大小写区分。
 
-中文字体默认使用 Mac 的 PingFang SC 或 Windows 的 Microsoft YaHei。默认配置从 `listfonts` 识别同一字体的中文或英文名称。项目需要统一字体时，在创建图窗前用 `setenv("PAPER_CHINESE_FONT", "字体名称")` 指定已安装字体，随后按下文示例读取配置。英文、数字和单位采用 Times New Roman。重新打开 FIG 后执行 `ProjectName_utils.plotting.apply_figure_profile(gcf)`，恢复导出时记录的中文标签字体。缺少原字体时先安装该字体，或从绘图脚本重新生成。跨平台复用脚本时，将图例、轴标签和混排命令中的固定中文字体改为 `profile.chineseFont`。
+中文字体默认使用 Mac 的 PingFang SC 或 Windows 的 Microsoft YaHei。默认配置与显式指定的微软雅黑、苹方均按 `listfonts` 识别同一字体的中文或英文名称。项目需要统一字体时，在创建图窗前用 `setenv("PAPER_CHINESE_FONT", "字体名称")` 指定已安装字体，随后按下文示例读取配置。英文、数字和单位采用 Times New Roman。重新打开 FIG 后执行 `ProjectName_utils.plotting.apply_figure_profile(gcf)`，恢复导出时记录的中文标签字体。缺少原字体时先安装该字体，或从绘图脚本重新生成。跨平台复用脚本时，将图例、轴标签和混排命令中的固定中文字体改为 `profile.chineseFont`。
+
+跨机打开可信 FIG 时，若原中文字体不可用，可明确指定需要替换的字体。以下命令在内存副本中把 Noto Sans SC 换成本机配置的中文字体，保留英文字体和绘图数据。
+
+```matlab
+fig = ProjectName_utils.plotting.open_figure_copy("mac_font.fig", "Noto Sans SC");
+fig.Visible = "on";
+```
+
+核对轴标签、图例和单位后，用 `save_figure` 导出到新批次。图件清单的 `fontMapping` 记录原字体与目标字体。
 
 ## MATLAB 编码与平台
 

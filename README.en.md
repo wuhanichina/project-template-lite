@@ -26,7 +26,7 @@ python tools/init_project.py GridStudy --language mixed
 <!-- matlab -->
 ### MATLAB
 
-Run `ProjectName` in MATLAB R2025a or later. Both example manifests should report `scaffold`. Supply data, models, solver settings and plots as described in the [MATLAB guide](docs/matlab.md). Chinese labels default to PingFang SC on macOS and Microsoft YaHei on Windows. Run `setenv("PAPER_CHINESE_FONT", "Noto Sans SC")` in MATLAB before creating figures to select another installed font.
+Run `ProjectName` in MATLAB R2025a or later. Both example manifests should report `scaffold`. Supply data, models, solver settings and plots as described in the [MATLAB guide](docs/matlab.md). Chinese labels default to PingFang SC on macOS and Microsoft YaHei on Windows. Run `setenv("PAPER_CHINESE_FONT", "Noto Sans SC")` in MATLAB before creating figures to select another installed font. For a trusted FIG from another machine, use `ProjectName_utils.plotting.open_figure_copy("mac_font.fig", "Noto Sans SC")` to replace that family with the configured Chinese font in a copy. Export to a new run to record the mapping.
 
 <!-- python -->
 ### Python

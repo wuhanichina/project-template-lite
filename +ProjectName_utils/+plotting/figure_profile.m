@@ -27,24 +27,28 @@ profile.fontCandidates = "Times New Roman";
 yahei = ["Microsoft YaHei", "微软雅黑"];
 pingfang = ["PingFang SC", "苹方-简", "苹方 简"];
 profile.chineseFont = string(getenv("PAPER_CHINESE_FONT"));
+profile.chineseFamilies = {yahei, pingfang};
 if strlength(profile.chineseFont) == 0
-    names = yahei;
+    profile.chineseFont = yahei(1);
     if ismac
-        names = pingfang;
+        profile.chineseFont = pingfang(1);
     end
-    % MATLAB can list a localized name for the same font family.
+end
+% MATLAB may list a localized name even for an explicitly selected family.
+if ~any(strcmpi(profile.chineseFont, [yahei, pingfang]))
+    profile.chineseFamilies{end+1} = profile.chineseFont;
+else
     available = string(listfonts());
-    profile.chineseFont = names(1);
-    for name = names
-        if any(strcmpi(available, name))
-            profile.chineseFont = name;
+    for family = profile.chineseFamilies
+        names = family{1};
+        if any(strcmpi(profile.chineseFont, names))
+            match = find(ismember(lower(names), lower(available)), 1);
+            if ~isempty(match)
+                profile.chineseFont = names(match);
+            end
             break
         end
     end
-end
-profile.chineseFamilies = {yahei, pingfang};
-if ~any(strcmpi(profile.chineseFont, [yahei, pingfang]))
-    profile.chineseFamilies{end+1} = profile.chineseFont;
 end
 profile.recommendedFonts = [profile.fontCandidates, profile.chineseFamilies{:}];
 profile.lineGrid = "off";
